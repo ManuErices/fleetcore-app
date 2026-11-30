@@ -1,7 +1,7 @@
 /**
  * ArchivoPagoPanel.jsx — src/pages/rrhh/ArchivoPagoPanel.jsx
  * ─────────────────────────────────────────────────────────────────────────────
- * Nómina de transferencias en formato Pago Fácil del Banco de Chile.
+ * Nómina de transferencias en formato Pagos Masivos del Banco de Chile.
  *
  * Reemplaza al CSV genérico que ningún portal aceptaba. Además, generar la
  * nómina ahora ES el acto de pago: deja el registro en `nominas_pago` y marca
@@ -129,7 +129,7 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
             Nómina de transferencias — {periodo}
           </p>
           <p className="text-xs text-slate-400 mt-0.5">
-            Formato Pago Fácil del Banco de Chile (XLSX)
+            Formato Pagos Masivos del Banco de Chile (XLSX)
           </p>
         </div>
         <div className="flex items-center gap-2">
