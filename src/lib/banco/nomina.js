@@ -12,7 +12,7 @@
  *      otros bancos   → 07 cuenta corriente (y vista/RUT) · 08 cuenta de ahorro
  *  B RUT beneficiario*: sin puntos, sin guion y SIN dígito verificador
  *  C Dígito verificador*
- *  D Nombre beneficiario*: máx. 60
+ *  D Nombre beneficiario*: solo letras y números, máx. 60
  *  E Código banco*: 3 dígitos, de la lista del banco
  *  F Número cuenta*: máx. 20, letras y números
  *  G Monto pago*: solo la cifra
@@ -210,7 +210,8 @@ export function armarNomina(pagos, { maximoPorLinea = MAXIMO_POR_LINEA } = {}) {
     const mensaje = limpiar([p.identificador, p.glosa1, p.glosa2].filter(Boolean).join(" "), 256);
     for (const parte of dividirMonto(p.monto, maximoPorLinea)) {
       lineas.push([
-        medioPagoDe(b.codBanco, b.tipoCuenta), cuerpo, dv, limpiar(b.nombre, 60), b.codBanco, cuenta,
+        // Nombre: el banco solo acepta letras, números y espacios (sin "S.A.", guiones…)
+        medioPagoDe(b.codBanco, b.tipoCuenta), cuerpo, dv, soloAlfanumerico(b.nombre, 60), b.codBanco, cuenta,
         parte, soloAlfanumerico(p.descripcion || "", 119), (b.mail || "").slice(0, 100), mensaje,
       ]);
     }
