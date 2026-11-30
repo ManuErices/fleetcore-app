@@ -7,7 +7,7 @@
  * completar el maestro de proveedores. Puro: no toca Firestore.
  *
  * Reglas de la plantilla (hoja "Nómina de pagos masivos", ver su Instructivo):
- *  A Medio de pago*: número de 2 cifras (01, 07…), según banco y tipo de cuenta:
+ *  A Medio de pago*: número (1, 6, 7, 8; el banco lo lee como 01, 06…), según banco y tipo de cuenta:
  *      Banco de Chile → 01 cuenta corriente · 06 cuenta de ahorro
  *      otros bancos   → 07 cuenta corriente (y vista/RUT) · 08 cuenta de ahorro
  *  B RUT beneficiario*: sin puntos, sin guion y SIN dígito verificador
@@ -220,8 +220,8 @@ export function armarNomina(pagos, { maximoPorLinea = MAXIMO_POR_LINEA } = {}) {
 
 /**
  * El Excel de la nómina, listo para subir al banco (ArrayBuffer). Igual que
- * la plantilla: medio de pago como número con formato "00"; el resto como
- * texto (así Excel no borra los ceros del código de banco ni de la cuenta).
+ * la plantilla: medio de pago como número (General); el resto como texto
+ * (así Excel no borra los ceros del código de banco ni de la cuenta).
  */
 export function archivoNomina(lineas) {
   const ws = XLSX.utils.aoa_to_sheet([ENCABEZADOS, ...lineas.map(l => l.map((v, c) => (c === 0 ? v : String(v ?? ""))))]);
@@ -229,7 +229,10 @@ export function archivoNomina(lineas) {
     for (let c = 0; c < ENCABEZADOS.length; c++) {
       const ref = XLSX.utils.encode_cell({ r, c });
       if (!ws[ref]) continue;
-      if (c === 0) { ws[ref].t = "n"; ws[ref].z = "00"; }
+      // Medio de pago: número simple con formato General, exactamente como en
+      // la plantilla del banco. Con formato "00" el archivo llevaba un código de
+      // formato no estándar y el banco rechazaba la columna A.
+      if (c === 0) { ws[ref].t = "n"; ws[ref].v = Number(ws[ref].v); delete ws[ref].z; }
       else { ws[ref].t = "s"; ws[ref].z = "@"; }
     }
   }
