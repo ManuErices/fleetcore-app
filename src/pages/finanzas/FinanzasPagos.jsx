@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * 1. Toma lo pendiente de pago de una semana (del flujo de caja).
  * 2. Con los datos bancarios del maestro de proveedores arma la nómina en el
- *    formato Pago Fácil del Banco de Chile, partiendo los montos grandes en
+ *    formato Pagos Masivos del Banco de Chile (hoja «Nómina de pagos masivos»), partiendo los montos grandes en
  *    líneas de $5.000.000 como se hace hoy.
  * 3. Cuando el banco la aprueba, marca esos pagos como pagados en el flujo.
  * Además completa el maestro con nóminas y certificados ya subidos.
@@ -255,7 +255,7 @@ export default function FinanzasPagos() {
               ) : (
                 <div className="border border-cuaderno-azul rounded-md px-4 py-3 space-y-2">
                   <p className="m-0 flex items-center gap-2 text-[16px] text-cuaderno-verde"><VistoBueno tamano={14} titulo="" /> Descargada: {descargada.archivo}</p>
-                  <p className="m-0 text-[15px]">Súbela en Pago Fácil del Banco de Chile. Cuando el banco la apruebe, márcala aquí y el flujo queda al día.</p>
+                  <p className="m-0 text-[15px]">Súbela en la carga de nóminas de Pagos Masivos del Banco de Chile. Cuando el banco la apruebe, márcala aquí y el flujo queda al día.</p>
                   <div className="flex flex-wrap gap-2">
                     <Boton variante="primario" onClick={onMarcarPagados}>Marcar como pagados en el flujo</Boton>
                     <Boton variante="texto" onClick={onDescargar}>Descargar otra vez</Boton>
@@ -269,7 +269,7 @@ export default function FinanzasPagos() {
 
       <Hoja titulo="Completar fichas de proveedores">
         <p className="m-0 mb-2 text-[15px] text-cuaderno-grafito max-w-3xl">
-          Sube nóminas que ya enviaste (Excel con la plantilla de Pago Fácil) o certificados de pago del Banco de Chile (PDF). Se completan los datos bancarios que falten; lo que ya está escrito en una ficha nunca se cambia.
+          Sube nóminas que ya enviaste (Excel con la plantilla de Pagos Masivos o la antigua de Pago Fácil) o certificados de pago del Banco de Chile (PDF). Se completan los datos bancarios que falten; lo que ya está escrito en una ficha nunca se cambia.
         </p>
         <label className="flex items-center justify-center gap-2 py-4 rounded-md border-[1.5px] border-dashed border-cuaderno-columna hover:border-cuaderno-tinta hover:bg-cuaderno-papel cursor-pointer text-[16px] focus-within:ring-2 focus-within:ring-cuaderno-tinta/40">
           <IconoSubir tamano={18} className="text-cuaderno-grafito" /> Elegir nóminas o certificados

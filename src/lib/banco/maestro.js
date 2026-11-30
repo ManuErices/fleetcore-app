@@ -2,7 +2,7 @@
  * src/lib/banco/maestro.js
  * ─────────────────────────────────────────────────────────────────────────────
  * Completa el maestro de proveedores con los datos bancarios de nóminas ya
- * subidas (plantilla Pago Fácil) y certificados de pago del Banco de Chile.
+ * subidas (plantillas Pagos Masivos o Pago Fácil) y certificados de pago del Banco de Chile.
  *
  * Regla de oro: nunca pisa un dato que ya existe. Solo llena lo vacío, y crea
  * fichas nuevas únicamente para los RUT que se elijan.

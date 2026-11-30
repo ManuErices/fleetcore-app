@@ -1,15 +1,25 @@
 /**
  * src/lib/banco/nomina.js
  * ─────────────────────────────────────────────────────────────────────────────
- * Arma la nómina de pagos en el formato de la plantilla "Pago Fácil" del Banco
- * de Chile (v4), y lee nóminas ya subidas para completar el maestro de
- * proveedores. Puro: no toca Firestore.
+ * Arma la nómina de pagos en el formato de la plantilla "Pagos Masivos" del
+ * Banco de Chile (la que acepta la carga de nóminas de proveedores), y lee
+ * nóminas ya subidas (de esta plantilla o de la antigua "Pago Fácil") para
+ * completar el maestro de proveedores. Puro: no toca Firestore.
  *
- * Reglas de la plantilla:
- *  · Hoja "Nomina", columnas en este orden, con estos encabezados exactos.
- *  · RUT sin puntos, con guion. Cuenta sin guiones ni puntos. Código de banco
- *    de 3 dígitos. Tipo de cuenta CTD (corriente), AHB (ahorro), JUV (vista).
- *  · Sin tildes ni caracteres especiales en ningún campo.
+ * Reglas de la plantilla (hoja "Nómina de pagos masivos", ver su Instructivo):
+ *  A Medio de pago*: número de 2 cifras (01, 07…), según banco y tipo de cuenta:
+ *      Banco de Chile → 01 cuenta corriente · 06 cuenta de ahorro
+ *      otros bancos   → 07 cuenta corriente (y vista/RUT) · 08 cuenta de ahorro
+ *  B RUT beneficiario*: sin puntos, sin guion y SIN dígito verificador
+ *  C Dígito verificador*
+ *  D Nombre beneficiario*: máx. 60
+ *  E Código banco*: 3 dígitos, de la lista del banco
+ *  F Número cuenta*: máx. 20, letras y números
+ *  G Monto pago*: solo la cifra
+ *  H Descripción pago: solo letras y números, máx. 119
+ *  I Mail de destino para aviso · J Mensaje: máx. 256
+ * La versión anterior generaba la plantilla "Pago Fácil" (RUT con guion en
+ * la columna A…) y el banco la rechazaba fila por fila.
  *  · Nombre de archivo solo con letras, números y espacios.
  * Y la práctica de MPF: los pagos de más de $5.000.000 van partidos en líneas
  * de $5.000.000 (así aparecen en las nóminas y en la cartola).
@@ -20,6 +30,25 @@ import { rutValido } from "./cartolas.js";
 export const MAXIMO_POR_LINEA = 5_000_000;
 
 export const ENCABEZADOS = [
+  "MEDIO DE PAGO*", "RUT BENEFICIARIO*", "DÍGITO VERIFICADOR RUT BENEFICIARIO*", "NOMBRE BENEFICIARIO*",
+  "CÓDIGO BANCO*", "NÚMERO CUENTA*", "MONTO PAGO*", "DESCRIPCIÓN PAGO", "MAIL DE DESTINO PARA AVISO", "MENSAJE",
+];
+export const HOJA_NOMINA = "Nómina de pagos masivos";
+
+/** Bancos que admite la plantilla Pagos Masivos (hoja "Codigos Banco y Medios de Pago"). */
+export const CODIGOS_PAGO_MASIVO = new Set([
+  "001", "028", "055", "012", "017", "051", "009", "057", "053", "037", "049", "504", "016",
+  "672", "741", "031", "039", "027", "697", "875", "729", "014", "732", "041", "730",
+]);
+
+/** Medio de pago (número) según banco y tipo de cuenta (CTD/AHB/JUV). */
+export function medioPagoDe(codBanco, tipoCuenta) {
+  if (codBanco === "001") return tipoCuenta === "AHB" ? 6 : 1;
+  return tipoCuenta === "AHB" ? 8 : 7;
+}
+
+// Plantilla antigua "Pago Fácil": solo para leer nóminas ya subidas
+export const ENCABEZADOS_PAGO_FACIL = [
   "Rut Beneficiario *", "Nombre Beneficiario*", "Cuenta beneficiario*", "Cod Banco *", "Monto*",
   "Tipo de Cuenta*", "Identificador ", "Descripcion del Pago", "Mail destinatario",
   "Campo Libre 1  (Glosa 1)", "Campo Libre 2 (Glosa 2)",
@@ -57,6 +86,10 @@ export const BANCOS_NOMINA = [
   { codigo: "746", nombre: "Fintual",                  maestro: "",                    patron: /fintual/ },
   { codigo: "747", nombre: "Metromuv",                 maestro: "",                    patron: /metromuv/ },
   { codigo: "875", nombre: "Mercado Pago",             maestro: "Mercado Pago",        patron: /mercado ?pago/ },
+  { codigo: "017", nombre: "Banco do Brasil",          maestro: "",                    patron: /brasil/ },
+  { codigo: "057", nombre: "Banco Paris",              maestro: "",                    patron: /\bparis\b/ },
+  { codigo: "504", nombre: "BBVA",                     maestro: "",                    patron: /bbva|bilbao/ },
+  { codigo: "027", nombre: "Itau Corpbanca",           maestro: "",                    patron: /^itau corpbanca$/ },
 ];
 
 const sinTildes = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -91,7 +124,18 @@ export function limpiar(texto, maximo) {
     .replace(/[^A-Za-z0-9 .,\-]/g, " ").replace(/\s+/g, " ").trim();
   return maximo ? t.slice(0, maximo).trim() : t;
 }
-/** RUT como lo pide la plantilla: sin puntos, con guion, K mayúscula. */
+/** Solo letras, números y espacios (la descripción del pago no admite más). */
+export function soloAlfanumerico(texto, maximo) {
+  const t = sinTildes(texto).replace(/[ñÑ]/g, m => (m === "ñ" ? "n" : "N"))
+    .replace(/[^A-Za-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  return maximo ? t.slice(0, maximo).trim() : t;
+}
+/** { cuerpo, dv } de un RUT: sin puntos ni guion, K mayúscula. */
+export function partesRut(rut) {
+  const s = String(rut ?? "").replace(/[^0-9kK]/g, "").toUpperCase();
+  return s.length >= 2 ? { cuerpo: s.slice(0, -1).replace(/^0+/, ""), dv: s.slice(-1) } : { cuerpo: "", dv: "" };
+}
+/** RUT con guion (formato interno y de la plantilla antigua), K mayúscula. */
 export function rutNomina(rut) {
   const s = String(rut ?? "").replace(/[^0-9kK]/g, "").toUpperCase();
   return s.length >= 2 ? `${s.slice(0, -1)}-${s.slice(-1)}` : "";
@@ -150,39 +194,48 @@ export function armarNomina(pagos, { maximoPorLinea = MAXIMO_POR_LINEA } = {}) {
   pagos.forEach((p, i) => {
     const b = p.beneficiario || {};
     const e = [];
+    const cuenta = String(b.cuenta || "").replace(/[^A-Za-z0-9]/g, "");
     if (!b.rut || !rutValido(b.rut)) e.push("RUT inválido");
     if (!b.nombre) e.push("falta el nombre");
-    if (!b.cuenta || b.cuenta.length > 18) e.push("número de cuenta inválido");
+    if (!cuenta || cuenta.length > 20) e.push("número de cuenta inválido");
     if (!/^\d{3}$/.test(b.codBanco || "")) e.push("banco sin código");
+    else if (!CODIGOS_PAGO_MASIVO.has(b.codBanco)) e.push("banco no admitido en la nómina del Banco de Chile");
     if (!["CTD", "AHB", "JUV"].includes(b.tipoCuenta)) e.push("tipo de cuenta");
     if (!(Math.round(p.monto) > 0)) e.push("monto");
-    const tope = b.codBanco === "001" ? 99_999_999_999 : 9_999_999_999;   // NUM(11) Banco de Chile, NUM(10) otros
+    const tope = b.codBanco === "001" ? 99_999_999_999 : 9_999_999_999;
     if (Math.round(p.monto) > tope) e.push("monto sobre el máximo del banco");
     if (e.length) { errores.push({ indice: i, pago: p, errores: e }); return; }
+    const { cuerpo, dv } = partesRut(b.rut);
+    // La glosa libre va en Mensaje; la descripción solo admite letras y números
+    const mensaje = limpiar([p.identificador, p.glosa1, p.glosa2].filter(Boolean).join(" "), 256);
     for (const parte of dividirMonto(p.monto, maximoPorLinea)) {
       lineas.push([
-        rutNomina(b.rut), limpiar(b.nombre, 50), b.cuenta, b.codBanco, parte, b.tipoCuenta,
-        limpiar(p.identificador || "", 20), limpiar(p.descripcion || "", 30), (b.mail || "").slice(0, 100),
-        limpiar(p.glosa1 || "", 30), limpiar(p.glosa2 || "", 30),
+        medioPagoDe(b.codBanco, b.tipoCuenta), cuerpo, dv, limpiar(b.nombre, 60), b.codBanco, cuenta,
+        parte, soloAlfanumerico(p.descripcion || "", 119), (b.mail || "").slice(0, 100), mensaje,
       ]);
     }
   });
-  return { lineas, errores, total: lineas.reduce((s, l) => s + l[4], 0) };
+  return { lineas, errores, total: lineas.reduce((s, l) => s + l[6], 0) };
 }
 
-/** El Excel de la nómina, listo para subir al banco (ArrayBuffer). */
+/**
+ * El Excel de la nómina, listo para subir al banco (ArrayBuffer). Igual que
+ * la plantilla: medio de pago como número con formato "00"; el resto como
+ * texto (así Excel no borra los ceros del código de banco ni de la cuenta).
+ */
 export function archivoNomina(lineas) {
-  const ws = XLSX.utils.aoa_to_sheet([ENCABEZADOS, ...lineas]);
-  // Código de banco y cuenta como texto, para que Excel no borre los ceros a la izquierda.
+  const ws = XLSX.utils.aoa_to_sheet([ENCABEZADOS, ...lineas.map(l => l.map((v, c) => (c === 0 ? v : String(v ?? ""))))]);
   for (let r = 1; r <= lineas.length; r++) {
-    for (const c of [2, 3]) {
+    for (let c = 0; c < ENCABEZADOS.length; c++) {
       const ref = XLSX.utils.encode_cell({ r, c });
-      if (ws[ref]) { ws[ref].t = "s"; ws[ref].v = String(ws[ref].v); ws[ref].z = "@"; }
+      if (!ws[ref]) continue;
+      if (c === 0) { ws[ref].t = "n"; ws[ref].z = "00"; }
+      else { ws[ref].t = "s"; ws[ref].z = "@"; }
     }
   }
-  ws["!cols"] = [12, 40, 16, 9, 12, 9, 12, 30, 30, 20, 20].map(w => ({ wch: w }));
+  ws["!cols"] = [18, 22, 20, 42, 16, 29, 25, 23, 23, 34].map(w => ({ wch: w }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Nomina");
+  XLSX.utils.book_append_sheet(wb, ws, HOJA_NOMINA);
   return XLSX.write(wb, { bookType: "xlsx", type: "array" });
 }
 
@@ -200,22 +253,29 @@ export function nombreArchivoNomina(empresa, fecha = new Date()) {
  */
 export function leerNominaAnterior(arrayBuffer) {
   const libro = XLSX.read(arrayBuffer, { type: "array" });
-  const nombreHoja = libro.SheetNames.find(n => plano(n) === "nomina") || libro.SheetNames[0];
+  const nombreHoja = libro.SheetNames.find(n => plano(n).includes("nomina")) || libro.SheetNames[0];
   const filas = XLSX.utils.sheet_to_json(libro.Sheets[nombreHoja], { header: 1, raw: false, defval: "" });
   const iEnc = filas.findIndex(f => f.some(c => /rut beneficiario/i.test(String(c))));
   if (iEnc < 0) throw new Error("No parece una nómina del Banco de Chile: falta la columna «Rut Beneficiario».");
   const enc = filas[iEnc].map(c => plano(c));
   const col = (re) => enc.findIndex(c => re.test(c));
-  const c = { rut: col(/^rut/), nombre: col(/^nombre/), cuenta: col(/^cuenta/), banco: col(/cod banco/), tipo: col(/tipo de cuenta/), mail: col(/mail/) };
+  // Plantilla Pagos Masivos (DV aparte, medio de pago) o la antigua Pago Fácil
+  const masivos = col(/^digito verificador/) >= 0;
+  const c = masivos
+    ? { rut: col(/^rut beneficiario/), dv: col(/^digito verificador/), nombre: col(/^nombre/), cuenta: col(/^numero cuenta/),
+        banco: col(/^codigo banco/), medio: col(/^medio de pago/), mail: col(/mail/) }
+    : { rut: col(/^rut/), nombre: col(/^nombre/), cuenta: col(/^cuenta/), banco: col(/cod banco/), tipo: col(/tipo de cuenta/), mail: col(/mail/) };
   const vistos = new Map();
   for (const f of filas.slice(iEnc + 1)) {
-    const rut = rutNomina(f[c.rut]);
+    const rut = rutNomina(masivos ? `${f[c.rut]}${f[c.dv]}` : f[c.rut]);
     if (!rut || !rutValido(rut)) continue;
     const banco = bancoDe(f[c.banco]);
+    const medio = masivos ? Number(String(f[c.medio]).replace(/\D/g, "")) : 0;
     const b = {
       rut, nombre: String(f[c.nombre] || "").trim(), cuenta: soloDigitos(f[c.cuenta]),
       codBanco: banco?.codigo || "", banco: banco?.maestro || banco?.nombre || "",
-      tipoCuenta: tipoCuentaDe(f[c.tipo]), mail: emailOk(f[c.mail]) ? String(f[c.mail]).trim() : "",
+      tipoCuenta: masivos ? ([6, 8].includes(medio) ? "AHB" : [1, 7].includes(medio) ? "CTD" : "") : tipoCuentaDe(f[c.tipo]),
+      mail: emailOk(f[c.mail]) ? String(f[c.mail]).trim() : "",
     };
     vistos.set(`${rut}|${b.cuenta}`, b);
   }
