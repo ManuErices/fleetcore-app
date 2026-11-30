@@ -4,8 +4,10 @@
  * Generación de la nómina de transferencias y su registro histórico.
  *
  * Reemplaza al CSV genérico anterior, que ningún portal bancario aceptaba tal
- * cual. El formato es el "Pago Fácil" del Banco de Chile: un XLSX con la hoja
- * `Nomina` y once columnas de largo y tipo fijos.
+ * cual. El formato es el de "Pagos Masivos" del Banco de Chile (hoja «Nómina de
+ * pagos masivos», 10 columnas), el mismo que usa Finanzas para proveedores:
+ * se genera con src/lib/banco/nomina.js. La plantilla antigua "Pago Fácil"
+ * (RUT con guion en la columna A) el banco la rechazaba fila por fila.
  *
  * Dos decisiones de diseño que conviene tener presentes:
  *
@@ -19,7 +21,7 @@
  *     para el sistema.
  */
 
-import * as XLSX from 'xlsx';
+import { archivoNomina, medioPagoDe, partesRut, soloAlfanumerico, CODIGOS_PAGO_MASIVO } from '../../lib/banco/nomina';
 import { db } from '../../lib/firebase';
 import {
   collection, doc, writeBatch, serverTimestamp,
@@ -74,6 +76,7 @@ export function lineaDePago({ trabajador, monto, glosa, descripcion }) {
   // cuenta del propio Banco de Chile (NUM(10) contra NUM(11)).
   const topeMonto = cod === '001' ? 99999999999 : 9999999999;
   if (total > topeMonto) faltan.push('monto sobre el máximo del formato');
+  if (cod && !CODIGOS_PAGO_MASIVO.has(cod)) faltan.push('banco no admitido en Pagos Masivos del Banco de Chile');
 
   if (faltan.length) {
     return { ok: false, trabajadorId: trabajador?.id, nombre, rut, faltan };
@@ -108,44 +111,26 @@ export function prepararNomina(pagos) {
 
 // ─── Archivo XLSX ─────────────────────────────────────────────────────────────
 
-const CABECERAS = [
-  'Rut Beneficiario *', 'Nombre Beneficiario*', 'Cuenta beneficiario*',
-  'Cod Banco *', 'Monto*', 'Tipo de Cuenta*', 'Identificador ',
-  'Descripcion del Pago', 'Mail destinatario',
-  'Campo Libre 1  (Glosa 1)', 'Campo Libre 2 (Glosa 2)',
-];
-
 /**
- * Descarga el XLSX en el formato Pago Fácil.
+ * Descarga el XLSX en el formato Pagos Masivos del Banco de Chile.
+ * Descripción → columna H (solo letras y números, 119); glosa → Mensaje (J).
  * El nombre del archivo solo admite letras, números y espacios.
  */
 export function descargarNominaBancoChile(lineas, nombreArchivo) {
-  const filas = lineas.map(l => ({
-    [CABECERAS[0]]: l.rut,
-    [CABECERAS[1]]: l.nombre,
-    // Como texto: un número de cuenta con ceros a la izquierda los pierde
-    // si Excel lo interpreta como número.
-    [CABECERAS[2]]: String(l.cuenta),
-    [CABECERAS[3]]: l.codBanco,
-    [CABECERAS[4]]: l.monto,
-    [CABECERAS[5]]: l.tipoCuenta,
-    [CABECERAS[6]]: l.identificador || '',
-    [CABECERAS[7]]: l.descripcion || '',
-    [CABECERAS[8]]: l.mail || '',
-    [CABECERAS[9]]: l.glosa || '',
-    [CABECERAS[10]]: '',
-  }));
-
-  const ws = XLSX.utils.json_to_sheet(filas, { header: CABECERAS });
-  ws['!cols'] = [
-    { wch: 12 }, { wch: 34 }, { wch: 20 }, { wch: 10 }, { wch: 12 },
-    { wch: 14 }, { wch: 18 }, { wch: 26 }, { wch: 26 }, { wch: 26 }, { wch: 26 },
-  ];
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Nomina');
-
+  const filas = lineas.map(l => {
+    const { cuerpo, dv } = partesRut(l.rut);
+    return [
+      medioPagoDe(l.codBanco, l.tipoCuenta), cuerpo, dv, l.nombre, l.codBanco, String(l.cuenta),
+      l.monto, soloAlfanumerico(l.descripcion || '', 119), l.mail || '', l.glosa || '',
+    ];
+  });
+  const buffer = archivoNomina(filas);
   const limpio = limpiar(nombreArchivo, 80).replace(/[^A-Z0-9 ]/g, ' ').trim() || 'Nomina';
-  XLSX.writeFile(wb, `${limpio}.xlsx`);
+  const url = URL.createObjectURL(new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = `${limpio}.xlsx`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // ─── Registro en Firestore ────────────────────────────────────────────────────
@@ -168,7 +153,7 @@ export async function registrarNomina(empresaId, {
 
   batch.set(nominaRef, {
     tipo, mes, anio,
-    banco: 'Banco de Chile (Pago Fácil)',
+    banco: 'Banco de Chile (Pagos Masivos)',
     glosa: glosa || '',
     fecha: fechaISO,
     cantidad: lineas.length,
