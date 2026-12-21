@@ -6,6 +6,7 @@ import { cargarCobrosRental, cargarPagosRRHH } from "../../lib/finanzas/referenc
 import { cobrosDeCuenta, tipoCuentaRRHH, resumirSueldos, sumarMeses } from "../../lib/finanzas/referencias";
 import { mesActualISO } from "../../lib/fechas";
 import ModalProveedor from "./ModalProveedor";
+import { desgloseDe } from "../../lib/finanzas/facturasCelda.js";
 import {
   Cifra, Titulo, Resaltado, LineaGuia, Boton, VistoBueno,
   IconoCerrar, IconoCopiar, IconoExterno, casoOracion, casoTitulo,
@@ -29,6 +30,7 @@ import {
  *  - empresaId
  *  - cuenta, proveedor (ficha resuelta o null), proveedores (lista del maestro)
  *  - weekColumns, payments, paymentsPaid, paymentNotas
+ *  - paymentFacturas: desglose en facturas por celda (se lista por separado)
  *  - bloqueado: true si hay un modal del flujo abierto encima
  *  - onClose(), onEditarCuenta(cuenta)
  *  - onVincularProveedor(cuentaId, proveedorId): async, lanza si falla
@@ -120,7 +122,7 @@ function Pendiente({ children, accion, onAccion }) {
 // ─── Panel ────────────────────────────────────────────────────────────────────
 export default function PanelDetalleCuenta({
   empresaId, cuenta, proveedor, proveedores,
-  weekColumns, payments, paymentsPaid, paymentNotas,
+  weekColumns, payments, paymentsPaid, paymentNotas, paymentFacturas = {},
   bloqueado = false, onClose, onEditarCuenta, onVincularProveedor, obraId = null,
 }) {
   const esIngreso = cuenta.categoria === "INGRESOS";
@@ -220,10 +222,11 @@ export default function PanelDetalleCuenta({
   const semanas = useMemo(() => weekColumns
     .map(w => {
       const key = `${cuenta.id}-${w.key}`;
-      return { ...w, monto: payments[key] || 0, pagado: !!paymentsPaid[key], nota: paymentNotas[key] || "" };
+      const monto = payments[key] || 0;
+      return { ...w, monto, pagado: !!paymentsPaid[key], nota: paymentNotas[key] || "", facturas: desgloseDe(monto, paymentFacturas[key]) };
     })
     .filter(w => w.monto !== 0),
-  [weekColumns, payments, paymentsPaid, paymentNotas, cuenta.id]);
+  [weekColumns, payments, paymentsPaid, paymentNotas, paymentFacturas, cuenta.id]);
 
   const totalFlujo = semanas.reduce((s, w) => s + w.monto, 0);
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
@@ -322,6 +325,9 @@ export default function PanelDetalleCuenta({
                     onClick={() => onCopiar("todo", textoTransferencia(p))}>
                     {copiado === "todo" ? <><VistoBueno tamano={16} titulo="" /> Datos copiados</> : <><IconoCopiar /> Copiar datos de transferencia</>}
                   </Boton>
+                  <Boton variante="texto" className="w-full mt-1 text-[15px] text-cuaderno-grafito" onClick={() => setEditandoFicha(true)}>
+                    ¿Cambió la cuenta? Editar datos de transferencia
+                  </Boton>
                 </>
               )}
 
@@ -394,6 +400,16 @@ export default function PanelDetalleCuenta({
                     <div className="min-w-0">
                       {w.pagado && <Resaltado color="menta" className="text-[15px]">pagado</Resaltado>}
                       {w.nota && <p className="m-0 text-[14px] text-cuaderno-grafito leading-snug">* {w.nota}</p>}
+                      {w.facturas?.length > 1 && (
+                        <ul className="m-0 p-0 list-none text-[14px] text-cuaderno-grafito leading-snug">
+                          {w.facturas.map((f, i) => (
+                            <li key={i} className="flex justify-between gap-2">
+                              <span className="truncate">{f.documento || `Factura ${i + 1}`}</span>
+                              <Cifra valor={esIngreso ? f.monto : -f.monto} escala="pesos" color="grafito" />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                     <span className="inline-flex items-center gap-1 text-[17px]">
                       <Cifra valor={w.monto} escala="pesos" color={w.pagado ? "grafito" : "auto"} />

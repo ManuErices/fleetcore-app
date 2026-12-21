@@ -238,7 +238,8 @@ export const Campo = React.forwardRef(function Campo(
   return (
     <label className={`flex flex-col gap-0.5 text-sm text-cuaderno-grafito ${className}`}>
       {etiqueta}
-      <Control ref={ref} className={`${LINEA_CAMPO} ${borde} ${as === "textarea" ? "resize-none py-1" : ""}`} {...props}>
+      <Control ref={ref} aria-invalid={error ? true : undefined}
+        className={`${LINEA_CAMPO} ${borde} ${as === "textarea" ? "resize-none py-1" : ""}`} {...props}>
         {children}
       </Control>
       {error

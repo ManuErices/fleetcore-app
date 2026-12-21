@@ -28,6 +28,7 @@ export default function SelectorProveedor({ empresaId, proveedores, value, onCha
   const [abierto, setAbierto] = useState(false);
   const [activo, setActivo] = useState(0);
   const [creando, setCreando] = useState(false);
+  const [editando, setEditando] = useState(false);
   const inputRef = useRef(null);
   const listaId = useId();
 
@@ -86,7 +87,11 @@ export default function SelectorProveedor({ empresaId, proveedores, value, onCha
               {seleccionado.rut || "sin RUT"}, {MEDIO_LABEL[seleccionado.medioPago] || "sin medio de pago"}
             </p>
           </div>
-          <Boton variante="texto" className="text-[15px]"
+          {/* Editar la ficha (datos de transferencia, contacto) sin salir de la cuenta */}
+          <Boton variante="texto" className="text-[15px]" onClick={() => setEditando(true)}>
+            Editar
+          </Boton>
+          <Boton variante="texto" className="text-[15px] text-cuaderno-grafito"
             onClick={() => { setBuscando(true); setTimeout(() => inputRef.current?.focus(), 0); }}>
             Cambiar
           </Boton>
@@ -95,6 +100,9 @@ export default function SelectorProveedor({ empresaId, proveedores, value, onCha
           </Boton>
         </div>
         {modalCrear}
+        {editando && (
+          <ModalProveedor empresaId={empresaId} proveedor={seleccionado} onClose={() => setEditando(false)} />
+        )}
       </>
     );
   }

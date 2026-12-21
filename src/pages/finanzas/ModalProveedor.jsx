@@ -67,10 +67,26 @@ export default function ModalProveedor({ empresaId, proveedor, nombreInicial = "
     if (errores[claveError]) setErrores(e => ({ ...e, [claveError]: undefined }));
   };
 
+  // Lleva la vista al primer campo con error. El formulario es largo y el
+  // error (por ejemplo, un RUT guardado antes con mal dígito verificador)
+  // podía quedar arriba, fuera de la vista: al apretar "Guardar cambios"
+  // parecía que el modal no dejaba modificar nada.
+  const mostrarPrimerError = () => setTimeout(() => {
+    const dialogo = Array.from(document.querySelectorAll('[role="dialog"]')).pop();
+    const campo = dialogo?.querySelector('[aria-invalid="true"]');
+    campo?.scrollIntoView({ block: "center", behavior: "smooth" });
+    campo?.focus({ preventScroll: true });
+  }, 0);
+
   async function guardar() {
     const errs = validarProveedor(form);
     setErrores(errs);
-    if (Object.keys(errs).length) return;
+    const mensajes = Object.values(errs).filter(Boolean);
+    if (mensajes.length) {
+      setErrorGuardar(`No se guardó. ${mensajes.join(". ")}.`);
+      mostrarPrimerError();
+      return;
+    }
     setGuardando(true);
     setErrorGuardar(null);
     try {
@@ -79,7 +95,12 @@ export default function ModalProveedor({ empresaId, proveedor, nombreInicial = "
       onClose();
     } catch (e) {
       console.error("Error guardando proveedor:", e);
-      if (e.code === "rut-duplicado") setErrores(prev => ({ ...prev, rut: e.message }));
+      if (e.code === "rut-duplicado") {
+        setErrores(prev => ({ ...prev, rut: e.message }));
+        setErrorGuardar(`No se guardó. ${e.message}. Edita esa ficha o cambia el RUT.`);
+        mostrarPrimerError();
+      }
+      else if (e.code === "permission-denied") setErrorGuardar("Tu usuario no tiene permiso para modificar proveedores en esta empresa.");
       else setErrorGuardar("No se pudo guardar el proveedor. Revisa tu conexión e intenta de nuevo.");
       setGuardando(false);
     }

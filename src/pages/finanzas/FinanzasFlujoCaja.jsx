@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { onSnapshot, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, query, orderBy, serverTimestamp, writeBatch, where, documentId } from "firebase/firestore";
 import { rellenarRecurrentes, saldosProyectados } from "../../lib/finanzas/caja.js";
+import { desgloseDe, documentoCelda } from "../../lib/finanzas/facturasCelda.js";
 import { cuentaEsDeObra } from "../../lib/finanzas/ingresos.js";
 import { db } from "../../lib/firebase";
 import { useEmpresa } from "../../lib/useEmpresa";
@@ -441,17 +442,96 @@ function bordeSemana(i, weeks) {
   return "border-l border-l-cuaderno-linea";
 }
 
+// ─── Modal: varias facturas en la misma semana ──────────────────────────────
+// Cada factura queda en su renglón dentro de la celda; el flujo sigue sumando
+// la celda para el saldo (ver lib/finanzas/facturasCelda.js).
+const LINEA_VACIA = () => ({ monto: "", documento: "" });
+
+function ModalFacturas({ titulo, subtitulo, inicial, isEgreso, onSave, onClose }) {
+  const [lineas, setLineas] = useState(() => (inicial?.length ? inicial : [LINEA_VACIA(), LINEA_VACIA()]));
+  const [enfocar, setEnfocar] = useState(null);
+  const refsMonto = useRef([]);
+
+  useEffect(() => {
+    // Al abrir: el primer monto vacío; al agregar: el renglón nuevo.
+    const i = enfocar ? enfocar.i : Math.max(0, lineas.findIndex(l => !l.monto));
+    refsMonto.current[i]?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enfocar]);
+
+  const cambiar = (i, campo, valor) => setLineas(ls => ls.map((l, j) => (j === i ? { ...l, [campo]: valor } : l)));
+  const agregar = () => { setLineas(ls => [...ls, LINEA_VACIA()]); setEnfocar({ i: lineas.length }); };
+  const quitar = (i) => setLineas(ls => (ls.length > 1 ? ls.filter((_, j) => j !== i) : [LINEA_VACIA()]));
+  const total = lineas.reduce((s, l) => s + parseInput(l.monto), 0);
+  const conMonto = lineas.filter(l => parseInput(l.monto) > 0).length;
+  const guardar = () => onSave(documentoCelda(lineas, isEgreso));
+
+  return (
+    <ModalCuaderno titulo={titulo} subtitulo={subtitulo} ancho="max-w-md" onClose={onClose}
+      pie={
+        <div className="flex gap-2">
+          <Boton className="flex-1" onClick={onClose}>Cancelar</Boton>
+          <Boton variante="primario" className="flex-1" onClick={guardar}>
+            {conMonto > 1 ? `Guardar ${conMonto} facturas` : "Guardar"}
+          </Boton>
+        </div>
+      }>
+      <div>
+        <div className="grid grid-cols-[1fr_9rem_2.75rem] gap-x-3 text-[14px] text-cuaderno-grafito">
+          <span>N° de factura o detalle</span><span className="text-right pr-1">Monto</span><span />
+        </div>
+        {lineas.map((l, i) => (
+          <div key={i} className="grid grid-cols-[1fr_9rem_2.75rem] gap-x-3 items-end">
+            <Campo aria-label={`Documento de la factura ${i + 1}`} value={l.documento} maxLength={40}
+              onChange={e => cambiar(i, "documento", e.target.value)} placeholder={`Factura ${i + 1}`} />
+            <Campo ref={el => { refsMonto.current[i] = el; }} aria-label={`Monto de la factura ${i + 1}`}
+              inputMode="numeric" value={l.monto} placeholder="0"
+              onChange={e => cambiar(i, "monto", fmtInput(e.target.value))}
+              onKeyDown={e => {
+                if (e.key === "Enter") { e.preventDefault(); guardar(); }
+                // "+" en el monto agrega otra factura, igual que en la celda
+                if (e.key === "+") { e.preventDefault(); agregar(); }
+              }}
+              className="[&_input]:text-right" />
+            <Boton variante="icono" className="!w-9 !h-9 border-0 text-cuaderno-grafito hover:text-cuaderno-roja"
+              aria-label={`Quitar factura ${i + 1}`} title="Quitar" onClick={() => quitar(i)}>
+              <IconoBorrar tamano={13} />
+            </Boton>
+          </div>
+        ))}
+        <Boton variante="texto" className="mt-3 text-[16px]" onClick={agregar}>
+          <IconoMas tamano={13} /> Agregar otra factura
+        </Boton>
+      </div>
+      <LineaGuia etiqueta="Total de la semana" className="text-[18px]">
+        <Cifra valor={isEgreso ? -total : total} escala="pesos" vacio="$0" raya="doble" />
+      </LineaGuia>
+      <p className="m-0 -mt-3 text-[13px] text-cuaderno-grafito">
+        En la celda se ve cada factura por separado; el saldo usa el total. Escribe "+" en un monto para agregar otra.
+      </p>
+    </ModalCuaderno>
+  );
+}
+
 // ─── Celda editable ─────────────────────────────────────────────────────────
 function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
   onSave, onTogglePaid, onNota,
   isDragging, isDragOver, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd,
-  enPropuesta = false, cambiada = false, original = 0, t = 1 }) {
+  enPropuesta = false, cambiada = false, original = 0, t = 1,
+  facturas = null, onGuardarFacturas, tituloFacturas = "", subtituloFacturas = "" }) {
 
   const [editing, setEditing]   = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [showNota, setShowNota] = useState(false);
   const [notaVal, setNotaVal]   = useState(nota || "");
+  // null = cerrado; si no, las líneas con que se abre el modal de facturas
+  const [facturasIniciales, setFacturasIniciales] = useState(null);
+  const saltarCommit = useRef(false);
   const inputRef = useRef(null);
+  // Las facturas son del flujo real: en una propuesta solo se ensayan totales.
+  const puedeDesglosar = !enPropuesta && !!onGuardarFacturas;
+  const abrirFacturas = (lineas) => setFacturasIniciales(lineas);
+  const desdeDesglose = () => facturas.map(f => ({ monto: fmtInput(f.monto), documento: f.documento }));
 
   const isEmpty = !value || value === 0;
   // Modo propuesta: `value` es lo propuesto y `original` lo que hay hoy. En el
@@ -463,14 +543,25 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
   const avanceEscrito = Math.max(0, Math.min(1, (t - 0.3) / 0.7));
 
   const startEdit = () => {
+    // Una celda con varias facturas se edita factura por factura
+    if (puedeDesglosar && facturas) { abrirFacturas(desdeDesglose()); return; }
+    saltarCommit.current = false;
     setInputVal(value ? fmtInput(Math.abs(value)) : "");
     setEditing(true);
     setTimeout(() => inputRef.current?.focus(), 0);
   };
   const commit = () => {
+    if (saltarCommit.current) { saltarCommit.current = false; return; }
     const n = parseInput(inputVal);
     onSave(isEgreso ? -n : n);
     setEditing(false);
+  };
+  // "+" mientras se escribe un monto: pasa a varias facturas, con lo escrito
+  // como la primera.
+  const pasarAFacturas = () => {
+    saltarCommit.current = true;
+    setEditing(false);
+    abrirFacturas([{ monto: inputVal, documento: "" }, LINEA_VACIA()]);
   };
 
   return (
@@ -496,7 +587,11 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
             aria-label="Monto en pesos"
             onChange={e => setInputVal(fmtInput(e.target.value))}
             onBlur={commit}
-            onKeyDown={e => { if(e.key==="Enter"||e.key==="Tab") { e.preventDefault(); commit(); } if(e.key==="Escape") setEditing(false); }}
+            onKeyDown={e => {
+              if (e.key === "+" && puedeDesglosar) { e.preventDefault(); pasarAFacturas(); return; }
+              if (e.key==="Enter"||e.key==="Tab") { e.preventDefault(); commit(); }
+              if (e.key==="Escape") { saltarCommit.current = true; setEditing(false); }
+            }}
             className="w-full min-w-0 text-right text-[16px] bg-cuaderno-tarjeta border-0 border-b-[1.5px] border-cuaderno-tinta text-cuaderno-tinta focus:outline-none px-1"/>
         </div>
       ) : (
@@ -525,8 +620,22 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
                 )}
               </span>
             </span>
+          ) : !!mostrado && facturas?.length > 1 ? (
+            // Varias facturas: cada una en su renglón, sin sumar
+            <span className="flex flex-col items-end leading-[1.15] py-1 text-[14px]"
+              title={facturas.map(f => `${f.documento || "Factura"}: $${f.monto.toLocaleString("es-CL")}`).join("\n")}>
+              {(facturas.length > 3 ? facturas.slice(0, 2) : facturas).map((f, i) => (
+                <span key={i} className="inline-flex items-center gap-0.5">
+                  {i === 0 && nota && <span className="text-[13px] text-cuaderno-grafito" title={nota}>*</span>}
+                  <Cifra valor={isEgreso ? -f.monto : f.monto} color={paid ? "grafito" : "auto"} />
+                  {paid && i === 0 && <VistoBueno tamano={11} />}
+                </span>
+              ))}
+              {facturas.length > 3 && <span className="text-[12px] text-cuaderno-grafito">y {facturas.length - 2} más</span>}
+            </span>
           ) : !!mostrado && (
-            <span className="inline-flex items-center gap-0.5 text-[16px]">
+            <span className="inline-flex items-center gap-0.5 text-[16px]"
+              title={facturas?.[0]?.documento ? `Factura ${facturas[0].documento}` : undefined}>
               {nota && <span className="text-[14px] text-cuaderno-grafito" title={nota}>*</span>}
               <Cifra valor={mostrado} color={paid ? "grafito" : "auto"} />
               {paid && <VistoBueno tamano={12} />}
@@ -548,9 +657,24 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
                   nota ? "border-cuaderno-tinta text-cuaderno-tinta" : "border-cuaderno-renglon text-cuaderno-grafito hover:border-cuaderno-tinta"}`}>
                 <IconoNota tamano={10} />
               </button>
+              {puedeDesglosar && (
+                <button onClick={e => { e.stopPropagation(); abrirFacturas(facturas ? desdeDesglose() : [{ monto: fmtInput(Math.abs(value)), documento: "" }, LINEA_VACIA()]); }}
+                  title="Separar en varias facturas" aria-label="Separar en varias facturas"
+                  className={`w-[18px] h-[18px] rounded-[3px] border flex items-center justify-center bg-cuaderno-tarjeta ${
+                    facturas?.length > 1 ? "border-cuaderno-tinta text-cuaderno-tinta" : "border-cuaderno-renglon text-cuaderno-grafito hover:border-cuaderno-tinta"}`}>
+                  <IconoMas tamano={10} />
+                </button>
+              )}
             </div>
           )}
         </div>
+      )}
+
+      {facturasIniciales && (
+        <ModalFacturas titulo={tituloFacturas || "Facturas de la semana"} subtitulo={subtituloFacturas}
+          inicial={facturasIniciales} isEgreso={isEgreso}
+          onClose={() => setFacturasIniciales(null)}
+          onSave={docu => { onGuardarFacturas(docu); setFacturasIniciales(null); }} />
       )}
 
       {/* Nota de la celda */}
@@ -577,6 +701,7 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
 
 // ─── Fila de cuenta ─────────────────────────────────────────────────────────
 function AccountRow({ account, weekColumns, payments, paymentsPaid, paymentNotas, reales = {},
+  paymentFacturas = {}, onFacturas,
   onPayment, onTogglePaid, onNota, onEdit, onDelete, proyectoId,
   draggedPayment, dragOverKey, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd,
   mesActualWeeks, onOpenDetalle, sangria = "pl-8",
@@ -654,9 +779,14 @@ function AccountRow({ account, weekColumns, payments, paymentsPaid, paymentNotas
       {/* Celdas semanales */}
       {weekColumns.map((week, i) => {
         const key = `${account.id}-${week.key}`;
+        const valorCelda = (pagosCeldas || payments)[key] || 0;
         return (
           <PaymentCell key={key}
-            value={(pagosCeldas || payments)[key] || 0}
+            value={valorCelda}
+            facturas={desgloseDe(valorCelda, paymentFacturas[key])}
+            onGuardarFacturas={onFacturas ? docu => onFacturas(key, docu) : undefined}
+            tituloFacturas={casoTitulo(account.nombre)}
+            subtituloFacturas={`Semana ${week.label}, ${week.dateRange}`}
             enPropuesta={enPropuesta}
             cambiada={!!cambiadas?.has(key)}
             original={pagosOriginal[key] || 0}
@@ -707,6 +837,8 @@ export default function FinanzasFlujoCaja() {
   const [pagosGuardados, setPagosGuardados] = useState({});
   const [paymentsPaid, setPaymentsPaid] = useState({});
   const [paymentNotas, setPaymentNotas] = useState({});
+  // Desglose en facturas de las celdas que lo tienen: { key: [{ monto, documento }] }
+  const [paymentFacturas, setPaymentFacturas] = useState({});
   const [saldoBanco,   setSaldoBanco]   = useState(0);
   // Lo que de verdad pasó en el banco (pantalla Bancos): por cuenta y semana, y los saldos.
   const [reales,       setReales]       = useState({});
@@ -920,8 +1052,13 @@ export default function FinanzasFlujoCaja() {
       ]);
       const cuentasList = snapC.docs.map(d => ({ id: d.id, ...d.data() }));
       setCuentas(cuentasList);
-      const pMap = {}; snapP.docs.forEach(d => { pMap[d.id] = d.data().valor || 0; });
-      setPagosGuardados(pMap);
+      const pMap = {}, fMap = {};
+      snapP.docs.forEach(d => {
+        const data = d.data();
+        pMap[d.id] = data.valor || 0;
+        if (Array.isArray(data.facturas) && data.facturas.length) fMap[d.id] = data.facturas;
+      });
+      setPagosGuardados(pMap); setPaymentFacturas(fMap);
       // Las recurrencias se rellenan en memoria (pagosActual), no se guardan.
       const weeksSnap = getWeekColumns();
       const paidMap = {}; snapPaid.docs.forEach(d => { paidMap[d.id] = true; }); setPaymentsPaid(paidMap);
@@ -945,7 +1082,27 @@ export default function FinanzasFlujoCaja() {
   const handlePayment = useCallback(async (key, valor) => {
     if (propuestaRef.current) return guardarEnPropuesta({ [key]: valor });
     setPagosGuardados(prev => ({ ...prev, [key]: valor }));
+    // Un monto escrito a mano reemplaza el desglose en facturas (setDoc sin merge)
+    setPaymentFacturas(prev => { if (!(key in prev)) return prev; const next = { ...prev }; delete next[key]; return next; });
     try { await setDoc(doc(db, "empresas", empresaId, "flujo_pagos", key), { valor, updatedAt: new Date().toISOString() }); } catch(e) {}
+  }, [empresaId]);
+
+  // Varias facturas en la misma celda. `docu` = { valor, facturas? } de
+  // documentoCelda: el valor es la suma, las facturas se muestran por separado.
+  const handleFacturas = useCallback(async (key, docu) => {
+    if (propuestaRef.current) return guardarEnPropuesta({ [key]: docu.valor });
+    setPagosGuardados(prev => ({ ...prev, [key]: docu.valor }));
+    setPaymentFacturas(prev => {
+      const next = { ...prev };
+      if (docu.facturas) next[key] = docu.facturas; else delete next[key];
+      return next;
+    });
+    try {
+      await setDoc(doc(db, "empresas", empresaId, "flujo_pagos", key), { ...docu, updatedAt: new Date().toISOString() });
+    } catch (e) {
+      console.error(e);
+      window.alert("No se pudieron guardar las facturas. Revisa tu conexión e intenta de nuevo.");
+    }
   }, [empresaId]);
 
   const handleTogglePaid = useCallback(async (key) => {
@@ -991,6 +1148,14 @@ export default function FinanzasFlujoCaja() {
       return guardarEnPropuesta({ [targetKey]: valor, [sourceKey]: 0 });
     }
     setPagosGuardados(prev => ({ ...prev, [targetKey]: valor, [sourceKey]: 0 }));
+    // Las facturas viajan con el monto (si el desglose sigue cuadrando)
+    const facturasOrigen = desgloseDe(valor, paymentFacturas[sourceKey]);
+    setPaymentFacturas(prev => {
+      const next = { ...prev };
+      delete next[sourceKey];
+      if (facturasOrigen) next[targetKey] = facturasOrigen; else delete next[targetKey];
+      return next;
+    });
     if (paymentNotas[sourceKey]) {
       setPaymentNotas(prev => { const next = { ...prev, [targetKey]: prev[sourceKey] }; delete next[sourceKey]; return next; });
     }
@@ -999,14 +1164,14 @@ export default function FinanzasFlujoCaja() {
     }
     try {
       await Promise.all([
-        setDoc(doc(db, "empresas", empresaId, "flujo_pagos", targetKey), { valor, updatedAt: new Date().toISOString() }),
+        setDoc(doc(db, "empresas", empresaId, "flujo_pagos", targetKey), { valor, ...(facturasOrigen ? { facturas: facturasOrigen } : {}), updatedAt: new Date().toISOString() }),
         setDoc(doc(db, "empresas", empresaId, "flujo_pagos", sourceKey), { valor: 0, updatedAt: new Date().toISOString() }),
         ...(paymentNotas[sourceKey] ? [setDoc(doc(db, "empresas", empresaId, "flujo_notas", targetKey), { texto: paymentNotas[sourceKey] }), deleteDoc(doc(db, "empresas", empresaId, "flujo_notas", sourceKey))] : []),
         ...(paymentsPaid[sourceKey] ? [setDoc(doc(db, "empresas", empresaId, "flujo_pagados", targetKey), { paidAt: new Date().toISOString() }), deleteDoc(doc(db, "empresas", empresaId, "flujo_pagados", sourceKey))] : []),
       ]);
     } catch(e) {}
     setDraggedPayment(null); setDragOverKey(null);
-  }, [draggedPayment, paymentNotas, paymentsPaid, empresaId]);
+  }, [draggedPayment, paymentNotas, paymentsPaid, paymentFacturas, empresaId]);
 
   const handleDragEnd = useCallback(() => { setDraggedPayment(null); setDragOverKey(null); }, []);
 
@@ -1071,7 +1236,7 @@ export default function FinanzasFlujoCaja() {
       }
       setCuentas(prev => prev.filter(c => c.id !== id));
       const sinCuenta = (m) => Object.fromEntries(Object.entries(m).filter(([k]) => k.slice(0, -11) !== id));
-      setPagosGuardados(sinCuenta); setPaymentsPaid(sinCuenta); setPaymentNotas(sinCuenta);
+      setPagosGuardados(sinCuenta); setPaymentsPaid(sinCuenta); setPaymentNotas(sinCuenta); setPaymentFacturas(sinCuenta);
     } catch(e) { console.error(e); window.alert("No se pudo eliminar la cuenta. Revisa tu conexión e intenta de nuevo."); }
   }, [empresaId]);
 
@@ -1380,6 +1545,7 @@ export default function FinanzasFlujoCaja() {
 
   const filaProps = {
     weekColumns, payments, paymentsPaid, paymentNotas, reales,
+    paymentFacturas, onFacturas: handleFacturas,
     onPayment: handlePayment, onTogglePaid: handleTogglePaid, onNota: handleNota,
     onEdit: c => {
       if (propuesta) {
@@ -1990,6 +2156,7 @@ export default function FinanzasFlujoCaja() {
           proveedores={proveedores}
           weekColumns={weekColumns}
           payments={payments} paymentsPaid={paymentsPaid} paymentNotas={paymentNotas}
+          paymentFacturas={paymentFacturas}
           bloqueado={showModalCuenta || showModalSaldo}
           onClose={() => setCuentaDetalleId(null)}
           onEditarCuenta={c => { setEditandoCuenta(c); setShowModalCuenta(true); }}
