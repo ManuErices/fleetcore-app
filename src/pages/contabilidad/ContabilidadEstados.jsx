@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useContabilidad, TIPOS_CUENTA, TIPOS_MAP, PeriodoSelector, MESES } from "./ContabilidadContext";
 import { ModalExportEstados } from "./ContabilidadExportPDF";
+import { filasBalance8, sumarB8 } from "../../lib/contabilidad/balance8";
 import {
   Cifra, Titulo, Hoja, LineaGuia, Nota, Boton, Pestanas, FechaHoja, IconoDocumento,
 } from "../finanzas/cuaderno";
@@ -92,40 +93,10 @@ function Espacio() {
 
 // ─── Balance 8 Columnas ───────────────────────────────────────────────────────
 function Balance8Col({ cuentas, saldosMap, periodo }) {
-  const filas = useMemo(() => cuentas
-    .filter(c => c.activa !== false)
-    .map(c => {
-      const s = saldosMap[c.id] || { debe: 0, haber: 0 };
-      const tipo = TIPOS_MAP[c.tipo];
-      const sDeudor   = s.debe > s.haber ? s.debe - s.haber : 0;
-      const sAcreedor = s.haber > s.debe ? s.haber - s.debe : 0;
-      const esRes = tipo?.grupo === "RESULTADO";
-      // En un balance de 8 columnas la cuenta se clasifica por la naturaleza de
-      // su SALDO, no por el tipo que tenga asignado: saldo deudor va a Activo,
-      // saldo acreedor va a Pasivo. Antes se exigía que coincidieran, así que
-      // una cuenta de activo con saldo acreedor —Depreciación Acumulada, un
-      // banco sobregirado— no entraba en ninguna columna y el balance no cerraba.
-      return {
-        ...c, s, sDeudor, sAcreedor, tipo,
-        esfActivo:  esRes ? 0 : sDeudor,
-        esfPasivo:  esRes ? 0 : sAcreedor,
-        erpLoss:    esRes ? sDeudor   : 0,
-        erpGain:    esRes ? sAcreedor : 0,
-      };
-    }), [cuentas, saldosMap]);
+  const filas = useMemo(() => filasBalance8(cuentas, saldosMap), [cuentas, saldosMap]);
+  const tot = useMemo(() => sumarB8(filas), [filas]);
 
-  const tot = useMemo(() => ({
-    debe:      filas.reduce((s,f)=>s+f.s.debe,0),
-    haber:     filas.reduce((s,f)=>s+f.s.haber,0),
-    sDeudor:   filas.reduce((s,f)=>s+f.sDeudor,0),
-    sAcreedor: filas.reduce((s,f)=>s+f.sAcreedor,0),
-    esfActivo: filas.reduce((s,f)=>s+f.esfActivo,0),
-    esfPasivo: filas.reduce((s,f)=>s+f.esfPasivo,0),
-    erpLoss:   filas.reduce((s,f)=>s+f.erpLoss,0),
-    erpGain:   filas.reduce((s,f)=>s+f.erpGain,0),
-  }), [filas]);
-
-  const activas = filas.filter(f => f.s.debe > 0 || f.s.haber > 0);
+  const activas = filas.filter(f => f.debe > 0 || f.haber > 0);
 
   const GRUPOS = ["Sumas", "Saldos", "E.S.F.", "E.R.P."];
   const COLUMNAS = ["Debe", "Haber", "Deudor", "Acreedor", "Activo", "Pasivo", "Pérdida", "Ganancia"];
@@ -169,7 +140,7 @@ function Balance8Col({ cuentas, saldosMap, periodo }) {
                 <tr key={f.id} className="border-b border-cuaderno-renglon">
                   <td className="px-2 py-1.5 text-[15px] text-cuaderno-grafito whitespace-nowrap">{f.codigo}</td>
                   <td className="px-2 py-1.5 text-[16px] max-w-[220px] truncate">{f.nombre}</td>
-                  {[f.s.debe, f.s.haber, f.sDeudor, f.sAcreedor, f.esfActivo, f.esfPasivo, f.erpLoss, f.erpGain].map((v, j) => (
+                  {[f.debe, f.haber, f.sDeudor, f.sAcreedor, f.esfActivo, f.esfPasivo, f.erpLoss, f.erpGain].map((v, j) => (
                     <td key={j}
                       className={`px-2 py-1.5 text-right text-[16px] ${j % 2 === 0 ? (j === 0 ? "border-l border-cuaderno-columna" : "border-l border-cuaderno-renglon") : ""}`}>
                       {v > 0 && <Cifra valor={v} escala="pesos" />}

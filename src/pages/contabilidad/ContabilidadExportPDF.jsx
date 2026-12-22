@@ -3,6 +3,8 @@ import { useContabilidad, fmt, MESES } from "./ContabilidadContext";
 import {
   ModalCuaderno, Boton, Nota, Resaltado, VistoBueno, LineaGuia, IconoDocumento,
 } from "../finanzas/cuaderno";
+import { useEmpresa } from "../../lib/useEmpresa";
+import { cargarLogo, dibujarBalance8 } from "./balance8PDF";
 
 // ─── Cargador dinámico de jsPDF + AutoTable ────────────────────────────────
 let jsPDFCache = null;
@@ -420,64 +422,18 @@ function calcularERP(cuentas, saldosMap, tasaImpuesto = 0.27) {
 }
 
 // ─── Generar Balance 8 Columnas PDF ──────────────────────────────────────────
+// El dibujo vive en balance8PDF.js; las cifras, en lib/contabilidad/balance8.js
+// (las mismas de la pantalla).
 async function generarBalance8PDF(cuentas, saldosMap, periodoActivo, empresa) {
-  const jsPDF  = await cargarJsPDF();
-  const doc    = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
-  const W      = doc.internal.pageSize.getWidth();
-  const TITULO = "BALANCE DE COMPROBACIÓN — 8 COLUMNAS";
-  const SUB    = "Sumas · Saldos · Estado de Situación · Estado de Resultados — NIC 1 / IFRS";
-
-  const filasData = cuentas.filter(c => c.activa !== false).map(c => {
-    const s  = saldosMap[c.id] || {debe:0,haber:0};
-    const gr = TIPOS_MAP_PDF[c.tipo] || "";
-    const sD = s.debe > s.haber ? s.debe - s.haber : 0;
-    const sA = s.haber > s.debe ? s.haber - s.debe : 0;
-    const esA = ["ACTIVO"].includes(gr);
-    const esP = ["PASIVO","PATRIMONIO"].includes(gr);
-    const esI = c.tipo === "ingreso";
-    const esR = gr === "RESULTADO";
-    return [
-      c.codigo||"", c.nombre||"",
-      s.debe>0 ? fmtPDF(s.debe):"", s.haber>0 ? fmtPDF(s.haber):"",
-      sD>0 ? fmtPDF(sD):"", sA>0 ? fmtPDF(sA):"",
-      esA&&sD>0 ? fmtPDF(sD):"", esP&&sA>0 ? fmtPDF(sA):"",
-      esR&&!esI&&sD>0 ? fmtPDF(sD):"", esR&&esI&&sA>0 ? fmtPDF(sA):"",
-    ];
-  }).filter(r => r[2]||r[3]);
-
-  const agregarHead = (p, tot) => {
-    agregarHeader(doc, TITULO, SUB, empresa, periodoActivo, p, tot);
-  };
-
-  doc.autoTable({
-    startY: 34,
-    head: [
-      ["Código","Cuenta","Debe","Haber","Deudor","Acreedor","Activo","Pasivo","Pérdida","Ganancia"],
-      ["","","← Sumas →","","← Saldos →","","← E.S.F. →","","← E.R.P. →",""],
-    ],
-    body: filasData,
-    theme: "grid",
-    styles: { fontSize:6.5, cellPadding:1.5, font:"helvetica", textColor:[51,65,85] },
-    headStyles: { fillColor:NAVY, textColor:[255,255,255], fontStyle:"bold", fontSize:6.5 },
-    columnStyles: {
-      0:{cellWidth:18, fontStyle:"bold", textColor:GRAY},
-      1:{cellWidth:42},
-      2:{cellWidth:22,halign:"right",textColor:TEAL},
-      3:{cellWidth:22,halign:"right",textColor:[220,38,38]},
-      4:{cellWidth:22,halign:"right",textColor:BLUE},
-      5:{cellWidth:22,halign:"right",textColor:[234,88,12]},
-      6:{cellWidth:22,halign:"right",textColor:TEAL},
-      7:{cellWidth:22,halign:"right",textColor:[220,38,38]},
-      8:{cellWidth:22,halign:"right",textColor:[220,38,38]},
-      9:{cellWidth:22,halign:"right",textColor:TEAL},
-    },
-    alternateRowStyles:{fillColor:[248,250,252]},
-    didDrawPage: (d) => agregarHead(d.pageNumber, "?"),
+  const jsPDF = await cargarJsPDF();
+  const [anio, mes] = periodoActivo.split("-");
+  const esMPF = /^mpf\b/i.test(empresa.nombre);
+  const logo = (await cargarLogo(empresa.logoUrl)) || (esMPF ? await cargarLogo("/Logo_MPF_Morado.png") : null);
+  const doc = dibujarBalance8(jsPDF, {
+    cuentas, saldosMap, empresa, logo,
+    periodoTexto: `${MESES[parseInt(mes) - 1].toLowerCase()} de ${anio}`,
+    emitido: new Date().toLocaleDateString("es-CL"),
   });
-
-  const tot = doc.internal.getNumberOfPages();
-  for (let p=1;p<=tot;p++) { doc.setPage(p); agregarHead(p,tot); }
-
   const fn = `Balance_8Col_${periodoActivo}.pdf`;
   doc.save(fn); return fn;
 }
@@ -787,7 +743,8 @@ export function ModalExportEstados({ isOpen, onClose, vistaActiva }) {
   const [error, setError]         = useState("");
   const [generados, setGenerados] = useState([]);
 
-  const empresa = "MPF Ingeniería Civil SPA";
+  const { empresa: datosEmpresa } = useEmpresa();
+  const empresa = datosEmpresa?.nombre || "Empresa";
 
   const reset = () => { setEstado("idle"); setProgreso(""); setError(""); setGenerados([]); };
   const handleClose = () => { reset(); onClose(); };
@@ -798,7 +755,7 @@ export function ModalExportEstados({ isOpen, onClose, vistaActiva }) {
       const archivos = [];
       if (tipo === "balance8" || tipo === "todos") {
         setProgreso("Generando Balance 8 Columnas...");
-        archivos.push(await generarBalance8PDF(cuentas, saldosMap, periodoActivo, empresa));
+        archivos.push(await generarBalance8PDF(cuentas, saldosMap, periodoActivo, { ...datosEmpresa, nombre: empresa }));
       }
       if (tipo === "esf" || tipo === "todos") {
         setProgreso("Generando Estado de Situación Financiera...");
@@ -815,7 +772,7 @@ export function ModalExportEstados({ isOpen, onClose, vistaActiva }) {
       setError(e.message || "Error al generar el PDF.");
       setEstado("error");
     }
-  }, [cuentas, saldosMap, saldosMes, saldosDelAnio, periodoActivo, tasaPrimeraCategoria]);
+  }, [cuentas, saldosMap, saldosMes, saldosDelAnio, periodoActivo, tasaPrimeraCategoria, datosEmpresa, empresa]);
 
   if (!isOpen) return null;
 
