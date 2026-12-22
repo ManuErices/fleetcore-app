@@ -621,17 +621,30 @@ function PaymentCell({ value, real, paid, nota, isEgreso, isCurrentWeek, borde,
               </span>
             </span>
           ) : !!mostrado && facturas?.length > 1 ? (
-            // Varias facturas: cada una en su renglón, sin sumar
-            <span className="flex flex-col items-end leading-[1.15] py-1 text-[14px]"
-              title={facturas.map(f => `${f.documento || "Factura"}: $${f.monto.toLocaleString("es-CL")}`).join("\n")}>
-              {(facturas.length > 3 ? facturas.slice(0, 2) : facturas).map((f, i) => (
-                <span key={i} className="inline-flex items-center gap-0.5">
-                  {i === 0 && nota && <span className="text-[13px] text-cuaderno-grafito" title={nota}>*</span>}
-                  <Cifra valor={isEgreso ? -f.monto : f.monto} color={paid ? "grafito" : "auto"} />
-                  {paid && i === 0 && <VistoBueno tamano={11} />}
+            // Varias facturas: cada una en su renglón, sin sumar. Al pasar el
+            // mouse (o al llegar con el teclado) la celda muestra el total.
+            <span className="flex flex-col items-end"
+              title={[
+                ...facturas.map(f => `${f.documento || "Factura"}: $${f.monto.toLocaleString("es-CL")}`),
+                `Total: $${Math.abs(mostrado).toLocaleString("es-CL")}`,
+              ].join("\n")}>
+              <span className="flex flex-col items-end leading-[1.15] py-1 text-[14px] group-hover/celda:hidden group-focus-within/celda:hidden">
+                {(facturas.length > 3 ? facturas.slice(0, 2) : facturas).map((f, i) => (
+                  <span key={i} className="inline-flex items-center gap-0.5">
+                    {i === 0 && nota && <span className="text-[13px] text-cuaderno-grafito" title={nota}>*</span>}
+                    <Cifra valor={isEgreso ? -f.monto : f.monto} color={paid ? "grafito" : "auto"} />
+                    {paid && i === 0 && <VistoBueno tamano={11} />}
+                  </span>
+                ))}
+                {facturas.length > 3 && <span className="text-[12px] text-cuaderno-grafito">y {facturas.length - 2} más</span>}
+              </span>
+              <span className="hidden group-hover/celda:flex group-focus-within/celda:flex flex-col items-end leading-none gap-[3px] pb-3">
+                <span className="text-[12px] text-cuaderno-grafito">total {facturas.length} facturas</span>
+                <span className="inline-flex items-center gap-0.5 text-[16px]">
+                  <Cifra valor={mostrado} color={paid ? "grafito" : "auto"} />
+                  {paid && <VistoBueno tamano={12} />}
                 </span>
-              ))}
-              {facturas.length > 3 && <span className="text-[12px] text-cuaderno-grafito">y {facturas.length - 2} más</span>}
+              </span>
             </span>
           ) : !!mostrado && (
             <span className="inline-flex items-center gap-0.5 text-[16px]"
