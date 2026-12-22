@@ -674,27 +674,22 @@ function TrabajadoresSection() {
         {/* Header con gradiente — igual a ReporteWorkFleet */}
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">
                 Nómina de Personal
-                <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span>
+                <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtrados.length}</span>
               </h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Gestión de trabajadores registrados</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => setImportar(true)} className="flex items-center gap-1.5 px-3.5 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+            <button onClick={() => setImportar(true)} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
               Importar
             </button>
-            <button onClick={openNew} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+            <button onClick={openNew} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>
@@ -704,7 +699,7 @@ function TrabajadoresSection() {
         </div>
 
         {/* Filtros */}
-        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "rgba(220,214,240,0.8)" }}>
+        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "transparent" }}>
           <div className="relative flex-1 min-w-[160px]">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
@@ -738,7 +733,7 @@ function TrabajadoresSection() {
           </div>
         ) : paginados.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
-            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3">
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -776,8 +771,7 @@ function TrabajadoresSection() {
                           <div className="relative flex-shrink-0">
                             <button
                               onClick={() => navigate(`/rrhh/trabajadores/${row.id}`)}
-                              className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px]"
-                              style={{ background: "#F5F8EF", boxShadow: "none" }}>
+                              className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 flex items-center justify-center text-cuaderno-tinta text-[14px] hover:bg-cuaderno-papel">
                               {ini}
                             </button>
                             {tieneAlerta && (
@@ -829,7 +823,7 @@ function TrabajadoresSection() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => openHistorial(row)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Ver historial completo">
+                          <button onClick={() => openHistorial(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Ver historial completo">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           </button>
                           {(() => {
@@ -845,10 +839,10 @@ function TrabajadoresSection() {
                               </button>
                             );
                           })()}
-                          <button onClick={() => openEdit(row)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                          <button onClick={() => openEdit(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -1059,27 +1053,22 @@ function ContratosSection() {
         {/* Header */}
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">
                 Contratos
-                <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span>
+                <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtrados.length}</span>
               </h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Código del Trabajo · Art. 10, 159, 161, 163</p>
             </div>
           </div>
-          <button onClick={openNew} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+          <button onClick={openNew} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
             Nuevo Contrato
           </button>
         </div>
 
         {/* Filtros */}
-        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "rgba(220,214,240,0.8)" }}>
+        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "transparent" }}>
           <div className="relative flex-1 min-w-[160px]">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
@@ -1105,7 +1094,7 @@ function ContratosSection() {
           </div>
         ) : paginados.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
-            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3">
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
             </div>
             <p className=" text-[16px]">{busqueda || filtroTipo || filtroEstado ? 'Sin resultados' : 'No hay contratos registrados'}</p>
@@ -1133,7 +1122,7 @@ function ContratosSection() {
                     <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
+                          <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
                           <div>
                             <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
                             {t && <p className="text-[14px] text-cuaderno-grafito">{t.rut}</p>}
@@ -1169,13 +1158,13 @@ function ContratosSection() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => setPdfPreview({ url: generarPDFContrato(row, row._trabajador, { preview: true }), filename: `Contrato — ${nombre}` })} className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Previsualizar contrato PDF">
+                          <button onClick={() => setPdfPreview({ url: generarPDFContrato(row, row._trabajador, { preview: true }), filename: `Contrato — ${nombre}` })} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Previsualizar contrato PDF">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                           </button>
-                          <button onClick={() => openEdit(row)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                          <button onClick={() => openEdit(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -1207,14 +1196,14 @@ function ContratosSection() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
           <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
-            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(163,48,42,0.1)", border: "1px solid rgba(163,48,42,0.2)" }}>
+            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6 text-cuaderno-roja" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar contrato?</h3>
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: "#F5F8EF", boxShadow: "none" }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>
@@ -1599,15 +1588,10 @@ function RemuneracionesSection() {
         {/* Header */}
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">
                 Liquidaciones de Sueldo
-                <span className="text-[14px] text-cuaderno-tinta px-2">{filtradas.length}</span>
+                <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtradas.length}</span>
               </h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 54 CT · Previred · Cotizaciones previsionales</p>
             </div>
@@ -1626,13 +1610,12 @@ function RemuneracionesSection() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10" /></svg>
             Carga masiva
           </button>
-          <button onClick={openNew} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+          <button onClick={openNew} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
             Nueva Liquidación
           </button>
           <button onClick={generarNominaMasiva} disabled={generando}
-            className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95 disabled:opacity-50"
-            style={{ background: "rgba(47,107,79,0.2)", color: "#2F6B4F", border: "1px solid rgba(47,107,79,0.3)" }}>
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja disabled:opacity-50">
             {generando
               ? <><span className="w-3.5 h-3.5 rounded-full border-2 border-cuaderno-tinta border-t-cuaderno-tinta animate-spin inline-block" /> Generando…</>
               : <><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> Generar Nómina</>
@@ -1667,7 +1650,7 @@ function RemuneracionesSection() {
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               PDF Nómina
             </button>
-            <button onClick={exportarExcel} className="flex items-center gap-1.5 px-3 py-2 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[14px] rounded-md transition-colors">
+            <button onClick={exportarExcel} className="flex items-center gap-1.5 px-3 py-2 bg-transparent border-[1.5px] border-cuaderno-tinta hover:bg-cuaderno-hoja text-cuaderno-tinta text-[14px] rounded-md transition-colors">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               Excel Nómina
             </button>
@@ -1681,7 +1664,7 @@ function RemuneracionesSection() {
           </div>
         ) : paginadas.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
-            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3">
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
             </div>
             <p className=" text-[16px]">No hay liquidaciones para este período</p>
@@ -1719,7 +1702,7 @@ function RemuneracionesSection() {
                     <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
+                          <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
                           <div>
                             <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
                             {afpDudosa ? (
@@ -1780,10 +1763,10 @@ function RemuneracionesSection() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => generarPDFLiquidacion(row, row._trabajador, row._contrato, { empresa, ...row._extras })} className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Descargar liquidación PDF">
+                          <button onClick={() => generarPDFLiquidacion(row, row._trabajador, row._contrato, { empresa, ...row._extras })} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Descargar liquidación PDF">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                           </button>
-                          <button onClick={() => openEdit(row)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                          <button onClick={() => openEdit(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
                           {/* Reliquidar: solo sobre un mes ya pagado que no
@@ -1791,19 +1774,19 @@ function RemuneracionesSection() {
                               se reliquida — se corrige encima de ella. */}
                           {row.estado === 'pagado' && !row._reemplazada && !row._esReliq && (
                             <button onClick={() => setReliq({ original: row })}
-                              className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
+                              className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors"
                               title="Reliquidar este período">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                           )}
                           {row._esReliq && row.estado !== 'pagado' && (
                             <button onClick={() => setReliq({ editData: row })}
-                              className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
+                              className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors"
                               title="Editar reliquidación">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                           )}
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -1858,14 +1841,14 @@ function RemuneracionesSection() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
           <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
-            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(163,48,42,0.1)", border: "1px solid rgba(163,48,42,0.2)" }}>
+            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6 text-cuaderno-roja" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar liquidación?</h3>
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: "#F5F8EF", boxShadow: "none" }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>
@@ -2043,25 +2026,22 @@ function FiniquitosSection() {
       <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">
                 Finiquitos
-                <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span>
+                <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtrados.length}</span>
               </h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 159–163 · Art. 177 CT · Ratificación ministro de fe</p>
             </div>
           </div>
-          <button onClick={() => { setEditData(null); setModal(true); }} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+          <button onClick={() => { setEditData(null); setModal(true); }} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
             Nuevo Finiquito
           </button>
         </div>
 
         {/* Filtros */}
-        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "rgba(220,214,240,0.8)" }}>
+        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "transparent" }}>
           <div className="relative flex-1 min-w-[150px]">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
             <input className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
@@ -2084,7 +2064,7 @@ function FiniquitosSection() {
           </div>
         ) : paginados.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
-            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3">
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             </div>
             <p className=" text-[16px]">No hay finiquitos{busqueda || filtroCausal || filtroEstado ? ' para estos filtros' : ''}</p>
@@ -2108,7 +2088,7 @@ function FiniquitosSection() {
                     <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[14px] flex-shrink-0">{ini}</div>
+                          <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-[14px] flex-shrink-0">{ini}</div>
                           <div>
                             <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
                             <p className="text-[14px] text-cuaderno-grafito">{row._trabajador?.rut || '—'}</p>
@@ -2116,7 +2096,7 @@ function FiniquitosSection() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="text-[14px] text-cuaderno-tinta px-2">{causalCorta(row.causal)}</span>
+                        <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{causalCorta(row.causal)}</span>
                       </td>
                       <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">{row.fechaTermino || '—'}</td>
                       <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">{c ? `${c.anios}a ${c.meses}m` : '—'}</td>
@@ -2143,13 +2123,13 @@ function FiniquitosSection() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => generarPDFFiniquito(row, row._trabajador, row._contrato)} className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Descargar PDF finiquito">
+                          <button onClick={() => generarPDFFiniquito(row, row._trabajador, row._contrato)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Descargar PDF finiquito">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                           </button>
-                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -2178,14 +2158,14 @@ function FiniquitosSection() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
           <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
-            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(163,48,42,0.1)", border: "1px solid rgba(163,48,42,0.2)" }}>
+            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6 text-cuaderno-roja" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar finiquito?</h3>
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: "#F5F8EF", boxShadow: "none" }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>

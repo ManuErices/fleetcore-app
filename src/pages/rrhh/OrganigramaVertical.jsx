@@ -130,7 +130,7 @@ function NodoV({ t, hijos, datosDe, colores, verSueldos, colapsados, toggle, vis
       <div className="w-[212px] rounded-md border bg-cuaderno-hoja px-3 py-2.5 "
         style={{ borderColor: color.bg + '33' }}>
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
+          <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
             style={{ background: color.bg }}>
             {inicialesDe(t)}
           </div>

@@ -15,7 +15,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { db } from '../../lib/firebase';
 import { useEmpresa } from '../../lib/useEmpresa';
 import { collection, doc, writeBatch, serverTimestamp } from 'firebase/firestore';
-import { Modal, inp, MESES, UTM_DEFAULT } from './shared';
+import { Modal, inp, MESES, UTM_DEFAULT, estiloOpcion } from './shared';
 import { liquidacionDe, calcularIUT, calcularRentaTributable, liquidacionesVigentes } from './calculo';
 import { clavePeriodoLiquidacion, snapshotCentroCosto } from './periodo';
 import { useItemsPago, ITEM_DIAS, COLOR_GRUPO, grupoDe, patchItem } from './itemsPago';
@@ -233,9 +233,7 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                 return (
                   <button key={i.id} onClick={() => { setItemId(i.id); limpiar(); }}
                     className="px-3 py-1.5 rounded-md text-[14px] transition-all"
-                    style={on
-                      ? { background: c.text, color: '#1F2B45' }
-                      : { background: c.bg, color: c.text }}>
+                    style={estiloOpcion(on, c.bg)}>
                     {i.label}
                   </button>
                 );

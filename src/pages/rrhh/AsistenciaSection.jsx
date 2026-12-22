@@ -745,11 +745,7 @@ export default function AsistenciaSection() {
     <div className="space-y-6">
       {/* ── TOP HEADER / NAVIGATION TABS ── */}
       <div className="flex flex-col sm:flex-row items-center justify-between border-b border-cuaderno-renglon pb-4 gap-4">
-        <div>
-          <h2 className="text-[22px] text-cuaderno-tinta ">Gestión de Asistencia y Personal</h2>
-          <p className="text-[14px] text-cuaderno-grafito mt-0.5">Control de turnos, jornadas y registro de trabajadores en tiempo real.</p>
-        </div>
-        <div className="flex overflow-x-auto p-1.5 bg-cuaderno-papel/80 border border-cuaderno-renglon rounded-md gap-1.5 max-w-full backdrop-blur-sm ">
+        <div className="flex overflow-x-auto gap-x-6 max-w-full">
           {[
             { 
               id: 'marcador', 
@@ -825,10 +821,10 @@ export default function AsistenciaSection() {
                   setBusqueda('');
                   setPagina(1);
                 }}
-                className={`flex items-center px-4 py-2 text-[14px] rounded-md transition-all whitespace-nowrap group ${
-                  active 
-                    ? 'bg-cuaderno-hoja text-cuaderno-tinta border border-cuaderno-renglon' 
-                    : 'text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-hoja'
+                className={`flex items-center min-h-[44px] px-0.5 text-[19px] border-b-2 whitespace-nowrap group ${
+                  active
+                    ? 'border-cuaderno-tinta text-cuaderno-tinta'
+                    : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'
                 }`}
               >
                 {t.icon(active)}
@@ -845,8 +841,7 @@ export default function AsistenciaSection() {
       {activeTab === 'marcador' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Fichador central */}
-          <div className="md:col-span-2 bg-cuaderno-tinta text-cuaderno-hoja rounded-md p-6 relative overflow-hidden flex flex-col justify-between min-h-[450px]"
-               style={{ background: '#F5F8EF' }}>
+          <div className="md:col-span-2 bg-cuaderno-hoja border border-cuaderno-columna text-cuaderno-tinta rounded-md p-6 relative overflow-hidden flex flex-col justify-between min-h-[450px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
               <svg className="absolute -right-20 -top-20 w-96 h-96" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="1" fill="none"/>
@@ -857,7 +852,7 @@ export default function AsistenciaSection() {
 
             <div className="flex justify-between items-start z-10">
               <div>
-                <span className="text-[13px] text-cuaderno-tinta bg-cuaderno-tinta/60 border border-cuaderno-tinta px-2.5 py-1 rounded-full">Reloj de Fichaje</span>
+                <span className="text-[16px] resaltado resaltado-durazno">Reloj de fichaje</span>
                 <p className="text-[16px] text-cuaderno-grafito mt-2">
                   {currentTime.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
@@ -892,7 +887,7 @@ export default function AsistenciaSection() {
               {selectedMarcadorWorker ? (
                 <div className="bg-cuaderno-hoja backdrop-blur-md rounded-md p-4 border border-cuaderno-columna">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-md bg-cuaderno-tinta flex items-center justify-center text-[16px] text-cuaderno-hoja">
+                    <div className="w-10 h-10 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-[16px]">
                       {`${selectedMarcadorWorker.nombre?.[0] || ''}${selectedMarcadorWorker.apellidoPaterno?.[0] || ''}`.toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -929,13 +924,13 @@ export default function AsistenciaSection() {
 
                   {/* Hoy Marcación stats */}
                   <div className="mt-3 grid grid-cols-2 gap-3 pt-3 border-t border-cuaderno-columna text-[14px]">
-                    <div className="bg-cuaderno-hoja rounded-md p-2 text-center">
+                    <div className="rounded-md p-2 text-center">
                       <span className="text-cuaderno-grafito block text-[13px] mb-0.5">Entrada Registrada</span>
                       <span className=" text-[16px]">
                         {workerTodayMarcacion?.entrada ? fmtHora(workerTodayMarcacion.entrada) : <span className="text-cuaderno-grafito">—</span>}
                       </span>
                     </div>
-                    <div className="bg-cuaderno-hoja rounded-md p-2 text-center">
+                    <div className="rounded-md p-2 text-center">
                       <span className="text-cuaderno-grafito block text-[13px] mb-0.5">Salida Registrada</span>
                       <span className=" text-[16px]">
                         {workerTodayMarcacion?.salida ? fmtHora(workerTodayMarcacion.salida) : <span className="text-cuaderno-grafito">—</span>}
@@ -1026,7 +1021,7 @@ export default function AsistenciaSection() {
       {activeTab === 'jornadas' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center flex-wrap gap-2">
-            <div className="flex bg-cuaderno-papel p-1 rounded-md">
+            <div className="flex p-1 rounded-md">
               <button
                 onClick={() => { setJornadasVista('hoy'); setBusqueda(''); }}
                 className={`px-4 py-1.5 rounded-md text-[14px] transition-all ${jornadasVista === 'hoy' ? 'bg-cuaderno-hoja text-cuaderno-tinta ' : 'text-cuaderno-grafito'}`}
@@ -1116,7 +1111,7 @@ export default function AsistenciaSection() {
                           <tr key={t.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
+                                <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta text-cuaderno-tinta flex items-center justify-center text-[14px]">
                                   {ini}
                                 </div>
                                 <div>
@@ -1157,7 +1152,7 @@ export default function AsistenciaSection() {
                                     estadoJornada: marc.estadoJornada || 'presente',
                                     modificaciones: marc.modificaciones || []
                                   })}
-                                  className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
+                                  className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors"
                                   title="Editar registro (Auditoría DT)"
                                 >
                                   
@@ -1234,7 +1229,7 @@ export default function AsistenciaSection() {
                           <tr key={row.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
+                                <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta text-cuaderno-tinta flex items-center justify-center text-[14px]">
                                   {ini}
                                 </div>
                                 <div>
@@ -1263,7 +1258,7 @@ export default function AsistenciaSection() {
                               <div className="flex gap-2">
                                 <button
                                   onClick={() => exportarAsistenciaCSV(t, row._contrato || {}, row.registros || {}, row.mes, row.anio)}
-                                  className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors"
+                                  className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors"
                                   title="Exportar CSV"
                                 >
                                   
@@ -1286,7 +1281,7 @@ export default function AsistenciaSection() {
                                 {isUserAdmin && (
                                   <button
                                     onClick={() => handleDeleteJornadaDoc(row.id)}
-                                    className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors"
+                                    className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors"
                                     title="Eliminar registro completo de este mes"
                                   >
                                     
@@ -1352,7 +1347,7 @@ export default function AsistenciaSection() {
                       <tr key={t.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
+                            <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta text-cuaderno-tinta flex items-center justify-center text-[14px]">
                               {ini}
                             </div>
                             <span className=" text-cuaderno-tinta text-[16px]">{t.nombre} {t.apellidoPaterno}</span>
@@ -1497,7 +1492,7 @@ export default function AsistenciaSection() {
           TAB: TRABAJADORES CRUD (REUSED)
       ════════════════════════════════ */}
       {activeTab === 'trabajadores' && (
-        <div className="bg-cuaderno-papel/50 rounded-md p-2 border border-cuaderno-renglon ">
+        <div className="rounded-md p-2 border border-cuaderno-renglon">
           <TrabajadoresSection />
         </div>
       )}
@@ -1887,8 +1882,7 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
-            style={{ background: '#F5F8EF' }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
           >
             {editData ? 'Actualizar Turno' : 'Crear Turno'}
           </button>
@@ -1971,8 +1965,7 @@ function AssignShiftModal({ isOpen, onClose, worker, turnos, currentAssignment, 
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
-            style={{ background: '#F5F8EF' }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
           >
             Guardar Asignación
           </button>
@@ -2022,7 +2015,7 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
                       <div className="flex gap-1 ml-2">
                         <button
                           onClick={() => onTriggerEdit(diaKey, r)}
-                          className="p-1 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded transition-colors"
+                          className="p-1 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded transition-colors"
                           title="Editar este día"
                         >
                           
@@ -2030,7 +2023,7 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
                         {(r.entrada || r.salida || r.estadoJornada !== 'libre') && (
                           <button
                             onClick={() => onTriggerDeleteDay(diaKey)}
-                            className="p-1 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded transition-colors"
+                            className="p-1 hover:bg-cuaderno-hoja text-cuaderno-roja rounded transition-colors"
                             title="Eliminar marca del día"
                           >
                             
@@ -2118,8 +2111,7 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
             </button>
             <button
               onClick={handleSave}
-              className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
-              style={{ background: '#F5F8EF' }}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
             >
               Guardar Cambios
             </button>
@@ -2164,52 +2156,49 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
       {/* ── KPI CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[13px] text-cuaderno-verde/80">Días Solicitados del Mes</p>
+              <p className="text-[15px] text-cuaderno-grafito">Días Solicitados del Mes</p>
               <h4 className="text-[28px] mt-2 ">{diasSolicitadosMes}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
 
         {/* Card 2 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[13px] text-cuaderno-columna/80">Días por Autorizar</p>
+              <p className="text-[15px] text-cuaderno-grafito">Días por Autorizar</p>
               <h4 className="text-[28px] mt-2 ">{diasPorAutorizar}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
 
         {/* Card 3 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[13px] text-cuaderno-margen/80">Días Aprobados este Año</p>
+              <p className="text-[15px] text-cuaderno-grafito">Días Aprobados este Año</p>
               <h4 className="text-[28px] mt-2 ">{diasAprobadosAnio}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
       </div>
 
       {/* ── FILTERS AND ACTION BAR ── */}
@@ -2247,8 +2236,7 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
         <div>
           <button
             onClick={onSolicitar}
-            className="w-full sm:w-auto px-5 py-2.5 text-cuaderno-tinta text-[14px] rounded-md flex items-center justify-center gap-2 transition-all"
-            style={{ background: '#F5F8EF' }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -2277,7 +2265,7 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
                     {/* Trabajador */}
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
+                        <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta text-cuaderno-tinta flex items-center justify-center text-[14px]">
                           {ini}
                         </div>
                         <div>
@@ -2484,8 +2472,7 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
-            style={{ background: '#F5F8EF' }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
           >
             Crear Solicitud
           </button>
@@ -2552,52 +2539,49 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
       {/* ── KPI CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
               <p className="text-[13px] text-cuaderno-tinta/80">Total Ausencias (Este Mes)</p>
               <h4 className="text-[28px] mt-2 ">{totalAusenciasMes}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
 
         {/* Card 2 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[13px] text-cuaderno-margen/80">Licencias Médicas Activas</p>
+              <p className="text-[15px] text-cuaderno-grafito">Licencias Médicas Activas</p>
               <h4 className="text-[28px] mt-2 ">{licenciasMedicasActivas}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
 
         {/* Card 3 */}
-        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-hoja border border-cuaderno-columna p-5 text-cuaderno-tinta">
           <div className="flex justify-between items-start">
             <div>
               <p className="text-[13px] text-cuaderno-roja/80">Permisos Sin Goce Activos</p>
               <h4 className="text-[28px] mt-2 ">{permisosSinGoceActivos}</h4>
             </div>
-            <div className="p-2 bg-cuaderno-hoja rounded-md">
+            <div className="p-2 text-cuaderno-grafito">
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
-        </div>
+                  </div>
       </div>
 
       {/* ── FILTERS AND ACTION BAR ── */}
@@ -2635,8 +2619,7 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
         <div>
           <button
             onClick={onAdd}
-            className="w-full sm:w-auto px-5 py-2.5 text-cuaderno-tinta text-[14px] rounded-md flex items-center justify-center gap-2 transition-all"
-            style={{ background: '#F5F8EF' }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -2666,7 +2649,7 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
                     {/* Trabajador */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
+                        <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta text-cuaderno-tinta flex items-center justify-center text-[14px]">
                           {ini}
                         </div>
                         <div>
@@ -2736,14 +2719,14 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => onEdit(a)}
-                          className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors"
                           title="Editar"
                         >
                           
                         </button>
                         <button
                           onClick={() => onDelete(a)}
-                          className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors"
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors"
                           title="Eliminar"
                         >
                           

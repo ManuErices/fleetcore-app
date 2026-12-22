@@ -11,7 +11,7 @@
 
 import { useState } from 'react';
 import { useEmpresa } from '../../lib/useEmpresa';
-import { Modal, inp } from './shared';
+import { Modal, inp, estiloResaltado, estiloOpcion } from './shared';
 import {
   TIPOS_ITEM_PAGO, ITEMS_FIJOS, useItemsPago,
   crearItemPago, actualizarItemPago, archivarItemPago, colorDe, grupoDe,
@@ -23,7 +23,7 @@ function Chip({ tipo }) {
   const c = colorDe(tipo);
   return (
     <span className="px-2 py-0.5 rounded-md text-[13px] whitespace-nowrap"
-      style={{ background: c.bg, color: c.text }}>
+      style={{ ...estiloResaltado(c.bg), color: c.text }}>
       {grupoDe(tipo)}
     </span>
   );
@@ -111,7 +111,7 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
               return (
                 <button key={t.id} onClick={() => setTipo(t.id)}
                   className="px-3 py-1.5 rounded-md text-[14px] transition-all"
-                  style={on ? { background: t.text, color: '#1F2B45' } : { background: t.bg, color: t.text }}>
+                  style={estiloOpcion(on, t.bg)}>
                   {t.label}
                 </button>
               );
@@ -190,7 +190,7 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
               const c = colorDe(i.tipo);
               return (
                 <span key={i.id} className="px-2.5 py-1 rounded-md text-[14px] "
-                  style={{ background: c.bg, color: c.text }}>
+                  style={{ ...estiloResaltado(c.bg), color: c.text }}>
                   {i.label}
                 </span>
               );

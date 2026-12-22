@@ -431,6 +431,21 @@ export function SelectorTrabajadorModal({
   );
 }
 
+/**
+ * Trazo de resaltador con un color cualquiera (hex). Para las fichas cuyo
+ * color viene de datos (tipo de ítem de pago, grupo de haberes): en vez de una
+ * píldora rellena, el texto queda subrayado con resaltador, como <Resaltado>.
+ */
+export function estiloResaltado(hex) {
+  return { backgroundImage: `linear-gradient(transparent 28%, ${hex} 28%, ${hex} 72%, transparent 72%)` };
+}
+/** Opción de un grupo: la elegida lleva contorno de tinta y resaltador; las demás, solo texto. */
+export function estiloOpcion(on, hex) {
+  return on
+    ? { ...estiloResaltado(hex), color: '#1F2B45', border: '1.5px solid #1F2B45' }
+    : { color: '#5F635B', border: '1.5px solid transparent' };
+}
+
 /** Iniciales en un círculo a lápiz (en vez del avatar de color). */
 export function Iniciales({ nombre = '', apellido = '', tamano = 'w-9 h-9 text-[15px]' }) {
   return (

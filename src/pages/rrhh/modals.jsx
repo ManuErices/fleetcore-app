@@ -63,7 +63,7 @@ function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-2
         <div className="px-6 py-5 border-b border-cuaderno-renglon flex items-center justify-between"
           style={{ background: '#F5F8EF', borderRadius: '16px 16px 0 0' }}>
           <div>
-            <h2 className="text-[18px] text-cuaderno-tinta">{title}</h2>
+            <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta">{title}</h2>
             {subtitle && <p className="text-[14px] text-cuaderno-grafito mt-0.5">{subtitle}</p>}
           </div>
           <button onClick={onClose}
@@ -103,8 +103,7 @@ function Divider({ label }) {
 function SaveBtn({ saving, label = 'Guardar', onClick }) {
   return (
     <button onClick={onClick} disabled={saving}
-      className="px-6 py-2.5 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
-      style={{ background: '#F5F8EF', boxShadow: 'none' }}>
+      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50">
       {saving ? 'Guardando…' : label}
     </button>
   );
@@ -565,7 +564,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
               onFocusCapture={e=>e.currentTarget.style.borderColor='#1F2B45'}
               onBlurCapture={e=>e.currentTarget.style.borderColor='#C9D6E6'}>
               <select
-                style={{width:72,flexShrink:0,border:'none',outline:'none',background:'#DCD6F0',fontSize:16,fontWeight:400,color:'#1F2B45',padding:'0 4px 0 8px',borderRight:'1px solid #C9D6E6',cursor:'pointer'}}
+                style={{width:72,flexShrink:0,border:'none',outline:'none',background:'transparent',fontSize:16,fontWeight:400,color:'#1F2B45',padding:'0 4px 0 8px',borderRight:'1px solid #C9D6E6',cursor:'pointer'}}
                 value={form.codigoPais || '+56'}
                 onChange={e => set('codigoPais', e.target.value)}>
                 {CODIGOS_PAIS.map(c => <option key={c}>{c}</option>)}
@@ -1276,8 +1275,7 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
         <div className="px-6 py-4 border-t border-cuaderno-renglon flex flex-col gap-2 flex-shrink-0 bg-cuaderno-papel/60">
           {onVerPerfil && (
             <button onClick={() => { onClose(); onVerPerfil(trabajador); }}
-              className="w-full py-2.5 text-[16px] rounded-md transition-all active:scale-95 flex items-center justify-center gap-2"
-              style={{ background: '#F5F8EF', boxShadow: 'none', color: '#1F2B45' }}>
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -1887,7 +1885,7 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
                 return (
                   <div key={it.itemId} className="flex items-center gap-2">
                     <span className="px-2 py-0.5 rounded-md text-[13px] whitespace-nowrap"
-                      style={{ background: c.bg, color: c.text }}>
+                      style={{ ...Shared.estiloResaltado(c.bg), color: c.text }}>
                       {grupoDe(it.tipo)}
                     </span>
                     <span className="flex-1 text-[16px] text-cuaderno-tinta truncate">{it.nombre}</span>
@@ -3290,7 +3288,7 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                     <div className="flex items-center gap-2">
                       <span className="text-[14px] text-cuaderno-tinta"><Cifra valor={c.sueldoBase} escala="pesos" color="heredar" vacio="0" /></span>
                       <button onClick={() => setPdfPreview({ url: generarPDFContrato(c, trabajador, { preview: true }), filename: 'Contrato de Trabajo' })}
-                        className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF contrato">
+                        className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Ver PDF contrato">
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                       </button>
                     </div>
@@ -3321,12 +3319,12 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                         {/* Si tipo=otro con doc propio → abrir ese archivo; si no → PDF FleetCore */}
                         {a.tipo === 'otro' && a.urlDocumento ? (
                           <a href={a.urlDocumento} target="_blank" rel="noreferrer"
-                            className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
+                            className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
                           </a>
                         ) : (
                           <button onClick={() => setPdfPreview({ url: generarPDFAnexo(a, contratoA, trabajador, misAnexos.length - i, { preview: true }), filename: `Anexo — ${tipoLabel}` })}
-                            className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF anexo">
+                            className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Ver PDF anexo">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                           </button>
                         )}
@@ -3359,7 +3357,7 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                         </span>
                         <span className="text-[16px] text-cuaderno-verde">{calc ? fmt(calc.liquido) : '—'}</span>
                         {c && <button onClick={() => setPdfPreview({ url: generarPDFLiquidacion(l, trabajador, c, { preview: true, empresa }), filename: `Liquidación — ${labelPeriodo(l)}` })}
-                          className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF liquidación">
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Ver PDF liquidación">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </button>}
                       </div>
@@ -3392,7 +3390,7 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                       <div className="flex items-center gap-2">
                         <span className="text-[16px] text-cuaderno-verde">{calcF ? fmt(calcF.totalFiniquito) : '—'}</span>
                         <button onClick={() => setPdfPreview({ url: generarPDFFiniquito(f, trabajador, contratoF, { preview: true }), filename: `Finiquito — ${trabajador.nombre} ${trabajador.apellidoPaterno}` })}
-                          className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF finiquito">
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Ver PDF finiquito">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </button>
                       </div>
@@ -3460,11 +3458,11 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                       </div>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
                         <a href={d.url} target="_blank" rel="noreferrer"
-                          className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver / descargar">
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Ver / descargar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </a>
                         <button onClick={() => handleEliminarDoc(d)}
-                          className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
                       </div>

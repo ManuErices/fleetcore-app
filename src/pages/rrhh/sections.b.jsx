@@ -203,21 +203,18 @@ function AnexosSection() {
       <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">Anexos <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span></h2>
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">Anexos <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtrados.length}</span></h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 11 CT · Modificaciones contractuales</p>
             </div>
           </div>
-          <button onClick={() => { setEditData(null); setModal(true); }} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
+          <button onClick={() => { setEditData(null); setModal(true); }} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border-[1.5px] border-cuaderno-tinta text-cuaderno-tinta text-[18px] hover:bg-cuaderno-hoja">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
             Nuevo Anexo
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "rgba(220,214,240,0.8)" }}>
+        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "transparent" }}>
           <div className="relative flex-1 min-w-[150px]">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
             <input className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
@@ -234,7 +231,7 @@ function AnexosSection() {
           </div>
         ) : paginados.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
-            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3">
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
             </div>
             <p className=" text-[16px]">Sin anexos registrados</p>
@@ -294,18 +291,18 @@ function AnexosSection() {
                           {/* Botón documento: si tipo=otro y tiene URL propia, abre ese archivo; si no, genera PDF FleetCore */}
                           {row.tipo === 'otro' && row.urlDocumento ? (
                             <a href={row.urlDocumento} target="_blank" rel="noreferrer"
-                              className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
+                              className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
                             </a>
                           ) : (
-                            <button onClick={() => generarPDFAnexo(row, row._contrato, row._trabajador, row._nro)} className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Vista previa PDF">
+                            <button onClick={() => generarPDFAnexo(row, row._contrato, row._trabajador, row._nro)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Vista previa PDF">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                             </button>
                           )}
-                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -341,14 +338,14 @@ function AnexosSection() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
           <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
-            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(163,48,42,0.1)", border: "1px solid rgba(163,48,42,0.2)" }}>
+            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6 text-cuaderno-roja" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar anexo?</h3>
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: "#F5F8EF", boxShadow: "none" }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>
@@ -533,13 +530,10 @@ function ImpuestosSection() {
       <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
         <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
-            </div>
             <div>
-              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
+              <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta flex items-center gap-2">
                 Impuesto 2ª Categoría — {anio}
-                <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span>
+                <span className="inline-flex items-center justify-center min-w-[1.6rem] px-1.5 rounded-full border-[1.5px] border-cuaderno-grafito text-cuaderno-grafito font-manuscrita text-[14px] leading-5">{filtrados.length}</span>
               </h2>
               <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 42 N°1 LIR · UTM ${utm.toLocaleString('es-CL')} · Certificado 1887</p>
             </div>
@@ -577,7 +571,7 @@ function ImpuestosSection() {
                     <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
+                          <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
                           <div>
                             <p className=" text-cuaderno-tinta text-[16px]">{row.nombre} {row.apellidoPaterno}</p>
                             <p className="text-[14px] text-cuaderno-grafito">{row.afp || '—'} · {row._contrato?.empresa || '—'}</p>
@@ -914,7 +908,7 @@ function OldAsistenciaSection() {
         <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={onClose} />
         <div className="relative bg-cuaderno-hoja rounded-md w-full max-w-sm p-6">
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{ background: 'rgba(31,43,69,0.08)', border: '1px solid rgba(31,43,69,0.15)' }}>
+            <div className="w-10 h-10 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center" style={{ background: 'rgba(31,43,69,0.08)', border: '1px solid rgba(31,43,69,0.15)' }}>
               <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
             </div>
             <div>
@@ -971,7 +965,7 @@ function OldAsistenciaSection() {
 
           <div className="flex gap-2">
             <button onClick={onClose} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px] transition-colors">Cancelar</button>
-            <button onClick={handleSave} disabled={saving} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px] transition-all disabled:opacity-50" style={{ background: '#F5F8EF', boxShadow: 'none' }}>
+            <button onClick={handleSave} disabled={saving} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50">
               {saving ? 'Guardando...' : 'Guardar'}
             </button>
           </div>
@@ -1026,11 +1020,7 @@ function OldAsistenciaSection() {
             { id: 'historial', label: 'Historial mensual' },
           ].map(v => (
             <button key={v.id} onClick={() => { setVista(v.id); setBusqueda(''); setPagina(1); }}
-              className="px-4 py-2 rounded-md text-[14px] transition-all"
-              style={vista === v.id
-                ? { background: '#F5F8EF', color: '#1F2B45', boxShadow: 'none' }
-                : { color: '#5F635B' }
-              }>
+              className={`min-h-[44px] px-0.5 text-[20px] border-b-2 ${vista === v.id ? 'border-cuaderno-tinta text-cuaderno-tinta' : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'}`}>
               {v.label}
             </button>
           ))}
@@ -1128,7 +1118,7 @@ function OldAsistenciaSection() {
                         <tr key={t.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#DCD6F0'} onMouseLeave={e => e.currentTarget.style.background = ''}>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: '#F5F8EF' }}>{ini}</div>
+                              <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0">{ini}</div>
                               <div>
                                 <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
                                 <p className="text-[14px] text-cuaderno-grafito ">{t.rut || '—'}</p>
@@ -1163,7 +1153,7 @@ function OldAsistenciaSection() {
                                   salida: marc.salida,
                                   modificaciones: marc.modificaciones || [],
                                 })}
-                                className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
+                                className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors"
                                 title="Editar registro con justificación"
                               >
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
@@ -1189,18 +1179,15 @@ function OldAsistenciaSection() {
           <div className="rounded-md overflow-hidden mb-2" style={{ background: '#F5F8EF', border: '1px solid rgba(31,43,69,0.06)', boxShadow: 'none' }}>
             <div className="px-5 py-4 flex items-center justify-between" style={{ background: '#F5F8EF' }}>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center">
-                  <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                </div>
                 <div>
-                  <h2 className="text-[18px] text-cuaderno-tinta">Historial de asistencia</h2>
+                  <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta">Historial de asistencia</h2>
                   <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 22 CT · Horas extra Art. 31–32 CT</p>
                 </div>
               </div>
             </div>
 
             {/* Filtros historial */}
-            <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: 'rgba(31,43,69,0.05)', background: 'rgba(220,214,240,0.8)' }}>
+            <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: 'rgba(31,43,69,0.05)', background: 'transparent' }}>
               <select className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta" value={filtroMes} onChange={e => { setFiltroMes(e.target.value); setPagina(1); }}>
                 <option value="">Todos los meses</option>
                 {MESES.map((m, i) => <option key={m} value={fmt2(i + 1)}>{m}</option>)}
@@ -1238,7 +1225,7 @@ function OldAsistenciaSection() {
                         <tr key={row.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#DCD6F0'} onMouseLeave={e => e.currentTarget.style.background = ''}>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px]" style={{ background: '#F5F8EF' }}>{ini}</div>
+                              <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px]">{ini}</div>
                               <div>
                                 <p className=" text-cuaderno-tinta text-[16px]">{row._trabajador?.nombre || '—'} {row._trabajador?.apellidoPaterno || ''}</p>
                                 <p className="text-[14px] text-cuaderno-grafito ">{row._trabajador?.rut || '—'}</p>
@@ -1261,7 +1248,7 @@ function OldAsistenciaSection() {
                           </td>
                           <td className="px-4 py-3">
                             <button onClick={() => exportarAsistenciaCSV(row._trabajador, row._contrato, row.registros || {}, row.mes, row.anio)}
-                              className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Exportar CSV">
+                              className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-verde rounded-md transition-colors" title="Exportar CSV">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                             </button>
                           </td>
@@ -1424,7 +1411,7 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
               </button>
             ) : <span className="w-5 flex-shrink-0" />}
 
-            <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
+            <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
               style={{ background: color.bg }}>
               {ini}
             </div>
@@ -1603,7 +1590,7 @@ function OrganigramaPorArea({ trabajadores, contratos, filtroEmpresa }) {
                   <div key={t.id} className="rounded-md p-3.5 border transition-shadow "
                     style={{ background: color.light, borderColor: color.bg + '33' }}>
                     <div className="flex items-center gap-2.5 mb-2">
-                      <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
+                      <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
                         style={{ background: color.bg }}>
                         {ini}
                       </div>
@@ -1710,7 +1697,7 @@ function BandaDetalleModal({ banda, onClose }) {
                 return (
                   <div key={t.id} className="px-3 py-2.5">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-md bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[13px] flex-shrink-0">
+                      <div className="w-8 h-8 rounded-full border-[1.5px] border-cuaderno-tinta/70 bg-transparent text-cuaderno-tinta flex items-center justify-center text-[13px] flex-shrink-0">
                         {(t.nombre?.[0] || '')}{(t.apellidoPaterno?.[0] || '')}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -1913,8 +1900,7 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
         </div>
         <div className="flex gap-2 mt-3">
           <button onClick={handleSave} disabled={saving}
-            className="px-4 py-2 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
-            style={{ background: '#F5F8EF', boxShadow: 'none' }}>
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50">
             {saving ? 'Guardando…' : editId ? 'Actualizar' : 'Agregar banda'}
           </button>
           {editId && (
@@ -2050,10 +2036,10 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
                         además el detalle de la fila. */}
                     <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => handleEdit(b)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
+                        <button onClick={() => handleEdit(b)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                         </button>
-                        <button onClick={() => setConfirm(b)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
+                        <button onClick={() => setConfirm(b)} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         </button>
                       </div>
@@ -2077,7 +2063,7 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Se eliminará la banda <strong>{confirm.nivel} — {confirm.cargo}</strong>.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: '#F5F8EF', boxShadow: 'none' }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>
@@ -2235,20 +2221,20 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
         onClick={e => e.stopPropagation()}>
 
         {/* Cabecera */}
-        <div className="px-6 py-5 relative" style={{ background: '#F5F8EF' }}>
+        <div className="px-6 py-5 relative border-b-[3px] border-double border-cuaderno-margen">
           <button onClick={onClose} className="absolute top-4 right-4 p-1.5 rounded-md hover:bg-cuaderno-hoja transition-colors">
             <svg className="w-5 h-5 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
           <span className="text-[13px] px-2 py-0.5 rounded-md bg-cuaderno-hoja text-cuaderno-tinta">{centro.codigo}</span>
-          <h3 className="text-[22px] text-cuaderno-tinta mt-1.5">{centro.nombre}</h3>
+          <h3 className="font-ligada font-light text-[28px] leading-[1.5] text-cuaderno-tinta mt-1.5">{centro.nombre}</h3>
           {centro.descripcion && <p className="text-[14px] text-cuaderno-tinta/70 mt-0.5">{centro.descripcion}</p>}
 
           <div className="grid grid-cols-3 gap-3 mt-4">
             {[
-              { l: 'Personas', v: asignados.length, c: '#DCD6F0' },
-              { l: 'Costo del mes', v: fmt(costoTotal), c: sobrePpto ? '#F5CFCB' : '#2F6B4F' },
-              { l: 'Presupuesto', v: centro.presupuesto > 0 ? fmt(centro.presupuesto) : '—', c: '#DCD6F0' },
+              { l: 'Personas', v: asignados.length, c: '#1F2B45' },
+              { l: 'Costo del mes', v: fmt(costoTotal), c: sobrePpto ? '#A3302A' : '#2F6B4F' },
+              { l: 'Presupuesto', v: centro.presupuesto > 0 ? fmt(centro.presupuesto) : '—', c: '#1F2B45' },
             ].map(({ l, v, c }) => (
               <div key={l}>
                 <p className="text-[13px] text-cuaderno-grafito">{l}</p>
@@ -2262,7 +2248,7 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
               <div className="h-1.5 bg-cuaderno-hoja rounded-full overflow-hidden">
                 <div className="h-full rounded-full" style={{ width: `${Math.min(pct, 100)}%`, background: sobrePpto ? '#A3302A' : pct > 80 ? '#C9665A' : '#1F2B45' }} />
               </div>
-              <p className="text-[13px] mt-1" style={{ color: sobrePpto ? '#F5CFCB' : 'rgba(220,214,240,0.7)' }}>
+              <p className="text-[13px] mt-1" style={{ color: sobrePpto ? '#A3302A' : '#5F635B' }}>
                 {pct}% ejecutado{sobrePpto && ` · excede en ${fmt(costoTotal - centro.presupuesto)}`}
               </p>
             </div>
@@ -2593,8 +2579,7 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
         </div>
         <div className="flex gap-2 mt-3">
           <button onClick={handleSave} disabled={saving}
-            className="px-4 py-2 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
-            style={{ background: '#F5F8EF', boxShadow: 'none' }}>
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-tinta bg-cuaderno-tinta text-cuaderno-hoja text-[18px] hover:bg-cuaderno-tinta/90 disabled:opacity-50">
             {saving ? 'Guardando…' : editId ? 'Actualizar' : 'Agregar centro'}
           </button>
           {!editId && obrasSinCentro.length > 0 && (
@@ -2639,10 +2624,10 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
                     <p className="text-[14px] text-cuaderno-grafito">{cc.projectId ? `Obra: ${nombreObra(cc.projectId) || 'obra eliminada'}` : 'Sin obra'}</p>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={e => { e.stopPropagation(); handleEdit(cc); }} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors">
+                    <button onClick={e => { e.stopPropagation(); handleEdit(cc); }} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-grafito hover:text-cuaderno-tinta rounded-md transition-colors">
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                     </button>
-                    <button onClick={e => { e.stopPropagation(); pedirBorrar(cc); }} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors">
+                    <button onClick={e => { e.stopPropagation(); pedirBorrar(cc); }} className="p-1.5 hover:bg-cuaderno-hoja text-cuaderno-roja rounded-md transition-colors">
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                     </button>
                   </div>
@@ -2716,7 +2701,7 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
             <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Se eliminará <strong>{confirm.nombre}</strong>.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: '#F5F8EF', boxShadow: 'none' }}>Eliminar</button>
+              <button onClick={handleDelete} className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] rounded-md border-[1.5px] border-cuaderno-roja bg-cuaderno-roja text-cuaderno-hoja text-[18px] disabled:opacity-50">Eliminar</button>
             </div>
           </div>
         </div>
@@ -2797,8 +2782,8 @@ function OrganizacionSection() {
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
               className={`flex-1 px-4 py-3.5 text-[16px] transition-colors border-b-2 -mb-px ${tabInner === t.id
-                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
-                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'
                 }`}>{t.label}</button>
           ))}
         </div>
@@ -3366,8 +3351,8 @@ function ReportesSection() {
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
               className={`flex-shrink-0 px-5 py-3.5 text-[16px] transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
-                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
-                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'
                 }`}>{t.label}</button>
           ))}
         </div>
@@ -3714,7 +3699,7 @@ function ReportesSection() {
                     ['Vencen en 30 días',   urgentes.length, '#C9665A', '#F7DCC4', 'Hay que decidir renovar o finiquitar'],
                     ['Pasan a indefinido',  indef.length,    '#1F2B45', '#DCD6F0', 'Art. 159 N°4 — segunda renovación'],
                   ].map(([label, valor, color, bg, nota]) => (
-                    <div key={label} className="rounded-md p-5" style={{ background: bg, border: `1px solid ${color}22` }}>
+                    <div key={label} className="rounded-md p-5 bg-cuaderno-hoja border border-cuaderno-columna">
                       <p className="text-[13px] " style={{ color }}>{label}</p>
                       <p className="text-[28px] mt-1 " style={{ color: valor > 0 ? color : '#1F2B45' }}>{valor}</p>
                       <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">{nota}</p>
@@ -3783,7 +3768,7 @@ function ReportesSection() {
                           style={{ boxShadow: 'none' }}>
                           <div className="w-1.5 h-1.5 rounded-full mb-2" style={{ background: c }} />
                           <p className="text-[13px] text-cuaderno-grafito">{l}</p>
-                          <p className="text-[24px] mt-0.5 " style={{ color: v > 0 ? c : '#C9D6E6' }}>{v}</p>
+                          <p className="text-[24px] mt-0.5 " style={{ color: v > 0 ? c : '#5F635B' }}>{v}</p>
                           <p className="text-[13px] text-cuaderno-grafito mt-0.5">{nota}</p>
                         </div>
                       ))}
@@ -4303,8 +4288,8 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
               className={`flex-shrink-0 px-5 py-3.5 text-[16px] transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
-                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
-                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'
                 }`}>{t.label}</button>
           ))}
         </div>

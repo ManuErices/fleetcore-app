@@ -365,7 +365,7 @@ export default function FirmaContratoModal({
         {/* Header */}
         <div className="px-6 py-5 flex items-center justify-between" style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)' }}>
           <div>
-            <h2 className="text-[18px] text-cuaderno-tinta">Firma electrónica</h2>
+            <h2 className="font-ligada font-light text-[21px] leading-[1.55] text-cuaderno-tinta">Firma electrónica</h2>
             <p className="text-[14px] text-cuaderno-grafito mt-0.5">{coleccion === 'anexos' ? 'Anexo de contrato' : 'Contrato de trabajo'} · FES Ley 19.799</p>
           </div>
           <button onClick={onClose} className="text-cuaderno-grafito hover:text-cuaderno-tinta text-[24px] leading-none">×</button>
@@ -501,7 +501,7 @@ export default function FirmaContratoModal({
               <div className="flex flex-wrap gap-2 pt-2">
                 <button onClick={refrescarEstado} disabled={!!busy} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50">Actualizar estado</button>
                 {completado && (
-                  <button onClick={descargarFirmado} disabled={!!busy} className="px-4 py-2 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md disabled:opacity-50">Descargar firmado</button>
+                  <button onClick={descargarFirmado} disabled={!!busy} className="px-4 py-2 bg-transparent border-[1.5px] border-cuaderno-tinta hover:bg-cuaderno-hoja text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50">Descargar firmado</button>
                 )}
                 {!completado && estadoActual !== 'cancelado' && (
                   <button onClick={cancelar} disabled={!!busy} className="px-4 py-2 bg-cuaderno-hoja hover:bg-cuaderno-rosa text-cuaderno-roja text-[16px] rounded-md disabled:opacity-50">Cancelar firma</button>
