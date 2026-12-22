@@ -106,7 +106,9 @@ export function Cifra({
   const claseColor = color === "auto" ? (negativo ? COLOR_CIFRA.roja : COLOR_CIFRA.tinta) : (COLOR_CIFRA[color] ?? "");
 
   return (
-    <span className={`inline-flex whitespace-nowrap ${claseColor} ${RAYA_CIFRA[raya] ?? ""} ${className}`}>
+    // relative: el texto sr-only es absoluto; sin esto se sale de las tablas con
+    // desplazamiento propio y le agrega ancho vacío a la página.
+    <span className={`relative inline-flex whitespace-nowrap ${claseColor} ${RAYA_CIFRA[raya] ?? ""} ${className}`}>
       {/* Lectores de pantalla leen la cifra entera, no dígito por dígito */}
       <span className="sr-only">{contenido}</span>
       <span aria-hidden="true" className="inline-flex">
@@ -341,7 +343,7 @@ export function Segmentado({ etiqueta, opciones, valor, onCambiar, permitirVacio
 /** Casilla de verificación dibujada a mano: un cuadrado con visto bueno. */
 export function Casilla({ marcada, onCambiar, children, descripcion, className = "" }) {
   return (
-    <label className={`flex items-start gap-3 cursor-pointer ${className}`}>
+    <label className={`relative flex items-start gap-3 cursor-pointer ${className}`}>
       <input type="checkbox" checked={!!marcada} onChange={e => onCambiar(e.target.checked)} className="peer sr-only" />
       <span aria-hidden="true"
         className="mt-0.5 w-6 h-6 flex-shrink-0 rounded-[3px] border-[1.5px] border-cuaderno-tinta bg-cuaderno-tarjeta flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-cuaderno-tinta/40">
