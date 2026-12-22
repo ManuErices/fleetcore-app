@@ -17,6 +17,7 @@ import { MESES, codigoBanco, codigoTipoCuenta } from './shared';
 import { liquidacionDe, calcularIUT, calcularRentaTributable } from './calculo';
 import { useAnticipos } from './anticipos';
 import { useContextoPeriodo, liquidacionDelPeriodo, esBorrador } from './periodo';
+import { Cifra } from '../finanzas/cuaderno';
 import {
   prepararNomina, descargarNominaBancoChile, registrarNomina, nombreDeNomina,
 } from './nominaBanco';
@@ -125,27 +126,27 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
       {/* ── Cabecera ── */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+          <p className="text-[14px] text-cuaderno-grafito ">
             Nómina de transferencias — {periodo}
           </p>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-[14px] text-cuaderno-grafito mt-0.5">
             Formato Pagos Masivos del Banco de Chile (XLSX)
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-xl overflow-hidden border border-slate-200">
+          <div className="flex rounded-md overflow-hidden border border-cuaderno-renglon">
             {[['sueldo', 'Sueldos'], ['anticipo', 'Anticipos']].map(([id, label]) => (
               <button key={id} onClick={() => { setTipo(id); setResult(null); }}
-                className={`px-4 py-2 text-xs font-bold transition-colors ${
-                  tipo === id ? 'bg-violet-600 text-white' : 'bg-white text-slate-500 hover:bg-slate-50'}`}>
+                className={`px-4 py-2 text-[14px] transition-colors ${
+                  tipo === id ? 'bg-cuaderno-tinta text-cuaderno-hoja' : 'bg-cuaderno-hoja text-cuaderno-grafito hover:bg-cuaderno-papel'}`}>
                 {label}
               </button>
             ))}
           </div>
           <button onClick={generar} disabled={!lineas.length || generando}
-            className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm rounded-xl hover:opacity-90 shadow-sm disabled:opacity-40">
+            className="flex items-center gap-1.5 px-4 py-2 bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md hover:opacity-90 disabled:opacity-40">
             {generando
-              ? <><span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin inline-block" /> Generando…</>
+              ? <><span className="w-3.5 h-3.5 rounded-full border-2 border-cuaderno-columna border-t-cuaderno-columna animate-spin inline-block" /> Generando…</>
               : <>Generar nómina ({lineas.length})</>}
           </button>
         </div>
@@ -153,23 +154,23 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
 
       {/* ── Resultado ── */}
       {resultado && (
-        <div className={`rounded-xl px-4 py-3 border ${resultado.ok
-          ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'}`}>
+        <div className={`rounded-md px-4 py-3 border ${resultado.ok
+          ? 'bg-cuaderno-menta/60 border-cuaderno-columna' : 'bg-cuaderno-rosa/60 border-cuaderno-columna'}`}>
           {resultado.ok ? (
-            <p className="text-xs font-bold text-emerald-800">
-              Nómina emitida: {resultado.cantidad} {resultado.cantidad === 1 ? 'pago' : 'pagos'} por {fmt(resultado.total)}.
+            <p className="text-[14px] text-cuaderno-verde">
+              Nómina emitida: {resultado.cantidad} {resultado.cantidad === 1 ? 'pago' : 'pagos'} por <Cifra valor={resultado.total} escala="pesos" color="heredar" vacio="0" />.
               Quedaron marcados como pagados y registrados en el historial.
             </p>
           ) : (
-            <p className="text-xs font-bold text-red-700">No se pudo emitir: {resultado.msg}</p>
+            <p className="text-[14px] text-cuaderno-roja">No se pudo emitir: {resultado.msg}</p>
           )}
         </div>
       )}
 
       {/* ── Advertencia: descargar es pagar ── */}
       {lineas.length > 0 && (
-        <div className="bg-violet-50 border border-violet-200 rounded-xl px-4 py-3">
-          <p className="text-xs text-violet-800 leading-snug">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-tinta leading-snug">
             <strong>Generar la nómina marca estos {lineas.length} pagos como pagados</strong> y los deja
             registrados en el historial. Dejan de aparecer en la próxima nómina del período. Si
             necesitas corregir algo, hazlo antes de generar.
@@ -179,19 +180,19 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
 
       {/* ── Errores de datos bancarios ── */}
       {errores.length > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-black text-amber-800 mb-1.5">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-margen mb-1.5">
             {errores.length} {errores.length === 1 ? 'persona queda' : 'personas quedan'} fuera del archivo
           </p>
-          <p className="text-[11px] text-amber-700 mb-2 leading-snug">
+          <p className="text-[14px] text-cuaderno-margen mb-2 leading-snug">
             El portal rechaza el archivo completo si un registro viene incompleto, así que estas
             líneas no se incluyen. Completa los datos en la ficha del trabajador y vuelve a generar.
           </p>
           <div className="space-y-1">
             {errores.map((e, i) => (
-              <div key={i} className="flex items-center gap-2 text-[11px]">
-                <span className="font-bold text-amber-900 min-w-[160px]">{e.nombre || '—'}</span>
-                <span className="text-amber-600">falta: {e.faltan.join(', ')}</span>
+              <div key={i} className="flex items-center gap-2 text-[14px]">
+                <span className=" text-cuaderno-margen min-w-[160px]">{e.nombre || '—'}</span>
+                <span className="text-cuaderno-margen">falta: {e.faltan.join(', ')}</span>
               </div>
             ))}
           </div>
@@ -200,64 +201,64 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
 
       {/* ── Tabla ── */}
       {pagos.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-slate-50 rounded-2xl">
-          <span className="text-4xl mb-3">🏦</span>
-          <p className="font-semibold">
+        <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito bg-cuaderno-papel rounded-md">
+          <span className="text-[32px] mb-3"></span>
+          <p className="">
             {tipo === 'anticipo'
               ? `Sin anticipos por pagar en ${periodo}`
               : `Sin liquidaciones pendientes de pago en ${periodo}`}
           </p>
-          <p className="text-xs mt-1">
+          <p className="text-[14px] mt-1">
             {tipo === 'anticipo'
               ? 'Los anticipos se registran en la pestaña Anticipos.'
               : 'Todas las liquidaciones del período ya fueron pagadas.'}
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+          <table className="w-full text-[16px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'RUT', 'Banco', 'Tipo', 'N° Cuenta', 'Monto', ''].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-[13px] text-cuaderno-grafito text-left">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {pagos.map(p => {
                 const t   = p.trabajador;
                 const cod = codigoBanco(t?.banco);
                 const tc  = codigoTipoCuenta(t?.tipoCuenta);
                 const ok  = cod && tc && t?.nroCuenta && t?.rut;
                 return (
-                  <tr key={p.key} className={`hover:bg-slate-50 ${!ok ? 'bg-amber-50/40' : ''}`}>
-                    <td className="px-3 py-2.5 font-bold text-slate-800">
+                  <tr key={p.key} className={`hover:bg-cuaderno-papel ${!ok ? 'bg-cuaderno-durazno/60' : ''}`}>
+                    <td className="px-3 py-2.5 text-cuaderno-tinta">
                       {t?.nombre} {t?.apellidoPaterno}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-slate-500 text-xs">{t?.rut || '—'}</td>
-                    <td className="px-3 py-2.5 text-slate-500 text-xs">
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">{t?.rut || '—'}</td>
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">
                       {cod
-                        ? <span className="font-mono">{cod}</span>
-                        : <span className="text-amber-600 font-bold">Sin banco</span>}
+                        ? <span className="">{cod}</span>
+                        : <span className="text-cuaderno-margen ">Sin banco</span>}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-500 text-xs">
-                      {tc || <span className="text-amber-600 font-bold">—</span>}
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">
+                      {tc || <span className="text-cuaderno-margen ">—</span>}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-slate-500 text-xs">{t?.nroCuenta || '—'}</td>
-                    <td className="px-3 py-2.5 font-black text-emerald-600">{fmt(p.monto)}</td>
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">{t?.nroCuenta || '—'}</td>
+                    <td className="px-3 py-2.5 text-cuaderno-verde"><Cifra valor={p.monto} escala="pesos" color="heredar" vacio="0" /></td>
                     <td className="px-3 py-2.5">
-                      {!ok && <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Sin datos</span>}
+                      {!ok && <span className="text-[13px] px-2 text-cuaderno-margen resaltado resaltado-durazno">Sin datos</span>}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
-              <tr style={{ background: '#1e1b4b' }}>
-                <td colSpan={5} className="px-3 py-2.5 text-right text-xs font-black text-white">
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
+                <td colSpan={5} className="px-3 py-2.5 text-right text-[14px] text-cuaderno-tinta">
                   TOTAL A TRANSFERIR ({lineas.length} de {pagos.length})
                 </td>
-                <td className="px-3 py-2.5 font-black text-emerald-300">{fmt(total)}</td>
+                <td className="px-3 py-2.5 text-cuaderno-verde"><Cifra valor={total} escala="pesos" color="heredar" vacio="0" /></td>
                 <td />
               </tr>
             </tfoot>
@@ -267,26 +268,26 @@ export default function ArchivoPagoPanel({ liqEnriquecidas = [], trabajadores = 
 
       {/* ── Historial del período ── */}
       <div>
-        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">
+        <p className="text-[14px] text-cuaderno-grafito mb-2">
           Nóminas emitidas en {periodo}
         </p>
         {historial.length === 0 ? (
-          <p className="text-xs text-slate-400 py-3">Todavía no se ha emitido ninguna nómina este período.</p>
+          <p className="text-[14px] text-cuaderno-grafito py-3">Todavía no se ha emitido ninguna nómina este período.</p>
         ) : (
-          <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+          <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
             {historial.map(n => (
-              <div key={n.id} className="flex items-center gap-3 px-3 py-2.5 text-xs">
-                <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                  n.tipo === 'anticipo' ? 'bg-sky-100 text-sky-700' : 'bg-violet-100 text-violet-700'}`}>
+              <div key={n.id} className="flex items-center gap-3 px-3 py-2.5 text-[14px]">
+                <span className={`text-[13px] px-2 py-0.5 rounded-full ${
+                  n.tipo === 'anticipo' ? 'bg-cuaderno-papel text-cuaderno-tinta' : 'bg-cuaderno-papel text-cuaderno-tinta'}`}>
                   {n.tipo === 'anticipo' ? 'Anticipos' : 'Sueldos'}
                 </span>
-                <span className="text-slate-500 font-mono">
+                <span className="text-cuaderno-grafito ">
                   {String(n.fecha || '').slice(0, 10)} {String(n.fecha || '').slice(11, 16)}
                 </span>
-                <span className="flex-1 text-slate-500">
+                <span className="flex-1 text-cuaderno-grafito">
                   {n.cantidad} {n.cantidad === 1 ? 'pago' : 'pagos'}
                 </span>
-                <span className="font-black text-slate-700">{fmt(n.total)}</span>
+                <span className=" text-cuaderno-tinta"><Cifra valor={n.total} escala="pesos" color="heredar" vacio="0" /></span>
               </div>
             ))}
           </div>

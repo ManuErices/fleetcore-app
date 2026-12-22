@@ -145,19 +145,19 @@ export default function LicenciasSection() {
       {/* ── Filtros de período ── */}
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Mes</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Mes</p>
           <select className={inp} value={mes} onChange={e => setMes(e.target.value)}>
             {MESES.map((m, i) => <option key={m} value={String(i + 1).padStart(2, '0')}>{m}</option>)}
           </select>
         </div>
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Año</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Año</p>
           <select className={inp} value={anio} onChange={e => setAnio(e.target.value)}>
             {[2024, 2025, 2026, 2027].map(y => <option key={y}>{y}</option>)}
           </select>
         </div>
         <div className="flex-1 min-w-[200px]">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Buscar</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Buscar</p>
           <input className={inp} placeholder="Nombre, RUT o folio…" value={busqueda}
             onChange={e => setBusqueda(e.target.value)} />
         </div>
@@ -166,20 +166,20 @@ export default function LicenciasSection() {
       {/* ── KPIs ── */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          ['Días de reposo', totales.dias,     'text-sky-700',    'bg-sky-50'],
-          ['Personas',       totales.personas, 'text-violet-700', 'bg-violet-50'],
-          ['Con carencia',   totales.carencia, 'text-amber-700',  'bg-amber-50'],
+          ['Días de reposo', totales.dias, 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+          ['Personas', totales.personas, 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+          ['Con carencia', totales.carencia, 'text-cuaderno-margen', 'bg-cuaderno-durazno/60'],
         ].map(([l, v, c, bg]) => (
-          <div key={l} className={`${bg} rounded-xl px-3 py-3 border border-slate-100`}>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-            <p className={`text-base font-black ${c} mt-0.5`}>{v}</p>
+          <div key={l} className={`${bg} rounded-md px-3 py-3 border border-cuaderno-renglon`}>
+            <p className="text-[13px] text-cuaderno-grafito ">{l}</p>
+            <p className={`text-[18px] ${c} mt-0.5`}>{v}</p>
           </div>
         ))}
       </div>
 
       {/* ── Alta ── */}
-      <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-4 space-y-3">
-        <p className="text-[10px] font-black text-violet-500 uppercase tracking-widest">
+      <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+        <p className="text-[13px] text-cuaderno-tinta ">
           Nueva licencia médica
         </p>
 
@@ -202,17 +202,17 @@ export default function LicenciasSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1.4fr_auto] gap-2">
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Desde</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Desde</p>
             <input type="date" className={inp} value={form.desde}
               onChange={e => set('desde', e.target.value)} />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Hasta</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Hasta</p>
             <input type="date" className={inp} value={form.hasta}
               onChange={e => set('hasta', e.target.value)} />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Entidad pagadora</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Entidad pagadora</p>
             <select className={inp} value={form.entidad} onChange={e => set('entidad', e.target.value)}>
               {Object.entries(ENTIDADES_PAGADORAS).map(([k, v]) => (
                 <option key={k} value={k}>{v}</option>
@@ -221,7 +221,7 @@ export default function LicenciasSection() {
           </div>
           <div className="flex items-end">
             <button onClick={agregar} disabled={guardando}
-              className="px-4 py-2.5 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white disabled:opacity-40 whitespace-nowrap transition-colors">
+              className="px-4 py-2.5 rounded-md text-[16px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40 whitespace-nowrap transition-colors">
               Agregar
             </button>
           </div>
@@ -230,7 +230,7 @@ export default function LicenciasSection() {
         {/* Encadenamiento por mismo cuadro clínico */}
         {previas.length > 0 && (
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+            <p className="text-[13px] text-cuaderno-grafito mb-1">
               ¿Continúa una licencia anterior?
             </p>
             <select className={inp} value={form.continuaDeId}
@@ -242,31 +242,31 @@ export default function LicenciasSection() {
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+            <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">
               Las licencias continuas por el mismo diagnóstico suman sus días para decidir si aplica
               carencia. Dos de 6 días encadenadas son 12: no hay carencia.
             </p>
           </div>
         )}
 
-        {error && <p className="text-[11px] font-bold text-red-600">{error}</p>}
+        {error && <p className="text-[14px] text-cuaderno-roja">{error}</p>}
 
         {/* Vista previa del efecto */}
         {preview && (
-          <div className="rounded-xl bg-white border border-violet-100 px-3 py-2.5 text-[11px] text-slate-600 leading-snug">
+          <div className="rounded-md bg-cuaderno-hoja border border-cuaderno-columna px-3 py-2.5 text-[14px] text-cuaderno-tinta leading-snug">
             <strong>{preview.dias} días</strong> de reposo
             {preview.cadena !== preview.dias && <> ({preview.cadena} contando la cadena)</>}
             {preview.enPeriodo > 0
               ? <>, de los cuales <strong>{preview.enPeriodo}</strong> caen en {MESES[parseInt(mes) - 1]} {anio}.</>
               : <>, ninguno en {MESES[parseInt(mes) - 1]} {anio}.</>}
             {preview.tieneCarencia
-              ? <span className="text-amber-700"> Los primeros 3 días no dan derecho a subsidio y la empresa
+              ? <span className="text-cuaderno-margen"> Los primeros 3 días no dan derecho a subsidio y la empresa
                   tampoco está obligada a pagarlos.</span>
-              : <span className="text-emerald-700"> Sin carencia: el subsidio corre desde el primer día.</span>}
+              : <span className="text-cuaderno-verde"> Sin carencia: el subsidio corre desde el primer día.</span>}
           </div>
         )}
 
-        <p className="text-[11px] text-slate-400 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito leading-snug">
           Los días se descuentan solos en la liquidación del período y se declaran en Previred.
           La empresa no paga el reposo ni cotiza por él: eso lo hace la entidad pagadora del subsidio.
         </p>
@@ -274,61 +274,61 @@ export default function LicenciasSection() {
 
       {/* ── Listado ── */}
       {loading ? (
-        <p className="text-xs text-slate-400 py-6 text-center">Cargando…</p>
+        <p className="text-[14px] text-cuaderno-grafito py-6 text-center">Cargando…</p>
       ) : delPeriodo.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-slate-50 rounded-2xl">
-          <span className="text-4xl mb-3">🩺</span>
-          <p className="font-semibold">Sin licencias en {MESES[parseInt(mes) - 1]} {anio}</p>
+        <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito bg-cuaderno-papel rounded-md">
+          <span className="text-[32px] mb-3"></span>
+          <p className="">Sin licencias en {MESES[parseInt(mes) - 1]} {anio}</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+          <table className="w-full text-[16px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'Folio', 'Tipo', 'Reposo', 'Días', 'En el mes', 'Entidad', 'Estado', ''].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-[13px] text-cuaderno-grafito text-left">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {delPeriodo.map(l => {
                 const tipo = TIPOS_LICENCIA[l.tipo || 'comun'] || TIPOS_LICENCIA.comun;
                 const est  = ESTADOS_LICENCIA[l.estado || 'ingresada'] || ESTADOS_LICENCIA.ingresada;
                 const conCarencia = tipo.carencia && l._cadena > 0 && l._cadena <= 10;
                 return (
-                  <tr key={l.id} className={`hover:bg-slate-50 ${l.estado === 'rechazada' ? 'opacity-50' : ''}`}>
-                    <td className="px-3 py-2.5 font-bold text-slate-800">
+                  <tr key={l.id} className={`hover:bg-cuaderno-papel ${l.estado === 'rechazada' ? 'opacity-50' : ''}`}>
+                    <td className="px-3 py-2.5 text-cuaderno-tinta">
                       {l._t?.nombre} {l._t?.apellidoPaterno}
-                      <span className="block font-mono font-normal text-slate-400 text-[11px]">{l._t?.rut || '—'}</span>
+                      <span className="block font-normal text-cuaderno-grafito text-[14px]">{l._t?.rut || '—'}</span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-slate-500 text-xs">{l.folio || '—'}</td>
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">{l.folio || '—'}</td>
                     <td className="px-3 py-2.5">
-                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${tipo.bg} ${tipo.color}`}>
+                      <span className={`text-[13px] px-2 py-0.5 rounded-full ${tipo.bg} ${tipo.color}`}>
                         {tipo.label}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-slate-500 text-xs whitespace-nowrap">
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px] whitespace-nowrap">
                       {l.desde} → {l.hasta}
                     </td>
-                    <td className="px-3 py-2.5 font-black text-slate-700">
+                    <td className="px-3 py-2.5 text-cuaderno-tinta">
                       {l._dias}
                       {l.continuaDeId && (
-                        <span className="block text-[10px] font-bold text-slate-400">cadena: {l._cadena}</span>
+                        <span className="block text-[13px] text-cuaderno-grafito">cadena: {l._cadena}</span>
                       )}
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className="font-black text-sky-700">{l._enPeriodo}</span>
+                      <span className=" text-cuaderno-tinta">{l._enPeriodo}</span>
                       {conCarencia && (
-                        <span className="block text-[10px] font-bold text-amber-600">3 de carencia</span>
+                        <span className="block text-[13px] text-cuaderno-margen">3 de carencia</span>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-500 text-xs">
+                    <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">
                       {ENTIDADES_PAGADORAS[l.entidad] || '—'}
                     </td>
                     <td className="px-3 py-2.5">
                       <select value={l.estado || 'ingresada'}
                         onChange={e => cambiarEstado(l, e.target.value)}
-                        className={`text-[10px] font-black px-2 py-1 rounded-full border-0 cursor-pointer ${est.bg} ${est.color}`}>
+                        className={`text-[13px] px-2 py-1 rounded-full border-0 cursor-pointer ${est.bg} ${est.color}`}>
                         {Object.entries(ESTADOS_LICENCIA).map(([k, v]) => (
                           <option key={k} value={k}>{v.label}</option>
                         ))}
@@ -336,7 +336,7 @@ export default function LicenciasSection() {
                     </td>
                     <td className="px-3 py-2.5 text-right whitespace-nowrap">
                       <button onClick={() => setConfirmar(l)}
-                        className="text-[11px] font-bold text-slate-400 hover:text-red-600 px-2">
+                        className="text-[14px] text-cuaderno-grafito hover:text-cuaderno-roja px-2">
                         Eliminar
                       </button>
                     </td>
@@ -351,23 +351,23 @@ export default function LicenciasSection() {
       {/* ── Confirmación ── */}
       {confirmar && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setConfirmar(null)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full">
-            <h3 className="text-base font-black text-slate-900">
+          <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirmar(null)} />
+          <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
+            <h3 className="text-[18px] text-cuaderno-tinta">
               {confirmar.estado === 'aprobada' ? '¿Rechazar esta licencia?' : '¿Eliminar esta licencia?'}
             </h3>
-            <p className="text-xs text-slate-500 mt-2 leading-snug">
+            <p className="text-[14px] text-cuaderno-grafito mt-2 leading-snug">
               {confirmar.estado === 'aprobada'
                 ? 'Está aprobada, así que no se borra: queda como rechazada y deja de descontar días. El registro se conserva porque esos días ya se declararon en Previred.'
                 : 'Se elimina por completo y los días vuelven a la liquidación del período.'}
             </p>
             <div className="flex gap-2 mt-4">
               <button onClick={() => quitar(confirmar)}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 text-white">
+                className="flex-1 px-4 py-2.5 rounded-md text-[16px] bg-cuaderno-roja hover:bg-cuaderno-roja text-cuaderno-hoja">
                 {confirmar.estado === 'aprobada' ? 'Rechazar' : 'Eliminar'}
               </button>
               <button onClick={() => setConfirmar(null)}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">
+                className="flex-1 px-4 py-2.5 rounded-md text-[16px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta">
                 Cancelar
               </button>
             </div>

@@ -21,6 +21,7 @@ import { useContextoPeriodo, extrasDelPeriodo, useIndicadoresPeriodo, esBorrador
 import { lineasTrabajador, nombreArchivoPrevired, descargarPrevired } from './previred';
 import { COD_CCAF, COD_MUTUAL } from './lre';
 
+import { Cifra } from '../finanzas/cuaderno';
 const fmt = n => `$${Math.round(n || 0).toLocaleString('es-CL')}`;
 const mesAnterior = (mes, anio) => {
   const m = parseInt(mes), a = parseInt(anio);
@@ -133,77 +134,77 @@ export default function PreviredSection() {
       {/* ── Período y descarga ── */}
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Mes</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Mes</p>
           <select className={inp} value={mes} onChange={e => setMes(e.target.value)}>
             {MESES.map((m, i) => <option key={m} value={String(i + 1).padStart(2, '0')}>{m}</option>)}
           </select>
         </div>
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Año</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Año</p>
           <select className={inp} value={anio} onChange={e => setAnio(e.target.value)}>
             {[2025, 2026, 2027].map(y => <option key={y}>{y}</option>)}
           </select>
         </div>
         <div className="flex-1" />
         <button onClick={() => descargarPrevired(lineas, nombreArchivo)} disabled={!listo}
-          className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:opacity-90 disabled:opacity-40 shadow-sm">
+          className="px-5 py-2.5 rounded-md text-[16px] bg-cuaderno-tinta text-cuaderno-hoja hover:opacity-90 disabled:opacity-40 ">
           Descargar {nombreArchivo}
         </button>
       </div>
 
       {/* ── Estado ── */}
       {!ind.cargando && (!ind.utmCargada || !ind.ufFinCargada) && (
-        <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-xs font-bold text-red-800">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-roja">
           Los indicadores de {MESES[parseInt(mes) - 1]} {anio} no están cargados (UTM / UF del último día). Los topes
           imponibles saldrían con un valor de respaldo: la descarga queda bloqueada hasta que se carguen.
         </div>
       )}
       {borradores > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-margen">
           <strong>{borradores} liquidación(es) en borrador</strong> no se incluyen. Apruébalas en Remuneraciones si corresponde declararlas.
         </div>
       )}
 
       {/* ── Configuración ── */}
-      <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 space-y-3">
-        <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Datos de la empresa en Previred</p>
+      <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+        <p className="text-[13px] text-cuaderno-tinta ">Datos de la empresa en Previred</p>
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Ley 16.744</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Ley 16.744</p>
             <select className={inp} value={config.mutual} onChange={e => setConfig(c => ({ ...c, mutual: Number(e.target.value) }))}>
               {Object.entries(COD_MUTUAL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Tasa total (%)</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Tasa total (%)</p>
             <input className={inp} inputMode="decimal" value={String((Number(config.tasaMutual) || 0) * 100).replace('.', ',')}
               onChange={e => { const v = parseFloat(e.target.value.replace(',', '.')); setConfig(c => ({ ...c, tasaMutual: v > 0 ? v / 100 : 0 })); }} />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCAF</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">CCAF</p>
             <select className={inp} value={config.ccaf} onChange={e => setConfig(c => ({ ...c, ccaf: Number(e.target.value) }))}>
               {Object.entries(COD_CCAF).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Sucursal mutual</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Sucursal mutual</p>
             <input className={inp} value={config.sucursalMutual || ''} disabled={!conMutual}
               onChange={e => setConfig(c => ({ ...c, sucursalMutual: e.target.value.replace(/\D/g, '').slice(0, 3) }))} />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Centro de costo</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Centro de costo</p>
             <input className={inp} value={config.centroCosto || ''} maxLength={20}
               onChange={e => setConfig(c => ({ ...c, centroCosto: e.target.value }))} />
           </div>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={guardarConfig} disabled={guardandoCfg}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40">
+            className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40">
             {guardandoCfg ? 'Guardando…' : 'Guardar configuración'}
           </button>
-          {cfgOk && <span className="text-[11px] font-bold text-emerald-600">Guardado</span>}
+          {cfgOk && <span className="text-[14px] text-cuaderno-verde">Guardado</span>}
         </div>
-        <p className="text-[11px] text-slate-400 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito leading-snug">
           La tasa de accidentes es la total que informa la mutual (básica + adicional + Ley SANNA). El código de mutual,
           la CCAF, la sucursal y el centro de costo deben coincidir con lo inscrito en Previred: si no, rechaza el archivo.
           Esta configuración la comparte el Libro de Remuneraciones.
@@ -212,27 +213,27 @@ export default function PreviredSection() {
 
       {/* ── Validación ── */}
       {loading ? (
-        <p className="text-xs text-slate-400 py-6 text-center">Cargando…</p>
+        <p className="text-[14px] text-cuaderno-grafito py-6 text-center">Cargando…</p>
       ) : filas.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-slate-50 rounded-2xl">
-          <p className="font-semibold">Sin liquidaciones aprobadas en {MESES[parseInt(mes) - 1]} {anio}</p>
+        <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito bg-cuaderno-papel rounded-md">
+          <p className="">Sin liquidaciones aprobadas en {MESES[parseInt(mes) - 1]} {anio}</p>
         </div>
       ) : conErrores.length > 0 ? (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-black text-amber-800 mb-1.5">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-margen mb-1.5">
             {conErrores.length} {conErrores.length === 1 ? 'trabajador tiene' : 'trabajadores tienen'} datos que Previred rechazaría
           </p>
           <div className="space-y-1.5">
             {conErrores.map((f, i) => (
-              <div key={i} className="text-[11px]">
-                <span className="font-bold text-amber-900">{f.nombre}</span>
-                <span className="text-amber-700"> — {f.errores.join(' · ')}</span>
+              <div key={i} className="text-[14px]">
+                <span className=" text-cuaderno-margen">{f.nombre}</span>
+                <span className="text-cuaderno-margen"> — {f.errores.join(' · ')}</span>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-xs font-bold text-emerald-800">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-verde">
           {filas.length} trabajadores, {lineas.length} líneas de 105 campos. Revisa los totales contra la planilla
           que muestre Previred antes de pagar.
         </div>
@@ -240,9 +241,9 @@ export default function PreviredSection() {
 
       {/* ── Totales a pagar ── */}
       {filas.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="px-4 py-2.5 bg-slate-50 text-[10px] font-black text-slate-500 uppercase tracking-widest">Total a pagar por institución</div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-100 text-sm">
+        <div className="rounded-md border border-cuaderno-renglon overflow-hidden">
+          <div className="px-4 py-2.5 bg-cuaderno-papel text-[13px] text-cuaderno-grafito ">Total a pagar por institución</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-cuaderno-papel text-[16px]">
             {[
               ...Object.entries(totales.porAfp).map(([k, v]) => [`AFP ${k}`, v]),
               ['SIS', totales.sis],
@@ -255,14 +256,14 @@ export default function PreviredSection() {
               ...(totales.apv ? [['APV', totales.apv]] : []),
               ...(totales.asig ? [['− Asignación familiar', -totales.asig]] : []),
             ].map(([k, v]) => (
-              <div key={k} className="bg-white px-4 py-2.5">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">{k}</p>
-                <p className="font-black text-slate-700">{fmt(v)}</p>
+              <div key={k} className="bg-cuaderno-hoja px-4 py-2.5">
+                <p className="text-[13px] text-cuaderno-grafito ">{k}</p>
+                <p className=" text-cuaderno-tinta"><Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></p>
               </div>
             ))}
-            <div className="bg-indigo-50 px-4 py-2.5">
-              <p className="text-[10px] font-bold text-indigo-500 uppercase">Total</p>
-              <p className="font-black text-indigo-800">{fmt(totales.total)}</p>
+            <div className="bg-cuaderno-papel px-4 py-2.5">
+              <p className="text-[13px] text-cuaderno-tinta ">Total</p>
+              <p className=" text-cuaderno-tinta"><Cifra valor={totales.total} escala="pesos" color="heredar" vacio="0" /></p>
             </div>
           </div>
         </div>
@@ -270,35 +271,35 @@ export default function PreviredSection() {
 
       {/* ── Detalle por trabajador ── */}
       {filas.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
-          <table className="w-full text-xs min-w-[1000px]">
+        <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+          <table className="w-full text-[14px] min-w-[1000px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'Días', 'Mov.', 'Renta imp.', 'AFP + 0,1%', 'SIS', 'Salud', 'EV', 'RP', 'Accid.', 'AFC trab.', 'AFC emp.', ''].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-[13px] text-cuaderno-grafito text-left">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {filas.map((f, i) => {
                 const c = (f.lineas[0] || '').split(';');
                 const v = n => Number(c[n - 1] || 0);
                 return (
-                  <tr key={i} className={`hover:bg-slate-50 ${f.errores.length ? 'bg-amber-50/50' : ''}`}>
-                    <td className="px-3 py-2 font-bold text-slate-800">{f.nombre}<div className="font-mono font-normal text-[10px] text-slate-400">{f.rut}</div></td>
-                    <td className="px-3 py-2 font-mono">{c[12] || '—'}</td>
-                    <td className="px-3 py-2 font-mono">{(f.movimientos || []).map(m => m.codigo).join(', ') || '0'}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(27))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(28))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(29))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(70) + v(79))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(94))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(95))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(98) || v(71))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(101))}</td>
-                    <td className="px-3 py-2 font-mono">{fmt(v(102))}</td>
+                  <tr key={i} className={`hover:bg-cuaderno-papel ${f.errores.length ? 'bg-cuaderno-durazno/60' : ''}`}>
+                    <td className="px-3 py-2 text-cuaderno-tinta">{f.nombre}<div className=" font-normal text-[13px] text-cuaderno-grafito">{f.rut}</div></td>
+                    <td className="px-3 py-2 ">{c[12] || '—'}</td>
+                    <td className="px-3 py-2 ">{(f.movimientos || []).map(m => m.codigo).join(', ') || '0'}</td>
+                    <td className="px-3 py-2 "><Cifra valor={v(27)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(28)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(29)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(70) + v(79)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(94)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(95)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(98) || v(71)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(101)} escala="pesos" color="heredar" vacio="0" /></td>
+                    <td className="px-3 py-2 "><Cifra valor={v(102)} escala="pesos" color="heredar" vacio="0" /></td>
                     <td className="px-3 py-2">
-                      <button onClick={() => setDetalle(f)} className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800">105 campos</button>
+                      <button onClick={() => setDetalle(f)} className="text-[14px] text-cuaderno-tinta hover:text-cuaderno-tinta">105 campos</button>
                     </td>
                   </tr>
                 );
@@ -310,10 +311,10 @@ export default function PreviredSection() {
 
       {/* ── Avisos ── */}
       {filas.some(f => f.avisos.length) && (
-        <div className="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-black text-sky-900 mb-1">Revisar en el portal antes de pagar</p>
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-tinta mb-1">Revisar en el portal antes de pagar</p>
           {filas.filter(f => f.avisos.length).map((f, i) => (
-            <p key={i} className="text-[11px] text-sky-800"><strong>{f.nombre}</strong> — {f.avisos.join(' · ')}</p>
+            <p key={i} className="text-[14px] text-cuaderno-tinta"><strong>{f.nombre}</strong> — {f.avisos.join(' · ')}</p>
           ))}
         </div>
       )}
@@ -321,19 +322,19 @@ export default function PreviredSection() {
       {/* ── Línea completa de un trabajador ── */}
       {detalle && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50" onClick={() => setDetalle(null)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl p-5 max-w-3xl w-full max-h-[80vh] overflow-auto">
+          <div className="fixed inset-0 bg-cuaderno-tinta/30" onClick={() => setDetalle(null)} />
+          <div className="relative bg-cuaderno-hoja rounded-md p-5 max-w-3xl w-full max-h-[80vh] overflow-auto">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-black text-slate-800">{detalle.nombre} — {detalle.lineas.length} línea(s)</h3>
-              <button onClick={() => setDetalle(null)} className="text-slate-400 hover:text-slate-700 text-lg">×</button>
+              <h3 className=" text-cuaderno-tinta">{detalle.nombre} — {detalle.lineas.length} línea(s)</h3>
+              <button onClick={() => setDetalle(null)} className="text-cuaderno-grafito hover:text-cuaderno-tinta text-[20px]">×</button>
             </div>
             {detalle.lineas.map((ln, j) => (
               <div key={j} className="mb-4">
-                <p className="text-[10px] font-black text-slate-400 uppercase mb-1">Línea {j + 1}</p>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 text-[11px] font-mono">
+                <p className="text-[13px] text-cuaderno-grafito mb-1">Línea {j + 1}</p>
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 text-[14px] ">
                   {ln.split(';').map((v, n) => (
-                    <div key={n} className={`px-2 py-1 rounded ${v ? 'bg-slate-50' : 'bg-white text-slate-300'}`}>
-                      <span className="text-slate-400">{n + 1}:</span> {v || '·'}
+                    <div key={n} className={`px-2 py-1 rounded ${v ? 'bg-cuaderno-papel' : 'bg-cuaderno-hoja text-cuaderno-columna'}`}>
+                      <span className="text-cuaderno-grafito">{n + 1}:</span> {v || '·'}
                     </div>
                   ))}
                 </div>
@@ -343,7 +344,7 @@ export default function PreviredSection() {
         </div>
       )}
 
-      <p className="text-[11px] text-slate-400 leading-snug">
+      <p className="text-[14px] text-cuaderno-grafito leading-snug">
         Plazo: día 10 del mes siguiente (13 si se declara y paga en forma electrónica). El archivo sale en texto plano,
         separado por «;», sin encabezado y con 105 campos por línea. No lo abras en Excel antes de subirlo.
       </p>

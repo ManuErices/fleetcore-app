@@ -5,6 +5,7 @@ import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { useEmpresa } from '../../lib/useEmpresa';
 import { fetchTrabajadores } from '../../lib/trabajadores';
 import AppShellLayout from '../../components/AppShellLayout';
+import { Titulo, FechaHoja } from '../finanzas/cuaderno';
 import { DashboardSection, TrabajadoresSection, ContratosSection,
   RemuneracionesSection, FiniquitosSection, PortalTrabajadoresPanel } from './sections.a';
 import { AnexosSection, ImpuestosSection,
@@ -62,63 +63,51 @@ export const NAV_GROUPS = [
   },
 ];
 
-// ── Banner shown above normal sections ───────────────────────────────────────
-function RRHHBanner() {
+// ── Encabezado de cada sección ──────────────────────────────────────────────
+// Igual que en Finanzas y Contabilidad: fecha de hoy en la esquina de la hoja
+// y el título en letra ligada. Cada sección dibuja debajo sus propios
+// controles; el título vive acá para que todas lo tengan igual.
+const SUBTITULOS = {
+  dashboard:         'Resumen de dotación, nómina y vencimientos',
+  organizacion:      'Organigrama, bandas salariales y centros de costo',
+  trabajadores:      'Fichas del personal',
+  portal:            'Acceso de los trabajadores a sus documentos',
+  contratos:         'Contratos de trabajo y sus vencimientos',
+  anexos:            'Modificaciones a los contratos',
+  remuneraciones:    'Liquidaciones de sueldo del mes',
+  anticipos:         'Anticipos de remuneración',
+  finiquitos:        'Términos de contrato e indemnizaciones',
+  asistencia:        'Días trabajados, ausencias y horas extra',
+  licencias:         'Licencias médicas',
+  previred_avanzado: 'Archivo de carga de cotizaciones',
+  archivo_pago:      'Nómina de pago para el banco',
+  lre:               'Libro de Remuneraciones Electrónico para la DT',
+  impuestos:         'Impuesto único de segunda categoría',
+  reportes:          'Informes de remuneraciones y dotación',
+  contabilidad:      'Centralización y asientos de remuneraciones',
+};
+
+function EncabezadoSeccion() {
   const location = useLocation();
   const allTabs = NAV_GROUPS.flatMap(g => g.tabs);
-  const seg = location.pathname.split('/').filter(Boolean)[1]; // segment after "rrhh"
+  const seg = location.pathname.split('/').filter(Boolean)[1]; // segmento después de "rrhh"
   const tab = allTabs.find(t => t.id === seg);
-
   return (
-    <div className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)' }}>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #a78bfa 0%, transparent 70%)' }} />
-        <div className="absolute -bottom-16 -left-16 w-72 h-72 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #60a5fa 0%, transparent 70%)' }} />
-        <div className="absolute top-0 left-0 right-0 h-px opacity-20"
-          style={{ background: 'linear-gradient(to right, transparent, #a78bfa, transparent)' }} />
-        <svg className="absolute right-0 top-0 h-full opacity-5" viewBox="0 0 400 120" preserveAspectRatio="xMaxYMid slice">
-          <circle cx="320" cy="60" r="120" fill="none" stroke="white" strokeWidth="1"/>
-          <circle cx="320" cy="60" r="80"  fill="none" stroke="white" strokeWidth="0.5"/>
-          <circle cx="320" cy="60" r="40"  fill="none" stroke="white" strokeWidth="0.5"/>
-          <line x1="200" y1="60" x2="440" y2="60" stroke="white" strokeWidth="0.5"/>
-          <line x1="320" y1="-60" x2="320" y2="180" stroke="white" strokeWidth="0.5"/>
-        </svg>
-      </div>
-      <div className="relative px-7 py-5 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-black tracking-tight" style={{ color: '#f0f0ff', letterSpacing: '-0.02em' }}>
-            {tab?.label || 'Recursos Humanos'}
-          </h1>
-          <p className="text-sm mt-0.5 font-medium" style={{ color: 'rgba(196,181,253,0.7)' }}>
-            Código del Trabajo · Previred · SII · Art. 42 LIR
-          </p>
-        </div>
-        <div className="hidden sm:flex items-center gap-2">
-          {['CT', 'DT', 'SII', 'AFP'].map(badge => (
-            <span key={badge} className="text-[10px] font-black px-2 py-1 rounded-lg tracking-widest"
-              style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}>
-              {badge}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+    <header>
+      <Titulo>{tab?.label || 'Recursos Humanos'}</Titulo>
+      {SUBTITULOS[seg] && <p className="m-0 text-[17px] text-cuaderno-grafito">{SUBTITULOS[seg]}</p>}
+    </header>
   );
 }
 
-// ── Layout wrapper for normal sections (banner + padding) ────────────────────
+// ── Hoja de cada sección normal ──────────────────────────────────────────────
 function SectionLayout() {
   return (
-    <>
-      <RRHHBanner />
-      <div className="px-4 sm:px-6 py-6">
-        <Outlet />
-        <div className="pb-10" />
-      </div>
-    </>
+    <div className="cuaderno px-4 sm:px-8 pt-5 pb-10 space-y-5">
+      <FechaHoja />
+      <EncabezadoSeccion />
+      <Outlet />
+    </div>
   );
 }
 
@@ -139,6 +128,15 @@ function PortalRoute() {
 
 // ── Root RRHH component ───────────────────────────────────────────────────────
 export default function RRHH({ user, userRole, onLogout, onBackToSelector, onAdminPanel, onAdminEmpresaPanel }) {
+  // Tema cuaderno (el mismo de Finanzas y Contabilidad): el papel también va
+  // bajo <html>, para que no asome el fondo gris al desplazar.
+  useEffect(() => {
+    // rrhh-activo: reglas de index.css que llevan al cuaderno las fichas y
+    // tarjetas de color que quedaron del diseño anterior.
+    document.documentElement.classList.add('cuaderno-activo', 'rrhh-activo');
+    return () => document.documentElement.classList.remove('cuaderno-activo', 'rrhh-activo');
+  }, []);
+
   return (
     <Routes>
       {/* La marca, la empresa activa y el menú de usuario viven en la barra
@@ -148,11 +146,8 @@ export default function RRHH({ user, userRole, onLogout, onBackToSelector, onAdm
         <AppShellLayout
           navGroups={NAV_GROUPS}
           basePath="/rrhh"
-          marca={{
-            titulo: 'Fleet', resalte: 'Core', subtitulo: 'Recursos Humanos',
-            gradiente: 'linear-gradient(135deg,#059669,#0f766e)',
-            iconoPath: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
-          }}
+          variante="cuaderno"
+          marca={{ titulo: 'Fleet', resalte: 'Core', subtitulo: 'Recursos Humanos', logoSrc: '/logo-fleetcore-f.png' }}
           user={user} userRole={userRole} onLogout={onLogout}
           onBackToSelector={onBackToSelector}
           onAdminPanel={onAdminPanel} onAdminEmpresaPanel={onAdminEmpresaPanel}
@@ -162,7 +157,7 @@ export default function RRHH({ user, userRole, onLogout, onBackToSelector, onAdm
         {/* Redirect root to dashboard */}
         <Route index element={<Navigate to="dashboard" replace />} />
 
-        {/* All normal sections share the banner layout */}
+        {/* Todas las secciones comparten la hoja con fecha y título */}
         <Route element={<SectionLayout />}>
           <Route path="dashboard"         element={<DashboardSection />} />
           <Route path="organizacion"      element={<OrganizacionSection />} />
@@ -183,8 +178,8 @@ export default function RRHH({ user, userRole, onLogout, onBackToSelector, onAdm
           <Route path="contabilidad"      element={<ContabilidadSection />} />
         </Route>
 
-        {/* Worker profile — has its own header, no banner wrapper */}
-        <Route path="trabajadores/:id" element={<TrabajadorPerfil />} />
+        {/* La ficha del trabajador trae su propio encabezado */}
+        <Route path="trabajadores/:id" element={<div className="cuaderno"><TrabajadorPerfil /></div>} />
 
         <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>

@@ -13,6 +13,7 @@ import { useContextoPeriodo, extrasDelPeriodo, useIndicadoresPeriodo, esBorrador
 import { aplicarAnexo, revertirAnexo, anexoAplicado } from './anexos';
 import OrganigramaVertical, { generarPDFOrganigrama } from './OrganigramaVertical';
 import { hoyISO as hoyChile } from '../../lib/fechas';
+import { Cifra } from '../finanzas/cuaderno';
 const { inp, AREAS, AFPS, ISAPRES, TIPOS_CONTRATO, JORNADAS, CENTROS_COSTO,
   CAUSALES_TERMINO, TIPOS_PERIODO, MESES, IMM_2026, TASAS, TASAS_AFP,
   COLORES_AREA, UTM_DEFAULT, TRAMOS_IUT, TIPOS_ANEXO, ESTADOS_DIA,
@@ -25,7 +26,7 @@ const { diasEntre, alertaVencimiento, labelPeriodo, factorPeriodo,
   horasOrdinariasSemanales, exportarAsistenciaCSV, nombreTrabajador } = Calc;
 // Color de respaldo para áreas que no están en COLORES_AREA. Se usaba en
 // Reportes sin estar definido: un área nueva hacía caer la pantalla.
-const COLOR_DEFAULT = { bg: '#7c3aed', light: '#f8f8ff', text: '#334155' };
+const COLOR_DEFAULT = { bg: '#1F2B45', light: '#DCD6F0', text: '#1F2B45' };
 const { generarPDFLiquidacion, generarPDFResumenNomina, generarTXTPrevired,
   generarCertificadoAnual, generarPDFReporte, generarPDFAsientos,
   generarAsientos, validarRutPrevired, generarPreviredAvanzado, generarArchivoPago,
@@ -102,10 +103,10 @@ function AnexosSection() {
   };
 
   const tipoBadgeColor = {
-    aumento_sueldo: 'bg-emerald-100 text-emerald-700', cambio_cargo: 'bg-blue-100 text-blue-700',
-    cambio_jornada: 'bg-purple-100 text-purple-700', cambio_lugar: 'bg-orange-100 text-orange-700',
-    cambio_empresa: 'bg-indigo-100 text-indigo-700', prorroga: 'bg-amber-100 text-amber-700',
-    otros_bonos: 'bg-teal-100 text-teal-700', otro: 'bg-slate-100 text-slate-600',
+    aumento_sueldo: 'bg-cuaderno-menta text-cuaderno-verde', cambio_cargo: 'bg-cuaderno-papel text-cuaderno-tinta',
+    cambio_jornada: 'bg-cuaderno-papel text-cuaderno-tinta', cambio_lugar: 'bg-cuaderno-durazno text-cuaderno-margen',
+    cambio_empresa: 'bg-cuaderno-papel text-cuaderno-tinta', prorroga: 'bg-cuaderno-durazno text-cuaderno-margen',
+    otros_bonos: 'bg-cuaderno-menta text-cuaderno-verde', otro: 'bg-cuaderno-papel text-cuaderno-tinta',
   };
 
   // Trabajadores con contratos activos (para abrir historial)
@@ -137,13 +138,13 @@ function AnexosSection() {
   return (
     <>
       {pendientesAplicar.length > 0 && (
-        <div className="flex items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3 mb-4">
-          <p className="text-sm text-amber-900">
+        <div className="flex items-center justify-between gap-3 bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-5 py-3 mb-4">
+          <p className="text-[16px] text-cuaderno-margen">
             <strong>{pendientesAplicar.length} anexo(s)</strong> nunca se aplicaron a su contrato
-            <span className="text-amber-700"> (se guardaron antes de que los anexos actualizaran el contrato). Mientras no se apliquen, la liquidación sigue usando las condiciones originales.</span>
+            <span className="text-cuaderno-margen"> (se guardaron antes de que los anexos actualizaran el contrato). Mientras no se apliquen, la liquidación sigue usando las condiciones originales.</span>
           </p>
           <button onClick={aplicarPendientes} disabled={aplicando}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-40 whitespace-nowrap">
+            className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40 whitespace-nowrap">
             {aplicando ? 'Aplicando…' : 'Aplicar a los contratos'}
           </button>
         </div>
@@ -151,14 +152,14 @@ function AnexosSection() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         {[
-          ['Total anexos', anexos.length, 'text-purple-600', false],
-          ['Vigentes', anexos.filter(a => a.estado !== 'anulado').length, 'text-emerald-600', false],
-          ['Trabajadores con anexo', new Set(anexos.map(a => a.trabajadorId)).size, 'text-indigo-600', false],
-          ['Aumentos de sueldo', anexos.filter(a => a.tipo === 'aumento_sueldo').length, 'text-slate-700', false],
+          ['Total anexos', anexos.length, 'text-cuaderno-tinta', false],
+          ['Vigentes', anexos.filter(a => a.estado !== 'anulado').length, 'text-cuaderno-verde', false],
+          ['Trabajadores con anexo', new Set(anexos.map(a => a.trabajadorId)).size, 'text-cuaderno-tinta', false],
+          ['Aumentos de sueldo', anexos.filter(a => a.tipo === 'aumento_sueldo').length, 'text-cuaderno-tinta', false],
         ].map(([l, v, c, m]) => (
-          <div key={l} className="rounded-2xl px-5 py-4" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(124,58,237,0.04)" }}>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-            <p className={`text-4xl font-black ${c} mt-1`}>{v}</p>
+          <div key={l} className="rounded-md px-5 py-4" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+            <p className="text-[14px] text-cuaderno-grafito ">{l}</p>
+            <p className={`text-[32px] ${c} mt-1`}>{v}</p>
           </div>
         ))}
       </div>
@@ -167,21 +168,21 @@ function AnexosSection() {
           Antes era una lista de chips con los primeros doce: con 60 personas,
           la que buscabas casi nunca estaba ahí y no había forma de llegar al
           resto. Ahora abre un selector con buscador sobre todos. */}
-      <div className="rounded-2xl p-5 mb-5" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+      <div className="rounded-md p-5 mb-5" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Historial por trabajador</p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-[14px] text-cuaderno-grafito ">Historial por trabajador</p>
+            <p className="text-[14px] text-cuaderno-grafito mt-0.5">
               Contratos y anexos de una persona, en orden cronológico.
             </p>
           </div>
           <button onClick={() => setSelector(true)} disabled={trabajadoresConHistorial.length === 0}
-            className="px-4 py-2.5 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white disabled:opacity-40 transition-colors">
+            className="px-4 py-2.5 rounded-md text-[16px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40 transition-colors">
             Buscar trabajador ({trabajadoresConHistorial.length})
           </button>
         </div>
         {trabajadoresConHistorial.length === 0 && (
-          <p className="text-sm text-slate-400 mt-3">Sin trabajadores con contratos registrados</p>
+          <p className="text-[16px] text-cuaderno-grafito mt-3">Sin trabajadores con contratos registrados</p>
         )}
       </div>
 
@@ -194,34 +195,34 @@ function AnexosSection() {
         meta={t => {
           const n = anexos.filter(a => a.trabajadorId === t.id && a.estado !== 'anulado').length;
           return n > 0
-            ? <span className="bg-indigo-100 text-indigo-700 text-[10px] font-black px-2 py-0.5 rounded-full">{n} anexo{n === 1 ? '' : 's'}</span>
-            : <span className="text-[10px] font-bold text-slate-300">sin anexos</span>;
+            ? <span className="text-cuaderno-tinta text-[13px] px-2 resaltado resaltado-lavanda">{n} anexo{n === 1 ? '' : 's'}</span>
+            : <span className="text-[13px] text-cuaderno-columna">sin anexos</span>;
         }} />
 
       {/* Tabla anexos */}
-      <div className="rounded-2xl overflow-hidden" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), 0 8px 24px rgba(124,58,237,0.04)" }}>
-        <div className="px-5 py-4 flex items-center justify-between" style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)" }}>
+      <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+        <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
             </div>
             <div>
-              <h2 className="text-base font-black text-white flex items-center gap-2">Anexos <span className="text-xs bg-white/20 text-white/90 px-2 py-0.5 rounded-full">{filtrados.length}</span></h2>
-              <p className="text-xs text-white/70 mt-0.5">Art. 11 CT · Modificaciones contractuales</p>
+              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">Anexos <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span></h2>
+              <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 11 CT · Modificaciones contractuales</p>
             </div>
           </div>
-          <button onClick={() => { setEditData(null); setModal(true); }} className="flex items-center gap-1.5 px-4 py-2 font-bold text-sm rounded-xl transition-all active:scale-95" style={{ background: "rgba(255,255,255,0.12)", color: "#e0d9ff", border: "1px solid rgba(255,255,255,0.15)" }}>
+          <button onClick={() => { setEditData(null); setModal(true); }} className="flex items-center gap-1.5 px-4 py-2 text-[16px] rounded-md transition-all active:scale-95" style={{ background: "transparent", color: "#1F2B45", border: "1px solid #A9C29C" }}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
             Nuevo Anexo
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(0,0,0,0.05)", background: "rgba(248,248,252,0.8)" }}>
+        <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: "rgba(31,43,69,0.05)", background: "rgba(220,214,240,0.8)" }}>
           <div className="relative flex-1 min-w-[150px]">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
-            <input className="w-full pl-9 pr-4 py-2 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-400 bg-white" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+            <input className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
           </div>
-          <select className="px-3 py-2 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400" value={filtroTipo} onChange={e => { setFiltroTipo(e.target.value); setPagina(1); }}>
+          <select className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta" value={filtroTipo} onChange={e => { setFiltroTipo(e.target.value); setPagina(1); }}>
             <option value="">Todos los tipos</option>
             {TIPOS_ANEXO.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
           </select>
@@ -229,26 +230,26 @@ function AnexosSection() {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="w-8 h-8 rounded-full animate-spin" style={{ border: "2px solid rgba(124,58,237,0.15)", borderTopColor: "#7c3aed" }} />
+            <div className="w-8 h-8 rounded-full animate-spin" style={{ border: "2px solid rgba(31,43,69,0.15)", borderTopColor: "#1F2B45" }} />
           </div>
         ) : paginados.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-slate-400">
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-3" style={{ background: "rgba(124,58,237,0.06)", border: "1px solid rgba(124,58,237,0.1)" }}>
+          <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
+            <div className="w-14 h-14 rounded-md flex items-center justify-center mb-3" style={{ background: "rgba(31,43,69,0.06)", border: "1px solid rgba(31,43,69,0.1)" }}>
               <svg className="w-7 h-7 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
             </div>
-            <p className="font-semibold text-sm">Sin anexos registrados</p>
+            <p className=" text-[16px]">Sin anexos registrados</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[800px]">
               <thead>
-                <tr style={{ background: "#1e1b4b" }}>
+                <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                   {['Trabajador', 'N°', 'Tipo', 'Fecha', 'Detalle principal', 'Estado', 'Acciones'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className="divide-y divide-cuaderno-renglon">
                 {paginados.map(row => {
                   const ini = `${row._trabajador?.nombre?.[0] || ''}${row._trabajador?.apellidoPaterno?.[0] || ''}`;
                   const nombre = `${row._trabajador?.nombre || ''} ${row._trabajador?.apellidoPaterno || ''}`.trim() || '—';
@@ -261,30 +262,30 @@ function AnexosSection() {
                             row.tipo === 'cambio_empresa' ? row.empresa :
                               row.descripcion?.slice(0, 40) || '—';
                   return (
-                    <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#faf9ff"} onMouseLeave={e => e.currentTarget.style.background = ""}>
+                    <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <button onClick={() => setHistorial(row._trabajador)} className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-black text-xs flex-shrink-0 hover:scale-110 transition-transform" title="Ver historial">
+                          <button onClick={() => setHistorial(row._trabajador)} className="w-8 h-8 rounded-md bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[14px] flex-shrink-0 hover:scale-110 transition-transform" title="Ver historial">
                             {ini}
                           </button>
                           <div>
-                            <p className="font-bold text-slate-800 text-sm">{nombre}</p>
-                            <p className="text-[11px] text-slate-400">{row._trabajador?.rut || '—'}</p>
+                            <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
+                            <p className="text-[14px] text-cuaderno-grafito">{row._trabajador?.rut || '—'}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-center">
-                        <span className="w-7 h-7 inline-flex items-center justify-center bg-indigo-100 text-indigo-700 font-black text-xs rounded-lg">{row._nro}</span>
+                        <span className="w-7 h-7 inline-flex items-center justify-center bg-cuaderno-papel text-cuaderno-tinta text-[14px] rounded-md">{row._nro}</span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${tipoBadgeColor[row.tipo] || 'bg-slate-100 text-slate-600'}`}>
+                        <span className={`text-[14px] px-2 py-0.5 rounded-full ${tipoBadgeColor[row.tipo] || 'bg-cuaderno-papel text-cuaderno-tinta'}`}>
                           {TIPOS_ANEXO.find(t => t.value === row.tipo)?.label || row.tipo}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-sm text-slate-600">{row.fechaAnexo || '—'}</td>
-                      <td className="px-4 py-3 text-sm text-slate-600 max-w-[160px] truncate">{detalle || '—'}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">{row.fechaAnexo || '—'}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-tinta max-w-[160px] truncate">{detalle || '—'}</td>
                       <td className="px-4 py-3">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${row.estado === 'anulado' ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-700'}`}>
+                        <span className={`text-[13px] px-2 py-0.5 rounded-full ${row.estado === 'anulado' ? 'bg-cuaderno-rosa text-cuaderno-roja' : 'bg-cuaderno-menta text-cuaderno-verde'}`}>
                           {row.estado === 'anulado' ? 'Anulado' : 'Vigente'}
                         </span>
                       </td>
@@ -293,18 +294,18 @@ function AnexosSection() {
                           {/* Botón documento: si tipo=otro y tiene URL propia, abre ese archivo; si no, genera PDF FleetCore */}
                           {row.tipo === 'otro' && row.urlDocumento ? (
                             <a href={row.urlDocumento} target="_blank" rel="noreferrer"
-                              className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors" title="Ver documento adjunto">
+                              className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
                             </a>
                           ) : (
-                            <button onClick={() => generarPDFAnexo(row, row._contrato, row._trabajador, row._nro)} className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Vista previa PDF">
+                            <button onClick={() => generarPDFAnexo(row, row._contrato, row._trabajador, row._nro)} className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Vista previa PDF">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                             </button>
                           )}
-                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors" title="Editar">
+                          <button onClick={() => { setEditData(row); setModal(true); }} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                           </button>
-                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors" title="Eliminar">
+                          <button onClick={() => setConfirm(row)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                           </button>
                         </div>
@@ -318,11 +319,11 @@ function AnexosSection() {
         )}
 
         {totalPag > 1 && (
-          <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/40">
-            <p className="text-xs text-slate-400 font-medium">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, filtrados.length)} de <strong>{filtrados.length}</strong></p>
+          <div className="px-5 py-3 border-t border-cuaderno-renglon flex items-center justify-between bg-cuaderno-papel/40">
+            <p className="text-[14px] text-cuaderno-grafito ">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, filtrados.length)} de <strong>{filtrados.length}</strong></p>
             <div className="flex gap-1">
-              <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl transition-all">← Ant</button>
-              <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl transition-all">Sig →</button>
+              <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md transition-all">← Ant</button>
+              <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md transition-all">Sig →</button>
             </div>
           </div>
         )}
@@ -338,16 +339,16 @@ function AnexosSection() {
 
       {confirm && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setConfirm(null)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}>
-              <svg className="w-6 h-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
+          <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
+            <div className="w-12 h-12 rounded-md flex items-center justify-center mx-auto mb-3" style={{ background: "rgba(163,48,42,0.1)", border: "1px solid rgba(163,48,42,0.2)" }}>
+              <svg className="w-6 h-6 text-cuaderno-roja" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
-            <h3 className="text-base font-black text-slate-900 text-center">¿Eliminar anexo?</h3>
-            <p className="text-sm text-slate-500 text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
+            <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar anexo?</h3>
+            <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-3">
-              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-white font-bold rounded-xl text-sm" style={{ background: "linear-gradient(135deg, #ef4444, #e11d48)", boxShadow: "0 4px 12px rgba(239,68,68,0.3)" }}>Eliminar</button>
+              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
+              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: "#F5F8EF", boxShadow: "none" }}>Eliminar</button>
             </div>
           </div>
         </div>
@@ -470,7 +471,7 @@ function ImpuestosSection() {
 
   if (loading) return (
     <div className="flex items-center justify-center py-32">
-      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(124,58,237,0.15)", borderTopColor: "#7c3aed" }} />
+      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(31,43,69,0.15)", borderTopColor: "#1F2B45" }} />
     </div>
   );
 
@@ -478,33 +479,33 @@ function ImpuestosSection() {
     <div className="space-y-6">
 
       {/* ── Configuración UTM + año ── */}
-      <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+      <div className="rounded-md p-5" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
         <div className="flex flex-wrap items-end gap-4">
           <div className="flex-1 min-w-[160px]">
-            <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Año tributario</p>
+            <p className="text-[14px] text-cuaderno-grafito mb-1.5">Año tributario</p>
             <select className={inp} value={anio} onChange={e => { setAnio(e.target.value); setPagina(1); }}>
               {[2022, 2023, 2024, 2025, 2026].map(y => <option key={y}>{y}</option>)}
             </select>
           </div>
           <div className="flex-1 min-w-[200px]">
-            <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Valor UTM mensual ($)</p>
+            <p className="text-[14px] text-cuaderno-grafito mb-1.5">Valor UTM mensual ($)</p>
             <div className="flex gap-2">
               <input className={`${inp} flex-1`} value={utmInput}
                 onChange={e => setUtmInput(e.target.value.replace(/\D/g, ''))}
                 onKeyDown={e => e.key === 'Enter' && aplicarUtm()}
                 placeholder={String(UTM_DEFAULT)} />
-              <button onClick={aplicarUtm} className="px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm rounded-xl hover:opacity-90 transition-all">
+              <button onClick={aplicarUtm} className="px-4 py-2.5 bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md hover:opacity-90 transition-all">
                 Aplicar
               </button>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">UTM activa: <strong>${utm.toLocaleString('es-CL')}</strong> · Actualizar según tabla SII mensual</p>
+            <p className="text-[13px] text-cuaderno-grafito mt-1">UTM activa: <strong>${utm.toLocaleString('es-CL')}</strong> · Actualizar según tabla SII mensual</p>
           </div>
           <button onClick={() => setModalTramos(true)}
-            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors whitespace-nowrap">
-            📊 Ver tabla tramos IUT
+            className="px-4 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors whitespace-nowrap">
+            Ver tabla tramos IUT
           </button>
           <div className="flex-1 min-w-[150px]">
-            <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Empresa</p>
+            <p className="text-[14px] text-cuaderno-grafito mb-1.5">Empresa</p>
             <select className={inp} value={filtroEmpresa} onChange={e => { setFiltroEmpresa(e.target.value); setPagina(1); }}>
               <option value="">Todas</option>
               {EMPRESAS.map(e => <option key={e}>{e}</option>)}
@@ -516,97 +517,97 @@ function ImpuestosSection() {
       {/* ── Stats ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          ['Trabajadores en nómina', filtrados.length, 'text-purple-600', false],
-          ['Con impuesto 2ª Cat.', conImpuesto, conImpuesto > 0 ? 'text-purple-600' : 'text-slate-400', false],
-          ['Total IUT año ' + anio, `$${Math.round(totalIUTAnual / 1000)}K`, 'text-purple-700', true],
-          ['Renta imponible anual', `$${Math.round(totalRentaAnual / 1000000).toFixed(1)}M`, 'text-slate-700', true],
+          ['Trabajadores en nómina', filtrados.length, 'text-cuaderno-tinta', false],
+          ['Con impuesto 2ª Cat.', conImpuesto, conImpuesto > 0 ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito', false],
+          ['Total IUT año ' + anio, `$${Math.round(totalIUTAnual / 1000)}K`, 'text-cuaderno-tinta', true],
+          ['Renta imponible anual', `$${Math.round(totalRentaAnual / 1000000).toFixed(1)}M`, 'text-cuaderno-tinta', true],
         ].map(([l, v, c, m]) => (
-          <div key={l} className="rounded-2xl px-5 py-4" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(124,58,237,0.04)" }}>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-            <p className={`${m ? 'text-2xl' : 'text-4xl'} font-black ${c} mt-1`}>{v}</p>
+          <div key={l} className="rounded-md px-5 py-4" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+            <p className="text-[14px] text-cuaderno-grafito ">{l}</p>
+            <p className={`${m ? 'text-[24px]' : 'text-[32px]'} ${c} mt-1`}>{v}</p>
           </div>
         ))}
       </div>
 
       {/* ── Tabla resumen por trabajador ── */}
-      <div className="rounded-2xl overflow-hidden" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), 0 8px 24px rgba(124,58,237,0.04)" }}>
-        <div className="px-5 py-4 flex items-center justify-between" style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)" }}>
+      <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+        <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
+            <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center flex-shrink-0">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
             </div>
             <div>
-              <h2 className="text-base font-black text-white flex items-center gap-2">
+              <h2 className="text-[18px] text-cuaderno-tinta flex items-center gap-2">
                 Impuesto 2ª Categoría — {anio}
-                <span className="text-xs bg-white/20 text-white/90 px-2 py-0.5 rounded-full">{filtrados.length}</span>
+                <span className="text-[14px] text-cuaderno-tinta px-2">{filtrados.length}</span>
               </h2>
-              <p className="text-xs text-white/70 mt-0.5">Art. 42 N°1 LIR · UTM ${utm.toLocaleString('es-CL')} · Certificado 1887</p>
+              <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 42 N°1 LIR · UTM ${utm.toLocaleString('es-CL')} · Certificado 1887</p>
             </div>
           </div>
         </div>
 
         {/* Filtro búsqueda */}
-        <div className="px-5 py-3 border-b border-slate-100 bg-slate-50/50">
+        <div className="px-5 py-3 border-b border-cuaderno-renglon bg-cuaderno-papel/50">
           <div className="relative max-w-sm">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
-            <input className="w-full pl-9 pr-4 py-2 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-400 bg-white" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+            <input className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
           </div>
         </div>
 
         {filtrados.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-slate-400">
-            <span className="text-4xl mb-3">📊</span>
-            <p className="font-semibold text-sm">Sin liquidaciones registradas para {anio}</p>
-            <p className="text-xs mt-1">Registra liquidaciones en la pestaña Remuneraciones</p>
+          <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
+            <span className="text-[32px] mb-3"></span>
+            <p className=" text-[16px]">Sin liquidaciones registradas para {anio}</p>
+            <p className="text-[14px] mt-1">Registra liquidaciones en la pestaña Remuneraciones</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[950px]">
               <thead>
-                <tr style={{ background: "#1e1b4b" }}>
+                <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                   {['Trabajador', 'Meses', 'Renta anual imp.', 'AFP anual', 'Salud anual', 'Ces.+SIS anual', 'IUT 2ª Cat.', 'Tasa aprox.', 'Líquido anual', 'Acciones'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className="divide-y divide-cuaderno-renglon">
                 {paginados.map(row => {
                   const ini = `${row.nombre?.[0] || ''}${row.apellidoPaterno?.[0] || ''}`;
                   return (
-                    <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#faf9ff"} onMouseLeave={e => e.currentTarget.style.background = ""}>
+                    <tr key={row.id} className="transition-colors" style={{}} onMouseEnter={e => e.currentTarget.style.background = "#DCD6F0"} onMouseLeave={e => e.currentTarget.style.background = ""}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-xs flex-shrink-0" style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)", boxShadow: "0 2px 6px rgba(124,58,237,0.25)" }}>{ini}</div>
+                          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: "#F5F8EF", boxShadow: "none" }}>{ini}</div>
                           <div>
-                            <p className="font-bold text-slate-800 text-sm">{row.nombre} {row.apellidoPaterno}</p>
-                            <p className="text-[11px] text-slate-400">{row.afp || '—'} · {row._contrato?.empresa || '—'}</p>
+                            <p className=" text-cuaderno-tinta text-[16px]">{row.nombre} {row.apellidoPaterno}</p>
+                            <p className="text-[14px] text-cuaderno-grafito">{row.afp || '—'} · {row._contrato?.empresa || '—'}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-sm text-slate-600 text-center">{row.mesesConLiq}</td>
-                      <td className="px-4 py-3 text-sm font-bold text-slate-700">${row.totalImp.toLocaleString('es-CL')}</td>
-                      <td className="px-4 py-3 text-sm text-red-400">-${row.totalAfp.toLocaleString('es-CL')}</td>
-                      <td className="px-4 py-3 text-sm text-red-400">-${row.totalSalud.toLocaleString('es-CL')}</td>
-                      <td className="px-4 py-3 text-sm text-red-400">-${row.totalCes.toLocaleString('es-CL')}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-tinta text-center">{row.mesesConLiq}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">${row.totalImp.toLocaleString('es-CL')}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-roja">-${row.totalAfp.toLocaleString('es-CL')}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-roja">-${row.totalSalud.toLocaleString('es-CL')}</td>
+                      <td className="px-4 py-3 text-[16px] text-cuaderno-roja">-${row.totalCes.toLocaleString('es-CL')}</td>
                       <td className="px-4 py-3">
                         {row.exento
-                          ? <span className="text-xs font-bold bg-slate-100 text-slate-400 px-2 py-0.5 rounded-full">Exento</span>
-                          : <span className="text-sm font-black text-purple-700">-${row.totalIUT.toLocaleString('es-CL')}</span>
+                          ? <span className="text-[14px] text-cuaderno-grafito px-2">Exento</span>
+                          : <span className="text-[16px] text-cuaderno-tinta">-${row.totalIUT.toLocaleString('es-CL')}</span>
                         }
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`text-xs font-black px-2 py-0.5 rounded-full ${row.tasaPct === 0 ? 'bg-slate-100 text-slate-400' :
-                            row.tasaPct <= 8 ? 'bg-blue-100 text-blue-700' :
-                              row.tasaPct <= 23 ? 'bg-amber-100 text-amber-700' :
-                                'bg-purple-100 text-purple-700'}`}>
+                        <span className={`text-[14px] px-2 py-0.5 rounded-full ${row.tasaPct === 0 ? 'bg-cuaderno-papel text-cuaderno-grafito' :
+                            row.tasaPct <= 8 ? 'bg-cuaderno-papel text-cuaderno-tinta' :
+                              row.tasaPct <= 23 ? 'bg-cuaderno-durazno text-cuaderno-margen' :
+                                'bg-cuaderno-papel text-cuaderno-tinta'}`}>
                           {row.tasaPct}%
                         </span>
                       </td>
-                      <td className="px-4 py-3 font-black text-emerald-600 text-sm">${row.totalLiq.toLocaleString('es-CL')}</td>
+                      <td className="px-4 py-3 text-cuaderno-verde text-[16px]">${row.totalLiq.toLocaleString('es-CL')}</td>
                       <td className="px-4 py-3">
                         <button
                           onClick={() => generarCertificadoAnual(row, row._contrato, row.liqs, anio)}
-                          className="flex items-center gap-1 px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs rounded-lg transition-colors"
+                          className="flex items-center gap-1 px-2.5 py-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta text-[14px] rounded-md transition-colors"
                           title="Certificado Anual / Form. 1887">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                           F-1887
@@ -621,11 +622,11 @@ function ImpuestosSection() {
         )}
 
         {totalPag > 1 && (
-          <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/40">
-            <p className="text-xs text-slate-400 font-medium">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, filtrados.length)} de <strong>{filtrados.length}</strong></p>
+          <div className="px-5 py-3 border-t border-cuaderno-renglon flex items-center justify-between bg-cuaderno-papel/40">
+            <p className="text-[14px] text-cuaderno-grafito ">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, filtrados.length)} de <strong>{filtrados.length}</strong></p>
             <div className="flex gap-1">
-              <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl transition-all">← Ant</button>
-              <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl transition-all">Sig →</button>
+              <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md transition-all">← Ant</button>
+              <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md transition-all">Sig →</button>
             </div>
           </div>
         )}
@@ -634,40 +635,40 @@ function ImpuestosSection() {
       {/* ── Modal tabla tramos ── */}
       {modalTramos && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setModalTramos(false)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden">
-            <div className="px-5 py-4 flex items-center justify-between" style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)" }}>
+          <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setModalTramos(false)} />
+          <div className="relative bg-cuaderno-hoja rounded-md w-full max-w-xl overflow-hidden">
+            <div className="px-5 py-4 flex items-center justify-between" style={{ background: "#F5F8EF" }}>
               <div>
-                <h3 className="text-base font-black text-white">Tabla IUT 2ª Categoría</h3>
-                <p className="text-xs text-white/70 mt-0.5">Art. 42 N°1 LIR · UTM ${utm.toLocaleString('es-CL')}</p>
+                <h3 className="text-[18px] text-cuaderno-tinta">Tabla IUT 2ª Categoría</h3>
+                <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 42 N°1 LIR · UTM ${utm.toLocaleString('es-CL')}</p>
               </div>
-              <button onClick={() => setModalTramos(false)} className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center text-white transition-colors">
+              <button onClick={() => setModalTramos(false)} className="w-8 h-8 bg-cuaderno-hoja hover:bg-cuaderno-hoja rounded-md flex items-center justify-center text-cuaderno-tinta transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
             <div className="p-5">
-              <table className="w-full text-sm border-collapse">
+              <table className="w-full text-[16px] border-collapse">
                 <thead>
-                  <tr className="bg-slate-800 text-white">
-                    <th className="px-3 py-2 text-left text-[11px] font-black uppercase tracking-widest">Tramo UTM</th>
-                    <th className="px-3 py-2 text-left text-[11px] font-black uppercase tracking-widest">Desde ($)</th>
-                    <th className="px-3 py-2 text-left text-[11px] font-black uppercase tracking-widest">Hasta ($)</th>
-                    <th className="px-3 py-2 text-left text-[11px] font-black uppercase tracking-widest">Tasa</th>
+                  <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))] text-cuaderno-grafito">
+                    <th className="px-3 py-2 text-left text-[14px] ">Tramo UTM</th>
+                    <th className="px-3 py-2 text-left text-[14px] ">Desde ($)</th>
+                    <th className="px-3 py-2 text-left text-[14px] ">Hasta ($)</th>
+                    <th className="px-3 py-2 text-left text-[14px] ">Tasa</th>
                   </tr>
                 </thead>
                 <tbody>
                   {tramosConPesos.map((t, i) => (
-                    <tr key={i} className={`${i % 2 === 0 ? 'bg-slate-50' : ''}`}>
-                      <td className="px-3 py-2 font-bold text-slate-600">
+                    <tr key={i} className={`${i % 2 === 0 ? 'bg-cuaderno-papel' : ''}`}>
+                      <td className="px-3 py-2 text-cuaderno-tinta">
                         {t.desde} – {t.hasta === Infinity ? '∞' : t.hasta} UTM
                       </td>
-                      <td className="px-3 py-2 text-slate-600">${t.desdeP.toLocaleString('es-CL')}</td>
-                      <td className="px-3 py-2 text-slate-600">{t.hastaP ? `$${t.hastaP.toLocaleString('es-CL')}` : 'Sin tope'}</td>
+                      <td className="px-3 py-2 text-cuaderno-tinta">${t.desdeP.toLocaleString('es-CL')}</td>
+                      <td className="px-3 py-2 text-cuaderno-tinta">{t.hastaP ? `$${t.hastaP.toLocaleString('es-CL')}` : 'Sin tope'}</td>
                       <td className="px-3 py-2">
-                        <span className={`font-black px-2 py-0.5 rounded-full text-xs ${t.tasa === 0 ? 'bg-slate-100 text-slate-500' :
-                            t.tasa <= 0.08 ? 'bg-blue-100 text-blue-700' :
-                              t.tasa <= 0.23 ? 'bg-amber-100 text-amber-700' :
-                                'bg-purple-100 text-purple-700'}`}>
+                        <span className={` px-2 py-0.5 rounded-full text-[14px] ${t.tasa === 0 ? 'bg-cuaderno-papel text-cuaderno-grafito' :
+                            t.tasa <= 0.08 ? 'bg-cuaderno-papel text-cuaderno-tinta' :
+                              t.tasa <= 0.23 ? 'bg-cuaderno-durazno text-cuaderno-margen' :
+                                'bg-cuaderno-papel text-cuaderno-tinta'}`}>
                           {t.tasa === 0 ? 'Exento' : `${Math.round(t.tasa * 100)}%`}
                         </span>
                       </td>
@@ -675,7 +676,7 @@ function ImpuestosSection() {
                   ))}
                 </tbody>
               </table>
-              <p className="text-xs text-slate-400 mt-3">* Tabla referencial 2024. Actualizar UTM mensualmente según SII (sii.cl). La rebaja en pesos se aplica internamente en el cálculo.</p>
+              <p className="text-[14px] text-cuaderno-grafito mt-3">* Tabla referencial 2024. Actualizar UTM mensualmente según SII (sii.cl). La rebaja en pesos se aplica internamente en el cálculo.</p>
             </div>
           </div>
         </div>
@@ -906,46 +907,46 @@ function OldAsistenciaSection() {
       finally { setSaving(false); }
     }
 
-    const inp2 = 'w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white transition-colors';
+    const inp2 = 'w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja transition-colors';
 
     return (
       <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-        <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
+        <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={onClose} />
+        <div className="relative bg-cuaderno-hoja rounded-md w-full max-w-sm p-6">
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.15)' }}>
-              <svg className="w-5 h-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+            <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{ background: 'rgba(31,43,69,0.08)', border: '1px solid rgba(31,43,69,0.15)' }}>
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
             </div>
             <div>
-              <h3 className="font-black text-slate-900 text-base">Editar registro</h3>
-              <p className="text-xs text-slate-400">{item.nombre} · {item.diaKey}/{fmt2(hoy.mes + 1)}/{hoy.anio}</p>
+              <h3 className=" text-cuaderno-tinta text-[18px]">Editar registro</h3>
+              <p className="text-[14px] text-cuaderno-grafito">{item.nombre} · {item.diaKey}/{fmt2(hoy.mes + 1)}/{hoy.anio}</p>
             </div>
           </div>
 
           <div className="space-y-3 mb-4">
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Hora entrada</label>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Hora entrada</label>
               <input type="time" className={inp2} value={entrada} onChange={e => setEntrada(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Hora salida</label>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Hora salida</label>
               <input type="time" className={inp2} value={salida} onChange={e => setSalida(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                Justificación <span className="text-red-400">*</span>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">
+                Justificación <span className="text-cuaderno-roja">*</span>
               </label>
               <textarea
                 className={`${inp2} resize-none`} rows={3}
                 placeholder="Motivo de la modificación (ej: el trabajador olvidó marcar salida)"
                 value={justificacion} onChange={e => setJustificacion(e.target.value)}
               />
-              <p className="text-[10px] text-slate-400 mt-1">Queda registrado en el log de auditoría para fiscalización DT.</p>
+              <p className="text-[13px] text-cuaderno-grafito mt-1">Queda registrado en el log de auditoría para fiscalización DT.</p>
             </div>
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5 text-xs text-red-700 font-medium mb-3">
+            <div className="flex items-center gap-2 bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-3 py-2.5 text-[14px] text-cuaderno-roja mb-3">
               <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
               {error}
             </div>
@@ -953,15 +954,15 @@ function OldAsistenciaSection() {
 
           {/* Log auditoría previo */}
           {item.modificaciones?.length > 0 && (
-            <div className="mb-4 border border-slate-100 rounded-xl overflow-hidden">
-              <div className="px-3 py-2 bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="mb-4 border border-cuaderno-renglon rounded-md overflow-hidden">
+              <div className="px-3 py-2 bg-cuaderno-papel text-[13px] text-cuaderno-grafito ">
                 Historial de cambios ({item.modificaciones.length})
               </div>
-              <div className="max-h-28 overflow-y-auto divide-y divide-slate-50">
+              <div className="max-h-28 overflow-y-auto divide-y divide-cuaderno-renglon">
                 {item.modificaciones.slice(-3).map((m, i) => (
                   <div key={i} className="px-3 py-2">
-                    <p className="text-xs text-slate-600 font-medium">{m.justificacion}</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">{m.modificadoPor}</p>
+                    <p className="text-[14px] text-cuaderno-tinta ">{m.justificacion}</p>
+                    <p className="text-[13px] text-cuaderno-grafito mt-0.5">{m.modificadoPor}</p>
                   </div>
                 ))}
               </div>
@@ -969,8 +970,8 @@ function OldAsistenciaSection() {
           )}
 
           <div className="flex gap-2">
-            <button onClick={onClose} className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition-colors">Cancelar</button>
-            <button onClick={handleSave} disabled={saving} className="flex-1 py-2.5 text-white font-bold rounded-xl text-sm transition-all disabled:opacity-50" style={{ background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', boxShadow: '0 4px 12px rgba(124,58,237,0.3)' }}>
+            <button onClick={onClose} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px] transition-colors">Cancelar</button>
+            <button onClick={handleSave} disabled={saving} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px] transition-all disabled:opacity-50" style={{ background: '#F5F8EF', boxShadow: 'none' }}>
               {saving ? 'Guardando...' : 'Guardar'}
             </button>
           </div>
@@ -1016,19 +1017,19 @@ function OldAsistenciaSection() {
       {/* ── HEADER con toggle de vista ── */}
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
         <div>
-          <h2 className="text-xl font-black text-slate-900 tracking-tight">Asistencia</h2>
-          <p className="text-xs text-slate-400 mt-0.5">Art. 22 CT · Registro electrónico de jornada</p>
+          <h2 className="text-[22px] text-cuaderno-tinta ">Asistencia</h2>
+          <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 22 CT · Registro electrónico de jornada</p>
         </div>
-        <div className="flex gap-1.5 p-1 rounded-xl" style={{ background: 'rgba(0,0,0,0.04)' }}>
+        <div className="flex gap-1.5 p-1 rounded-md" style={{ background: 'rgba(31,43,69,0.04)' }}>
           {[
             { id: 'hoy', label: 'Hoy en tiempo real' },
             { id: 'historial', label: 'Historial mensual' },
           ].map(v => (
             <button key={v.id} onClick={() => { setVista(v.id); setBusqueda(''); setPagina(1); }}
-              className="px-4 py-2 rounded-lg text-xs font-bold transition-all"
+              className="px-4 py-2 rounded-md text-[14px] transition-all"
               style={vista === v.id
-                ? { background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', color: '#fff', boxShadow: '0 2px 8px rgba(124,58,237,0.3)' }
-                : { color: '#64748b' }
+                ? { background: '#F5F8EF', color: '#1F2B45', boxShadow: 'none' }
+                : { color: '#5F635B' }
               }>
               {v.label}
             </button>
@@ -1044,25 +1045,25 @@ function OldAsistenciaSection() {
           {/* Stats del día */}
           <div className="grid grid-cols-3 gap-3 mb-5">
             {[
-              { label: 'Sin marcar', value: sinMarcar.length, color: 'text-red-500', bg: 'bg-red-50 border-red-100', dot: 'bg-red-400' },
-              { label: 'En jornada', value: conEntrada.length - conJornada.length, color: 'text-amber-600', bg: 'bg-amber-50 border-amber-100', dot: 'bg-amber-400' },
-              { label: 'Jornada completa', value: conJornada.length, color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100', dot: 'bg-emerald-400' },
+              { label: 'Sin marcar', value: sinMarcar.length, color: 'text-cuaderno-roja', bg: 'bg-cuaderno-rosa/60 border-cuaderno-columna', dot: 'bg-cuaderno-rosa' },
+              { label: 'En jornada', value: conEntrada.length - conJornada.length, color: 'text-cuaderno-margen', bg: 'bg-cuaderno-durazno/60 border-cuaderno-columna', dot: 'bg-cuaderno-durazno' },
+              { label: 'Jornada completa', value: conJornada.length, color: 'text-cuaderno-verde', bg: 'bg-cuaderno-menta/60 border-cuaderno-columna', dot: 'bg-cuaderno-menta' },
             ].map(s => (
-              <div key={s.label} className={`rounded-2xl px-4 py-3 border ${s.bg}`}>
+              <div key={s.label} className={`rounded-md px-4 py-3 border ${s.bg}`}>
                 <div className="flex items-center gap-1.5 mb-1">
                   <div className={`w-2 h-2 rounded-full ${s.dot}`} />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{s.label}</span>
+                  <span className="text-[13px] text-cuaderno-grafito ">{s.label}</span>
                 </div>
-                <p className={`text-3xl font-black ${s.color}`}>{s.value}</p>
+                <p className={`text-[28px] ${s.color}`}>{s.value}</p>
               </div>
             ))}
           </div>
 
           {/* Alerta si hay trabajadores sin marcar */}
           {sinMarcar.length > 0 && (
-            <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 mb-5">
-              <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse flex-shrink-0" />
-              <p className="text-sm font-semibold text-amber-800">
+            <div className="flex items-center gap-3 bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 mb-5">
+              <div className="w-2 h-2 rounded-full bg-cuaderno-durazno animate-pulse flex-shrink-0" />
+              <p className="text-[16px] text-cuaderno-margen">
                 {sinMarcar.length} trabajador{sinMarcar.length > 1 ? 'es' : ''} aún no {sinMarcar.length > 1 ? 'han marcado' : 'ha marcado'} entrada hoy
               </p>
             </div>
@@ -1070,37 +1071,37 @@ function OldAsistenciaSection() {
 
           {/* Búsqueda */}
           <div className="relative mb-4">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
-            <input className="w-full pl-9 pr-4 py-2.5 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-400 bg-white" placeholder="Buscar trabajador..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+            <input className="w-full pl-9 pr-4 py-2.5 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
           </div>
 
           {/* Tabla tiempo real */}
-          <div className="rounded-2xl overflow-hidden" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-            <div className="px-5 py-3 flex items-center justify-between" style={{ background: 'linear-gradient(135deg,#1e1b4b,#312e81)' }}>
+          <div className="rounded-md overflow-hidden" style={{ background: '#F5F8EF', border: '1px solid rgba(31,43,69,0.06)', boxShadow: 'none' }}>
+            <div className="px-5 py-3 flex items-center justify-between" style={{ background: '#F5F8EF' }}>
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-sm font-black text-white">
+                <div className="w-2 h-2 rounded-full bg-cuaderno-menta animate-pulse" />
+                <span className="text-[16px] text-cuaderno-tinta">
                   {now.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}
                 </span>
               </div>
-              <span className="text-xs text-white/60">{activosFiltradosHoy.length} trabajadores activos</span>
+              <span className="text-[14px] text-cuaderno-grafito">{activosFiltradosHoy.length} trabajadores activos</span>
             </div>
 
             {loadingBase ? (
               <div className="flex items-center justify-center py-16">
-                <div className="w-8 h-8 rounded-full animate-spin" style={{ border: '2px solid rgba(124,58,237,0.15)', borderTopColor: '#7c3aed' }} />
+                <div className="w-8 h-8 rounded-full animate-spin" style={{ border: '2px solid rgba(31,43,69,0.15)', borderTopColor: '#1F2B45' }} />
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px]">
                   <thead>
-                    <tr style={{ background: '#1e1b4b' }}>
+                    <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                       {['Trabajador', 'Estado', 'Entrada', 'Salida', 'Horas', 'Acciones'].map(h => (
-                        <th key={h} className="px-4 py-3 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                        <th key={h} className="px-4 py-3 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-50">
+                  <tbody className="divide-y divide-cuaderno-renglon">
                     {activosFiltradosHoy.map(t => {
                       // portalUid = uid de Firebase Auth = key en marcacionesHoy
                       const uid = t.portalUid;
@@ -1110,46 +1111,46 @@ function OldAsistenciaSection() {
 
                       let estadoBadge, estadoLabel;
                       if (!uid) {
-                        estadoBadge = 'bg-slate-100 text-slate-400';
+                        estadoBadge = 'bg-cuaderno-papel text-cuaderno-grafito';
                         estadoLabel = '○ Sin cuenta';
                       } else if (marc.entrada && marc.salida) {
-                        estadoBadge = 'bg-emerald-100 text-emerald-700';
+                        estadoBadge = 'bg-cuaderno-menta text-cuaderno-verde';
                         estadoLabel = '✓ Completa';
                       } else if (marc.entrada) {
-                        estadoBadge = 'bg-amber-100 text-amber-700';
+                        estadoBadge = 'bg-cuaderno-durazno text-cuaderno-margen';
                         estadoLabel = '● En jornada';
                       } else {
-                        estadoBadge = 'bg-red-100 text-red-600';
+                        estadoBadge = 'bg-cuaderno-rosa text-cuaderno-roja';
                         estadoLabel = '— Sin marcar';
                       }
 
                       return (
-                        <tr key={t.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#faf9ff'} onMouseLeave={e => e.currentTarget.style.background = ''}>
+                        <tr key={t.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#DCD6F0'} onMouseLeave={e => e.currentTarget.style.background = ''}>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-xs flex-shrink-0" style={{ background: 'linear-gradient(135deg,#7c3aed,#4f46e5)' }}>{ini}</div>
+                              <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0" style={{ background: '#F5F8EF' }}>{ini}</div>
                               <div>
-                                <p className="font-bold text-slate-800 text-sm">{nombre}</p>
-                                <p className="text-[11px] text-slate-400 font-mono">{t.rut || '—'}</p>
+                                <p className=" text-cuaderno-tinta text-[16px]">{nombre}</p>
+                                <p className="text-[14px] text-cuaderno-grafito ">{t.rut || '—'}</p>
                               </div>
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold ${estadoBadge}`}>{estadoLabel}</span>
+                            <span className={`inline-flex px-2.5 py-1 rounded-full text-[14px] ${estadoBadge}`}>{estadoLabel}</span>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="font-mono text-sm font-semibold text-slate-700">
-                              {marc.entrada ? fmtHora(marc.entrada) : <span className="text-slate-300">—</span>}
+                            <span className=" text-[16px] text-cuaderno-tinta">
+                              {marc.entrada ? fmtHora(marc.entrada) : <span className="text-cuaderno-columna">—</span>}
                             </span>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="font-mono text-sm font-semibold text-slate-700">
-                              {marc.salida ? fmtHora(marc.salida) : <span className="text-slate-300">—</span>}
+                            <span className=" text-[16px] text-cuaderno-tinta">
+                              {marc.salida ? fmtHora(marc.salida) : <span className="text-cuaderno-columna">—</span>}
                             </span>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="font-mono text-sm text-emerald-600 font-semibold">
-                              {marc.entrada && marc.salida ? diffHoras(marc.entrada, marc.salida) : <span className="text-slate-300">—</span>}
+                            <span className=" text-[16px] text-cuaderno-verde ">
+                              {marc.entrada && marc.salida ? diffHoras(marc.entrada, marc.salida) : <span className="text-cuaderno-columna">—</span>}
                             </span>
                           </td>
                           <td className="px-4 py-3">
@@ -1162,7 +1163,7 @@ function OldAsistenciaSection() {
                                   salida: marc.salida,
                                   modificaciones: marc.modificaciones || [],
                                 })}
-                                className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors"
+                                className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
                                 title="Editar registro con justificación"
                               >
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
@@ -1185,82 +1186,82 @@ function OldAsistenciaSection() {
       ════════════════════════════════ */}
       {vista === 'historial' && (
         <>
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-            <div className="px-5 py-4 flex items-center justify-between" style={{ background: 'linear-gradient(135deg,#1e1b4b,#312e81)' }}>
+          <div className="rounded-md overflow-hidden mb-2" style={{ background: '#F5F8EF', border: '1px solid rgba(31,43,69,0.06)', boxShadow: 'none' }}>
+            <div className="px-5 py-4 flex items-center justify-between" style={{ background: '#F5F8EF' }}>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
-                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <div className="w-9 h-9 bg-cuaderno-hoja rounded-md flex items-center justify-center">
+                  <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                 </div>
                 <div>
-                  <h2 className="text-base font-black text-white">Historial de asistencia</h2>
-                  <p className="text-xs text-white/70 mt-0.5">Art. 22 CT · Horas extra Art. 31–32 CT</p>
+                  <h2 className="text-[18px] text-cuaderno-tinta">Historial de asistencia</h2>
+                  <p className="text-[14px] text-cuaderno-grafito mt-0.5">Art. 22 CT · Horas extra Art. 31–32 CT</p>
                 </div>
               </div>
             </div>
 
             {/* Filtros historial */}
-            <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: 'rgba(0,0,0,0.05)', background: 'rgba(248,248,252,0.8)' }}>
-              <select className="px-3 py-2 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400" value={filtroMes} onChange={e => { setFiltroMes(e.target.value); setPagina(1); }}>
+            <div className="px-5 py-3 border-b flex flex-wrap gap-2" style={{ borderColor: 'rgba(31,43,69,0.05)', background: 'rgba(220,214,240,0.8)' }}>
+              <select className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta" value={filtroMes} onChange={e => { setFiltroMes(e.target.value); setPagina(1); }}>
                 <option value="">Todos los meses</option>
                 {MESES.map((m, i) => <option key={m} value={fmt2(i + 1)}>{m}</option>)}
               </select>
-              <select className="px-3 py-2 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400" value={filtroAnio} onChange={e => { setFiltroAnio(e.target.value); setPagina(1); }}>
+              <select className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta" value={filtroAnio} onChange={e => { setFiltroAnio(e.target.value); setPagina(1); }}>
                 {[2023, 2024, 2025, 2026].map(y => <option key={y}>{y}</option>)}
               </select>
               <div className="relative flex-1 min-w-[150px]">
-                <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
-                <input className="w-full pl-9 pr-4 py-2 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-400 bg-white" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
+                <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+                <input className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" placeholder="Buscar trabajador..." value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} />
               </div>
             </div>
 
             {paginados.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-slate-400">
+              <div className="flex flex-col items-center justify-center py-20 text-cuaderno-grafito">
                 <svg className="w-12 h-12 opacity-20 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                <p className="font-semibold text-sm">Sin registros para este período</p>
+                <p className=" text-[16px]">Sin registros para este período</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px]">
                   <thead>
-                    <tr style={{ background: '#1e1b4b' }}>
+                    <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                       {['Trabajador', 'Período', 'Días registrados', 'Modificaciones', 'Acciones'].map(h => (
-                        <th key={h} className="px-4 py-3 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                        <th key={h} className="px-4 py-3 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-50">
+                  <tbody className="divide-y divide-cuaderno-renglon">
                     {paginados.map(row => {
                       const ini = `${row._trabajador?.nombre?.[0] || ''}${row._trabajador?.apellidoPaterno?.[0] || ''}`;
                       const diasConEntrada = Object.values(row.registros || {}).filter(r => r.entrada).length;
                       const mods = (row.modificaciones || []).length;
                       return (
-                        <tr key={row.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#faf9ff'} onMouseLeave={e => e.currentTarget.style.background = ''}>
+                        <tr key={row.id} className="transition-colors" onMouseEnter={e => e.currentTarget.style.background = '#DCD6F0'} onMouseLeave={e => e.currentTarget.style.background = ''}>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-xs" style={{ background: 'linear-gradient(135deg,#7c3aed,#4f46e5)' }}>{ini}</div>
+                              <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px]" style={{ background: '#F5F8EF' }}>{ini}</div>
                               <div>
-                                <p className="font-bold text-slate-800 text-sm">{row._trabajador?.nombre || '—'} {row._trabajador?.apellidoPaterno || ''}</p>
-                                <p className="text-[11px] text-slate-400 font-mono">{row._trabajador?.rut || '—'}</p>
+                                <p className=" text-cuaderno-tinta text-[16px]">{row._trabajador?.nombre || '—'} {row._trabajador?.apellidoPaterno || ''}</p>
+                                <p className="text-[14px] text-cuaderno-grafito ">{row._trabajador?.rut || '—'}</p>
                               </div>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-sm font-bold text-slate-600">{MESES[parseInt(row.mes) - 1] || '—'} {row.anio}</td>
+                          <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">{MESES[parseInt(row.mes) - 1] || '—'} {row.anio}</td>
                           <td className="px-4 py-3">
-                            <span className="text-lg font-black text-emerald-600">{diasConEntrada}</span>
-                            <span className="text-xs text-slate-400 ml-1">días</span>
+                            <span className="text-[20px] text-cuaderno-verde">{diasConEntrada}</span>
+                            <span className="text-[14px] text-cuaderno-grafito ml-1">días</span>
                           </td>
                           <td className="px-4 py-3">
                             {mods > 0
-                              ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700">
+                              ? <span className="inline-flex items-center gap-1 px-2 text-[14px] text-cuaderno-margen resaltado resaltado-durazno">
                                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                 {mods} cambio{mods > 1 ? 's' : ''}
                               </span>
-                              : <span className="text-xs text-slate-300">Sin cambios</span>
+                              : <span className="text-[14px] text-cuaderno-columna">Sin cambios</span>
                             }
                           </td>
                           <td className="px-4 py-3">
                             <button onClick={() => exportarAsistenciaCSV(row._trabajador, row._contrato, row.registros || {}, row.mes, row.anio)}
-                              className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Exportar CSV">
+                              className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Exportar CSV">
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                             </button>
                           </td>
@@ -1273,11 +1274,11 @@ function OldAsistenciaSection() {
             )}
 
             {totalPag > 1 && (
-              <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/40">
-                <p className="text-xs text-slate-400">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, enriquecidos.length)} de <strong>{enriquecidos.length}</strong></p>
+              <div className="px-5 py-3 border-t border-cuaderno-renglon flex items-center justify-between bg-cuaderno-papel/40">
+                <p className="text-[14px] text-cuaderno-grafito">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{Math.min(pagina * POR_PAGINA, enriquecidos.length)} de <strong>{enriquecidos.length}</strong></p>
                 <div className="flex gap-1">
-                  <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl">← Ant</button>
-                  <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-xs font-bold bg-white border-2 border-slate-200 hover:border-purple-300 hover:text-purple-600 disabled:opacity-40 rounded-xl">Sig →</button>
+                  <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md">← Ant</button>
+                  <button disabled={pagina === totalPag} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border-2 border-cuaderno-renglon hover:border-cuaderno-columna hover:text-cuaderno-tinta disabled:opacity-40 rounded-md">Sig →</button>
                 </div>
               </div>
             )}
@@ -1393,7 +1394,7 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
     const hijos = hijosPorJefe[t.id] || [];
     const abierto = expandidos[t.id] ?? true;
     const { contrato, base, liquido, esReal, periodo } = datosDe(t);
-    const color = COLORES_AREA[t.area] || { bg: '#7c3aed', light: '#f8f8ff', text: '#334155' };
+    const color = COLORES_AREA[t.area] || { bg: '#1F2B45', light: '#DCD6F0', text: '#1F2B45' };
     const ini = `${t.nombre?.[0] || ''}${t.apellidoPaterno?.[0] || ''}`.toUpperCase();
     const equipo = hijos.length ? contarEquipo(t.id) : 0;
 
@@ -1402,19 +1403,19 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
         <div className="relative">
           {/* Guía vertical del nivel */}
           {nivel > 0 && (
-            <span className="absolute -left-[13px] top-0 bottom-0 w-px bg-slate-200" aria-hidden />
+            <span className="absolute -left-[13px] top-0 bottom-0 w-px bg-cuaderno-separador" aria-hidden />
           )}
           {nivel > 0 && (
-            <span className="absolute -left-[13px] top-6 w-3 h-px bg-slate-200" aria-hidden />
+            <span className="absolute -left-[13px] top-6 w-3 h-px bg-cuaderno-separador" aria-hidden />
           )}
 
-          <div className="flex items-center gap-2.5 rounded-xl border px-3 py-2.5 mb-2 bg-white transition-shadow hover:shadow-sm"
+          <div className="flex items-center gap-2.5 rounded-md border px-3 py-2.5 mb-2 bg-cuaderno-hoja transition-shadow "
             style={{ borderColor: color.bg + '33' }}>
 
             {/* Expandir / colapsar */}
             {hijos.length > 0 ? (
               <button onClick={() => toggle(t.id)}
-                className="w-5 h-5 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 flex-shrink-0"
+                className="w-5 h-5 rounded-md flex items-center justify-center text-cuaderno-grafito hover:bg-cuaderno-papel flex-shrink-0"
                 title={abierto ? 'Contraer equipo' : 'Expandir equipo'}>
                 <svg className={`w-3.5 h-3.5 transition-transform ${abierto ? 'rotate-90' : ''}`}
                   fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -1423,21 +1424,21 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
               </button>
             ) : <span className="w-5 flex-shrink-0" />}
 
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-black text-xs flex-shrink-0"
+            <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
               style={{ background: color.bg }}>
               {ini}
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-black text-slate-800 truncate">
+              <p className="text-[14px] text-cuaderno-tinta truncate">
                 {nombreDe(t)}
                 {equipo > 0 && (
-                  <span className="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                  <span className="ml-2 text-[13px] px-1.5 text-cuaderno-grafito">
                     {equipo} a cargo
                   </span>
                 )}
               </p>
-              <p className="text-[10px] font-medium truncate" style={{ color: color.text }}>
+              <p className="text-[13px] truncate" style={{ color: color.text }}>
                 {contrato?.cargo || t.cargo || 'Sin cargo'}
                 {t.area ? ` · ${t.area}` : ''}
               </p>
@@ -1445,17 +1446,17 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
 
             {verSueldos && (
               <div className="text-right flex-shrink-0">
-                <p className="text-[10px] text-slate-400 font-semibold leading-tight">
+                <p className="text-[13px] text-cuaderno-grafito leading-tight">
                   Base {fmtM(base)}
                 </p>
-                <p className="text-xs font-black leading-tight"
-                  style={{ color: esReal ? '#047857' : '#94a3b8' }}>
+                <p className="text-[14px] leading-tight"
+                  style={{ color: esReal ? '#2F6B4F' : '#1F2B45' }}>
                   {fmtM(liquido)}
-                  <span className="ml-1 text-[9px] font-bold uppercase tracking-wide">
+                  <span className="ml-1 text-[13px] ">
                     {esReal ? 'líquido' : 'estim.'}
                   </span>
                 </p>
-                <p className="text-[9px] text-slate-300 leading-tight">
+                <p className="text-[13px] text-cuaderno-columna leading-tight">
                   {esReal ? periodo : 'sin liquidación'}
                 </p>
               </div>
@@ -1472,9 +1473,9 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
 
   if (activos.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-slate-400">
-        <span className="text-4xl mb-3">🏢</span>
-        <p className="font-semibold text-sm">Sin personal activo{filtroEmpresa ? ` en ${filtroEmpresa}` : ''}</p>
+      <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito">
+        <span className="text-[32px] mb-3"></span>
+        <p className=" text-[16px]">Sin personal activo{filtroEmpresa ? ` en ${filtroEmpresa}` : ''}</p>
       </div>
     );
   }
@@ -1484,39 +1485,39 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
 
       {/* Leyenda y controles */}
       <div className="flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex items-center gap-4 text-[11px] font-semibold">
-          <span className="flex items-center gap-1.5 text-emerald-700">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block" />
+        <div className="flex items-center gap-4 text-[14px] ">
+          <span className="flex items-center gap-1.5 text-cuaderno-verde">
+            <span className="w-2.5 h-2.5 rounded-full bg-cuaderno-verde inline-block" />
             Líquido real (última liquidación)
           </span>
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block" />
+          <span className="flex items-center gap-1.5 text-cuaderno-grafito">
+            <span className="w-2.5 h-2.5 rounded-full bg-cuaderno-separador inline-block" />
             Estimado desde el contrato
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-lg overflow-hidden border border-slate-200">
+          <div className="flex rounded-md overflow-hidden border border-cuaderno-renglon">
             {[['arbol', 'Organigrama'], ['lista', 'Lista']].map(([id, label]) => (
               <button key={id} onClick={() => setVista(id)}
-                className={`px-3 py-1.5 text-[11px] font-bold transition-colors ${
-                  vista === id ? 'bg-violet-600 text-white' : 'bg-white text-slate-500 hover:bg-slate-50'}`}>
+                className={`px-3 py-1.5 text-[14px] transition-colors ${
+                  vista === id ? 'bg-cuaderno-tinta text-cuaderno-hoja' : 'bg-cuaderno-hoja text-cuaderno-grafito hover:bg-cuaderno-papel'}`}>
                 {label}
               </button>
             ))}
           </div>
           <button onClick={() => setVerSueldos(v => !v)}
-            className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
+            className="px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta transition-colors">
             {verSueldos ? 'Ocultar sueldos' : 'Mostrar sueldos'}
           </button>
           {vista === 'lista' && (
             <button onClick={() => setExpandidos({})}
-              className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
+              className="px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta transition-colors">
               Expandir todo
             </button>
           )}
           <button onClick={() => generarPDFOrganigrama(activos, {
               empresa, datosDe, colores: COLORES_AREA, verSueldos })}
-            className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:opacity-90 shadow-sm">
+            className="px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-tinta text-cuaderno-hoja hover:opacity-90 ">
             Descargar PDF
           </button>
         </div>
@@ -1524,11 +1525,11 @@ function Organigrama({ trabajadores, contratos, liquidaciones = [], filtroEmpres
 
       {/* Aviso de fichas sin jefe vinculado */}
       {sinVincular.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-          <p className="text-xs font-black text-amber-800">
+        <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
+          <p className="text-[14px] text-cuaderno-margen">
             {sinVincular.length} ficha{sinVincular.length === 1 ? '' : 's'} con jefe escrito a mano
           </p>
-          <p className="text-[11px] text-amber-700 mt-0.5 leading-relaxed">
+          <p className="text-[14px] text-cuaderno-margen mt-0.5 leading-relaxed">
             Aparecen en el nivel superior porque su jefe está como texto y no como
             vínculo. Ábrelas en Trabajadores → pestaña Laboral y selecciona al jefe
             desde la lista: {sinVincular.slice(0, 5).map(nombreDe).join(', ')}
@@ -1568,27 +1569,27 @@ function OrganigramaPorArea({ trabajadores, contratos, filtroEmpresa }) {
 
   if (porArea.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-slate-400">
-        <span className="text-4xl mb-3">🏢</span>
-        <p className="font-semibold text-sm">Sin personal activo{filtroEmpresa ? ` en ${filtroEmpresa}` : ''}</p>
+      <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito">
+        <span className="text-[32px] mb-3"></span>
+        <p className=" text-[16px]">Sin personal activo{filtroEmpresa ? ` en ${filtroEmpresa}` : ''}</p>
       </div>
     );
   }
 
-  const colores = ['#7c3aed', '#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e'];
+  const colores = ['#1F2B45', '#1F2B45', '#1F2B45', '#2F6B4F', '#C9665A', '#A3302A'];
 
   return (
     <div className="space-y-6">
       {porArea.map(({ area, miembros }, aIdx) => {
-        const color = COLORES_AREA[area] || { bg: colores[aIdx % colores.length], light: '#f8f8ff', text: '#334155' };
+        const color = COLORES_AREA[area] || { bg: colores[aIdx % colores.length], light: '#DCD6F0', text: '#1F2B45' };
         return (
           <div key={area}>
             {/* Cabecera de área */}
             <div className="flex items-center gap-3 mb-3">
-              <div className="h-8 px-4 rounded-xl flex items-center gap-2 text-white text-xs font-black"
+              <div className="h-8 px-4 rounded-md flex items-center gap-2 text-cuaderno-tinta text-[14px] "
                 style={{ background: color.bg }}>
                 {area}
-                <span className="bg-white/25 px-1.5 py-0.5 rounded-full text-[10px]">{miembros.length}</span>
+                <span className="px-1.5 text-[13px]">{miembros.length}</span>
               </div>
               <div className="flex-1 h-px" style={{ background: color.bg, opacity: 0.2 }} />
             </div>
@@ -1599,24 +1600,24 @@ function OrganigramaPorArea({ trabajadores, contratos, filtroEmpresa }) {
                 const contrato = contratos.find(c => c.trabajadorId === t.id && c.estado === 'vigente');
                 const ini = `${t.nombre?.[0] || ''}${t.apellidoPaterno?.[0] || ''}`.toUpperCase();
                 return (
-                  <div key={t.id} className="rounded-xl p-3.5 border transition-shadow hover:shadow-md"
+                  <div key={t.id} className="rounded-md p-3.5 border transition-shadow "
                     style={{ background: color.light, borderColor: color.bg + '33' }}>
                     <div className="flex items-center gap-2.5 mb-2">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-black text-xs flex-shrink-0"
+                      <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
                         style={{ background: color.bg }}>
                         {ini}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-black text-slate-800 truncate">{t.nombre} {t.apellidoPaterno}</p>
-                        <p className="text-[10px] font-medium truncate" style={{ color: color.text }}>
+                        <p className="text-[14px] text-cuaderno-tinta truncate">{t.nombre} {t.apellidoPaterno}</p>
+                        <p className="text-[13px] truncate" style={{ color: color.text }}>
                           {contrato?.cargo || t.cargo || 'Sin cargo'}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-slate-400 font-medium">{t.empresa || '—'}</span>
+                      <span className="text-[13px] text-cuaderno-grafito ">{t.empresa || '—'}</span>
                       {contrato?.sueldoBase && (
-                        <span className="text-[10px] font-black" style={{ color: color.text }}>
+                        <span className="text-[13px] " style={{ color: color.text }}>
                           ${parseInt(contrato.sueldoBase).toLocaleString('es-CL')}
                         </span>
                       )}
@@ -1662,32 +1663,32 @@ function BandaDetalleModal({ banda, onClose }) {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            ['Más bajo',  banda._min != null ? fmt(banda._min) : '—', 'text-slate-700'],
-            ['Promedio',  banda._promedio != null ? fmt(banda._promedio) : '—', 'text-violet-700'],
-            ['Más alto',  banda._max != null ? fmt(banda._max) : '—', 'text-slate-700'],
-            ['Amplitud',  fmt(banda._amplitud || 0), 'text-slate-500'],
+            ['Más bajo', banda._min != null ? fmt(banda._min) : '—', 'text-cuaderno-tinta'],
+            ['Promedio', banda._promedio != null ? fmt(banda._promedio) : '—', 'text-cuaderno-tinta'],
+            ['Más alto', banda._max != null ? fmt(banda._max) : '—', 'text-cuaderno-tinta'],
+            ['Amplitud', fmt(banda._amplitud || 0), 'text-cuaderno-grafito'],
           ].map(([l, v, c]) => (
-            <div key={l} className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-              <p className={`text-sm font-black ${c} mt-0.5`}>{v}</p>
+            <div key={l} className="rounded-md border border-cuaderno-renglon bg-cuaderno-papel/60 px-3 py-2.5">
+              <p className="text-[13px] text-cuaderno-grafito ">{l}</p>
+              <p className={`text-[16px] ${c} mt-0.5`}>{v}</p>
             </div>
           ))}
         </div>
 
         {banda._tienePolitica ? (
-          <div className="rounded-xl border border-violet-100 bg-violet-50/50 px-4 py-3">
-            <p className="text-xs font-bold text-violet-900">
-              Banda definida: {fmt(banda.sueldoMin)} — {fmt(banda.sueldoMax)}
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
+            <p className="text-[14px] text-cuaderno-tinta">
+              Banda definida: <Cifra valor={banda.sueldoMin} escala="pesos" color="heredar" vacio="0" /> — <Cifra valor={banda.sueldoMax} escala="pesos" color="heredar" vacio="0" />
             </p>
-            <p className="text-[11px] text-violet-700 mt-1 leading-snug">
+            <p className="text-[14px] text-cuaderno-tinta mt-1 leading-snug">
               {banda._bajoMin.length + banda._sobreMax.length === 0
                 ? 'Todos los ocupantes están dentro del rango definido.'
                 : `${banda._bajoMin.length} bajo el mínimo y ${banda._sobreMax.length} sobre el máximo.`}
             </p>
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
-            <p className="text-[11px] text-slate-500 leading-snug">
+          <div className="rounded-md border border-cuaderno-renglon bg-cuaderno-papel px-4 py-3">
+            <p className="text-[14px] text-cuaderno-grafito leading-snug">
               Esta banda no tiene rango definido, así que no hay contra qué comparar.
               El rango de arriba es lo que gana la gente hoy, no una política.
               Edita la banda para fijar mínimo y máximo y activar las alertas.
@@ -1696,34 +1697,34 @@ function BandaDetalleModal({ banda, onClose }) {
         )}
 
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+          <p className="text-[13px] text-cuaderno-grafito mb-2">
             Ocupantes ({ocupantes.length})
           </p>
           {ocupantes.length === 0 ? (
-            <p className="text-sm text-slate-400 py-6 text-center">Sin personal en esta banda</p>
+            <p className="text-[16px] text-cuaderno-grafito py-6 text-center">Sin personal en esta banda</p>
           ) : (
-            <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+            <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
               {ocupantes.map(t => {
                 const bajo  = banda._bajoMin.some(x => x.id === t.id);
                 const sobre = banda._sobreMax.some(x => x.id === t.id);
                 return (
                   <div key={t.id} className="px-3 py-2.5">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-black text-[10px] flex-shrink-0">
+                      <div className="w-8 h-8 rounded-md bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[13px] flex-shrink-0">
                         {(t.nombre?.[0] || '')}{(t.apellidoPaterno?.[0] || '')}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-bold text-slate-800 truncate">{t.nombre} {t.apellidoPaterno}</p>
-                        <p className="text-[11px] text-slate-400 truncate">{t.cargo || 'Sin cargo'}</p>
+                        <p className="text-[16px] text-cuaderno-tinta truncate">{t.nombre} {t.apellidoPaterno}</p>
+                        <p className="text-[14px] text-cuaderno-grafito truncate">{t.cargo || 'Sin cargo'}</p>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <p className="text-sm font-black text-slate-800">{fmt(t._sueldo)}</p>
-                        {bajo  && <p className="text-[10px] font-black text-amber-600">bajo el mínimo</p>}
-                        {sobre && <p className="text-[10px] font-black text-red-500">sobre el máximo</p>}
+                        <p className="text-[16px] text-cuaderno-tinta"><Cifra valor={t._sueldo} escala="pesos" color="heredar" vacio="0" /></p>
+                        {bajo && <p className="text-[13px] text-cuaderno-margen">bajo el mínimo</p>}
+                        {sobre && <p className="text-[13px] text-cuaderno-roja">sobre el máximo</p>}
                       </div>
                     </div>
-                    <div className="mt-1.5 h-1 rounded-full bg-slate-100 relative">
-                      <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-violet-500"
+                    <div className="mt-1.5 h-1 rounded-full bg-cuaderno-papel relative">
+                      <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-cuaderno-tinta"
                         style={{ left: `${posDe(t._sueldo)}%` }} />
                     </div>
                   </div>
@@ -1734,7 +1735,7 @@ function BandaDetalleModal({ banda, onClose }) {
         </div>
 
         {banda._sinAsignar > 0 && (
-          <p className="text-[11px] text-slate-400 leading-snug">
+          <p className="text-[14px] text-cuaderno-grafito leading-snug">
             {banda._sinAsignar} {banda._sinAsignar === 1 ? 'persona entra' : 'personas entran'} por
             coincidencia de cargo y no por asignación explícita en su ficha. Asignarles la banda
             deja el dato firme y evita que se muevan solas si cambia el nombre del cargo.
@@ -1892,9 +1893,9 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
     <div className="space-y-5">
 
       {/* Formulario */}
-      <div className="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
-        <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3">
-          {editId ? '✏️ Editando banda' : '+ Nueva banda salarial'}
+      <div className="rounded-md border border-cuaderno-renglon p-4 bg-cuaderno-papel/50">
+        <p className="text-[14px] text-cuaderno-grafito mb-3">
+          {editId ? 'Editando banda' : '+ Nueva banda salarial'}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <input className={inp} placeholder="Nivel (ej: N1)" value={form.nivel}
@@ -1912,13 +1913,13 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
         </div>
         <div className="flex gap-2 mt-3">
           <button onClick={handleSave} disabled={saving}
-            className="px-4 py-2 text-white font-bold text-sm rounded-xl disabled:opacity-50 transition-all active:scale-95"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', boxShadow: '0 4px 12px rgba(124,58,237,0.25)' }}>
+            className="px-4 py-2 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
+            style={{ background: '#F5F8EF', boxShadow: 'none' }}>
             {saving ? 'Guardando…' : editId ? 'Actualizar' : 'Agregar banda'}
           </button>
           {editId && (
             <button onClick={() => { setEditId(null); setForm({ nivel: '', cargo: '', sueldoMin: '', sueldoMax: '', area: '' }); }}
-              className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm rounded-xl transition-colors">
+              className="px-4 py-2 bg-cuaderno-separador hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors">
               Cancelar
             </button>
           )}
@@ -1927,60 +1928,60 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
 
       {/* Tabla de bandas */}
       {bandasConPersonal.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-slate-400">
-          <span className="text-3xl mb-2">📊</span>
-          <p className="text-sm font-semibold">Sin bandas salariales definidas</p>
+        <div className="flex flex-col items-center justify-center py-12 text-cuaderno-grafito">
+          <span className="text-[28px] mb-2"></span>
+          <p className="text-[16px] ">Sin bandas salariales definidas</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
           <table className="w-full min-w-[600px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Nivel', 'Cargo tipo', 'Área', 'Rango salarial', 'Personal en banda', 'Acciones'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                  <th key={h} className="px-4 py-3 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {bandasConPersonal.map(b => {
                 return (
                   <tr key={b.id} onClick={() => setDetalleBanda(b)}
-                    className="transition-colors hover:bg-violet-50/60 cursor-pointer">
+                    className="transition-colors hover:bg-cuaderno-lavanda/60 cursor-pointer">
                     <td className="px-4 py-3">
-                      <span className="text-xs font-black px-2 py-1 rounded-lg bg-violet-100 text-violet-700">{b.nivel}</span>
+                      <span className="text-[14px] px-2 text-cuaderno-tinta resaltado resaltado-lavanda">{b.nivel}</span>
                     </td>
-                    <td className="px-4 py-3 text-sm font-bold text-slate-700">{b.cargo}</td>
-                    <td className="px-4 py-3 text-sm text-slate-500">{b.area || 'Todas'}</td>
+                    <td className="px-4 py-3 text-[16px] text-cuaderno-tinta">{b.cargo}</td>
+                    <td className="px-4 py-3 text-[16px] text-cuaderno-grafito">{b.area || 'Todas'}</td>
                     <td className="px-4 py-3 min-w-[240px]">
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <p className="text-sm font-bold text-slate-700">
+                          <p className="text-[16px] text-cuaderno-tinta">
                             {b._min != null ? `${fmt(b._min)} — ${fmt(b._max)}` : '—'}
                           </p>
                           {b._promedio != null && (
-                            <span className="text-[11px] font-black text-violet-700 whitespace-nowrap">
-                              prom. {fmt(b._promedio)}
+                            <span className="text-[14px] text-cuaderno-tinta whitespace-nowrap">
+                              prom. <Cifra valor={b._promedio} escala="pesos" color="heredar" vacio="0" />
                             </span>
                           )}
                         </div>
 
                         {/* Barra del rango con el promedio marcado */}
                         <div className="relative mt-2.5 mb-1">
-                          <div className="w-full h-1.5 rounded-full bg-gradient-to-r from-violet-200 via-violet-400 to-indigo-500" />
+                          <div className="w-full h-1.5 rounded-full bg-cuaderno-hoja " />
 
                           {/* Punto medio del rango real, como referencia */}
-                          <span className="absolute top-1/2 -translate-y-1/2 w-px h-3 bg-slate-300"
+                          <span className="absolute top-1/2 -translate-y-1/2 w-px h-3 bg-cuaderno-separador"
                             style={{ left: '50%' }} title="Punto medio entre el más bajo y el más alto" aria-hidden />
 
                           {/* Promedio real de quienes ocupan la banda */}
                           {b._posPromedio != null && (
                             <span
-                              className="absolute top-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-md"
+                              className="absolute top-1/2 w-3.5 h-3.5 rounded-full border-2 border-cuaderno-columna "
                               style={{
                                 left: `${b._posPromedio}%`,
                                 transform: 'translate(-50%, -50%)',
-                                background: b._posPromedio < 33 ? '#f59e0b'
-                                  : b._posPromedio > 80 ? '#ef4444' : '#059669',
+                                background: b._posPromedio < 33 ? '#C9665A'
+                                  : b._posPromedio > 80 ? '#A3302A' : '#2F6B4F',
                               }}
                               title={`Promedio de la banda: ${fmt(b._promedio)} (${Math.round(b._posPromedio)}% del rango)`}
                             />
@@ -1988,19 +1989,19 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[13px] text-cuaderno-grafito">
                             {b._dentro.length > 0 ? `Amplitud: ${fmt(b._amplitud)}` : ''}
                           </p>
                           {b._promedio == null && b._dentro.length === 0 && (
-                            <p className="text-[10px] text-slate-300 italic">sin ocupantes</p>
+                            <p className="text-[13px] text-cuaderno-columna italic">sin ocupantes</p>
                           )}
                         </div>
 
                         {/* La política definida, cuando existe. Es la referencia
                             contra la que se comparan los líquidos reales. */}
                         {b._tienePolitica && (
-                          <p className="text-[10px] text-slate-400 mt-1">
-                            Banda definida: {fmt(b.sueldoMin)} — {fmt(b.sueldoMax)}
+                          <p className="text-[13px] text-cuaderno-grafito mt-1">
+                            Banda definida: <Cifra valor={b.sueldoMin} escala="pesos" color="heredar" vacio="0" /> — <Cifra valor={b.sueldoMax} escala="pesos" color="heredar" vacio="0" />
                           </p>
                         )}
 
@@ -2008,13 +2009,13 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
                         {(b._bajoMin.length > 0 || b._sobreMax.length > 0) && (
                           <div className="flex flex-wrap gap-1.5 mt-1.5">
                             {b._bajoMin.length > 0 && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200"
+                              <span className="text-[13px] px-1.5 text-cuaderno-margen resaltado resaltado-durazno"
                                 title={b._bajoMin.map(t => `${t.nombre} ${t.apellidoPaterno}`).join(', ')}>
                                 {b._bajoMin.length} bajo el mínimo
                               </span>
                             )}
                             {b._sobreMax.length > 0 && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200"
+                              <span className="text-[13px] px-1.5 text-cuaderno-roja resaltado resaltado-rosa"
                                 title={b._sobreMax.map(t => `${t.nombre} ${t.apellidoPaterno}`).join(', ')}>
                                 {b._sobreMax.length} sobre el máximo
                               </span>
@@ -2025,19 +2026,19 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span className={`text-lg font-black ${b._dentro.length > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
+                        <span className={`text-[20px] ${b._dentro.length > 0 ? 'text-cuaderno-verde' : 'text-cuaderno-columna'}`}>
                           {b._dentro.length}
                         </span>
                         {b._dentro.length > 0 && (
                           <div className="flex -space-x-1">
                             {b._dentro.slice(0, 4).map(t => (
-                              <div key={t.id} className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-white text-[9px] font-black border-2 border-white"
+                              <div key={t.id} className="w-6 h-6 rounded-full bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[13px] border-2 border-cuaderno-columna"
                                 title={`${t.nombre} ${t.apellidoPaterno}`}>
                                 {t.nombre?.[0]}{t.apellidoPaterno?.[0]}
                               </div>
                             ))}
                             {b._dentro.length > 4 && (
-                              <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 text-[9px] font-black border-2 border-white">
+                              <div className="w-6 h-6 rounded-full bg-cuaderno-separador flex items-center justify-center text-cuaderno-grafito text-[13px] border-2 border-cuaderno-columna">
                                 +{b._dentro.length - 4}
                               </div>
                             )}
@@ -2049,10 +2050,10 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
                         además el detalle de la fila. */}
                     <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => handleEdit(b)} className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors" title="Editar">
+                        <button onClick={() => handleEdit(b)} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors" title="Editar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                         </button>
-                        <button onClick={() => setConfirm(b)} className="p-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors" title="Eliminar">
+                        <button onClick={() => setConfirm(b)} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         </button>
                       </div>
@@ -2070,13 +2071,13 @@ function BandasSection({ trabajadores, contratos, liquidaciones = [], bandas, on
       {/* Confirm delete */}
       {confirm && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setConfirm(null)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full">
-            <h3 className="text-base font-black text-slate-900 text-center">¿Eliminar banda?</h3>
-            <p className="text-sm text-slate-500 text-center mt-1 mb-5">Se eliminará la banda <strong>{confirm.nivel} — {confirm.cargo}</strong>.</p>
+          <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
+          <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
+            <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar banda?</h3>
+            <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Se eliminará la banda <strong>{confirm.nivel} — {confirm.cargo}</strong>.</p>
             <div className="flex gap-3">
-              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-white font-bold rounded-xl text-sm" style={{ background: 'linear-gradient(135deg, #ef4444, #e11d48)', boxShadow: '0 4px 12px rgba(239,68,68,0.3)' }}>Eliminar</button>
+              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
+              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: '#F5F8EF', boxShadow: 'none' }}>Eliminar</button>
             </div>
           </div>
         </div>
@@ -2228,40 +2229,40 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" style={{ background: 'rgba(15,12,41,0.6)' }}
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" style={{ background: 'rgba(31,43,69,0.6)' }}
       onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden"
+      <div className="bg-cuaderno-hoja rounded-md w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden"
         onClick={e => e.stopPropagation()}>
 
         {/* Cabecera */}
-        <div className="px-6 py-5 relative" style={{ background: 'linear-gradient(135deg,#0f0c29 0%,#302b63 100%)' }}>
-          <button onClick={onClose} className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 transition-colors">
-            <svg className="w-5 h-5 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="px-6 py-5 relative" style={{ background: '#F5F8EF' }}>
+          <button onClick={onClose} className="absolute top-4 right-4 p-1.5 rounded-md hover:bg-cuaderno-hoja transition-colors">
+            <svg className="w-5 h-5 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-white/10 text-violet-200">{centro.codigo}</span>
-          <h3 className="text-xl font-black text-white mt-1.5">{centro.nombre}</h3>
-          {centro.descripcion && <p className="text-xs text-violet-200/70 mt-0.5">{centro.descripcion}</p>}
+          <span className="text-[13px] px-2 py-0.5 rounded-md bg-cuaderno-hoja text-cuaderno-tinta">{centro.codigo}</span>
+          <h3 className="text-[22px] text-cuaderno-tinta mt-1.5">{centro.nombre}</h3>
+          {centro.descripcion && <p className="text-[14px] text-cuaderno-tinta/70 mt-0.5">{centro.descripcion}</p>}
 
           <div className="grid grid-cols-3 gap-3 mt-4">
             {[
-              { l: 'Personas', v: asignados.length, c: '#e0d9ff' },
-              { l: 'Costo del mes', v: fmt(costoTotal), c: sobrePpto ? '#fca5a5' : '#6ee7b7' },
-              { l: 'Presupuesto', v: centro.presupuesto > 0 ? fmt(centro.presupuesto) : '—', c: '#e0d9ff' },
+              { l: 'Personas', v: asignados.length, c: '#DCD6F0' },
+              { l: 'Costo del mes', v: fmt(costoTotal), c: sobrePpto ? '#F5CFCB' : '#2F6B4F' },
+              { l: 'Presupuesto', v: centro.presupuesto > 0 ? fmt(centro.presupuesto) : '—', c: '#DCD6F0' },
             ].map(({ l, v, c }) => (
               <div key={l}>
-                <p className="text-[9px] font-black uppercase tracking-widest text-white/40">{l}</p>
-                <p className="text-base font-black mt-0.5" style={{ color: c }}>{v}</p>
+                <p className="text-[13px] text-cuaderno-grafito">{l}</p>
+                <p className="text-[18px] mt-0.5" style={{ color: c }}>{v}</p>
               </div>
             ))}
           </div>
 
           {centro.presupuesto > 0 && (
             <div className="mt-3">
-              <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: `${Math.min(pct, 100)}%`, background: sobrePpto ? '#ef4444' : pct > 80 ? '#f59e0b' : '#a78bfa' }} />
+              <div className="h-1.5 bg-cuaderno-hoja rounded-full overflow-hidden">
+                <div className="h-full rounded-full" style={{ width: `${Math.min(pct, 100)}%`, background: sobrePpto ? '#A3302A' : pct > 80 ? '#C9665A' : '#1F2B45' }} />
               </div>
-              <p className="text-[10px] mt-1" style={{ color: sobrePpto ? '#fca5a5' : 'rgba(196,181,253,0.7)' }}>
+              <p className="text-[13px] mt-1" style={{ color: sobrePpto ? '#F5CFCB' : 'rgba(220,214,240,0.7)' }}>
                 {pct}% ejecutado{sobrePpto && ` · excede en ${fmt(costoTotal - centro.presupuesto)}`}
               </p>
             </div>
@@ -2269,15 +2270,15 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
         </div>
 
         {/* Pestañas */}
-        <div className="flex border-b border-slate-100 px-4">
+        <div className="flex border-b border-cuaderno-renglon px-4">
           {[
             ['asignados', `Asignados (${asignados.length})`],
             ['areas', 'Composición'],
             ['agregar', 'Agregar personas'],
           ].map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`px-4 py-3 text-sm font-bold transition-colors border-b-2 -mb-px ${
-                tab === k ? 'text-violet-700 border-violet-600' : 'text-slate-400 border-transparent hover:text-slate-600'}`}>
+              className={`px-4 py-3 text-[16px] transition-colors border-b-2 -mb-px ${
+                tab === k ? 'text-cuaderno-tinta border-cuaderno-tinta' : 'text-cuaderno-grafito border-transparent hover:text-cuaderno-tinta'}`}>
               {label}
             </button>
           ))}
@@ -2287,34 +2288,34 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
 
           {tab === 'asignados' && (
             asignados.length === 0 ? (
-              <p className="text-center text-slate-400 text-sm py-12">
+              <p className="text-center text-cuaderno-grafito text-[16px] py-12">
                 Nadie asignado todavía. Usa "Agregar personas".
               </p>
             ) : (
-              <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-slate-50">
+              <table className="w-full text-[16px]">
+                <thead className="sticky top-0 bg-cuaderno-papel">
                   <tr>
                     {['Trabajador', 'Cargo', 'Área', 'Costo mes', ''].map(h => (
-                      <th key={h} className="px-4 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest text-left border-b border-slate-100">{h}</th>
+                      <th key={h} className="px-4 py-2 text-[13px] text-cuaderno-grafito text-left border-b border-cuaderno-renglon">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className="divide-y divide-cuaderno-renglon">
                   {asignados.map(t => (
-                    <tr key={t.id} className="hover:bg-slate-50/60">
+                    <tr key={t.id} className="hover:bg-cuaderno-papel/60">
                       <td className="px-4 py-2">
-                        <p className="font-bold text-slate-700">{t.apellidoPaterno} {t.nombre}</p>
-                        <p className="text-[11px] text-slate-400 font-mono">{t.rut}</p>
+                        <p className=" text-cuaderno-tinta">{t.apellidoPaterno} {t.nombre}</p>
+                        <p className="text-[14px] text-cuaderno-grafito ">{t.rut}</p>
                       </td>
-                      <td className="px-4 py-2 text-xs text-slate-500 max-w-[160px] truncate">{t.cargo || '—'}</td>
-                      <td className="px-4 py-2 text-xs text-slate-500 max-w-[140px] truncate">{t.area || '—'}</td>
+                      <td className="px-4 py-2 text-[14px] text-cuaderno-grafito max-w-[160px] truncate">{t.cargo || '—'}</td>
+                      <td className="px-4 py-2 text-[14px] text-cuaderno-grafito max-w-[140px] truncate">{t.area || '—'}</td>
                       <td className="px-4 py-2">
-                        <p className="font-mono font-bold text-slate-700">{fmt(t.monto)}</p>
-                        <p className="text-[10px] text-slate-300">{t.fuente}</p>
+                        <p className=" text-cuaderno-tinta"><Cifra valor={t.monto} escala="pesos" color="heredar" vacio="0" /></p>
+                        <p className="text-[13px] text-cuaderno-columna">{t.fuente}</p>
                       </td>
                       <td className="px-4 py-2 text-right">
                         <button onClick={() => quitar(t.id)} title="Quitar del centro"
-                          className="text-[11px] text-slate-400 hover:text-red-600 font-semibold transition-colors">
+                          className="text-[14px] text-cuaderno-grafito hover:text-cuaderno-roja transition-colors">
                           Quitar
                         </button>
                       </td>
@@ -2322,9 +2323,9 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-slate-50">
-                    <td colSpan={3} className="px-4 py-2.5 text-right text-[11px] font-black text-slate-500 uppercase tracking-widest">Total</td>
-                    <td className="px-4 py-2.5 font-mono font-black text-slate-800">{fmt(costoTotal)}</td>
+                  <tr className="bg-cuaderno-papel">
+                    <td colSpan={3} className="px-4 py-2.5 text-right text-[14px] text-cuaderno-grafito ">Total</td>
+                    <td className="px-4 py-2.5 text-cuaderno-tinta"><Cifra valor={costoTotal} escala="pesos" color="heredar" vacio="0" /></td>
                     <td />
                   </tr>
                 </tfoot>
@@ -2334,18 +2335,18 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
 
           {tab === 'areas' && (
             <div className="p-4 space-y-2">
-              {porArea.length === 0 && <p className="text-center text-slate-400 text-sm py-8">Sin datos</p>}
+              {porArea.length === 0 && <p className="text-center text-cuaderno-grafito text-[16px] py-8">Sin datos</p>}
               {porArea.map(([area, d]) => (
-                <div key={area} className="rounded-xl border border-slate-100 px-4 py-3">
+                <div key={area} className="rounded-md border border-cuaderno-renglon px-4 py-3">
                   <div className="flex items-center justify-between mb-1.5">
-                    <p className="text-sm font-bold text-slate-700">{area}</p>
-                    <p className="font-mono font-bold text-slate-700">{fmt(d.monto)}</p>
+                    <p className="text-[16px] text-cuaderno-tinta">{area}</p>
+                    <p className=" text-cuaderno-tinta"><Cifra valor={d.monto} escala="pesos" color="heredar" vacio="0" /></p>
                   </div>
-                  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-violet-500 rounded-full"
+                  <div className="h-1.5 bg-cuaderno-papel rounded-full overflow-hidden">
+                    <div className="h-full bg-cuaderno-tinta rounded-full"
                       style={{ width: `${costoTotal > 0 ? (d.monto / costoTotal) * 100 : 0}%` }} />
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[14px] text-cuaderno-grafito mt-1">
                     {d.n} persona{d.n !== 1 ? 's' : ''} · {costoTotal > 0 ? Math.round((d.monto / costoTotal) * 100) : 0}% del centro
                   </p>
                 </div>
@@ -2356,11 +2357,11 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
           {tab === 'agregar' && (
             <div className="p-4">
               {sinAsignar > 0 && (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 mb-3">
-                  <p className="text-xs font-bold text-amber-800">
+                <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-3 py-2 mb-3">
+                  <p className="text-[14px] text-cuaderno-margen">
                     {sinAsignar} trabajador{sinAsignar !== 1 ? 'es' : ''} activo{sinAsignar !== 1 ? 's' : ''} sin centro de costo
                   </p>
-                  <p className="text-[11px] text-amber-700 mt-0.5">
+                  <p className="text-[14px] text-cuaderno-margen mt-0.5">
                     Su costo no se refleja en ningún presupuesto. Aparecen primeros en la lista.
                   </p>
                 </div>
@@ -2371,25 +2372,25 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
               <div className="space-y-1">
                 {disponibles.map(t => (
                   <label key={t.id}
-                    className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 cursor-pointer">
+                    className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-cuaderno-papel cursor-pointer">
                     <input type="checkbox" className="rounded" checked={seleccion.has(t.id)} onChange={() => toggle(t.id)} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-slate-700 truncate">{t.apellidoPaterno} {t.nombre}</p>
-                      <p className="text-[11px] text-slate-400 truncate">{t.cargo || 'Sin cargo'} · {t.area || 'Sin área'}</p>
+                      <p className="text-[16px] text-cuaderno-tinta truncate">{t.apellidoPaterno} {t.nombre}</p>
+                      <p className="text-[14px] text-cuaderno-grafito truncate">{t.cargo || 'Sin cargo'} · {t.area || 'Sin área'}</p>
                     </div>
                     {t._centroActual ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 whitespace-nowrap">
+                      <span className="text-[13px] px-2 py-0.5 rounded-md bg-cuaderno-papel text-cuaderno-grafito whitespace-nowrap">
                         {t._centroActual.codigo}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-700 whitespace-nowrap">
+                      <span className="text-[13px] px-2 text-cuaderno-margen whitespace-nowrap resaltado resaltado-durazno">
                         Sin centro
                       </span>
                     )}
                   </label>
                 ))}
                 {disponibles.length === 0 && (
-                  <p className="text-center text-slate-400 text-sm py-8">Todos los activos ya están en este centro</p>
+                  <p className="text-center text-cuaderno-grafito text-[16px] py-8">Todos los activos ya están en este centro</p>
                 )}
               </div>
             </div>
@@ -2398,14 +2399,14 @@ function CentroCostoDetalleModal({ centro, todosActivos, contratos, liquidacione
 
         {/* Pie */}
         {tab === 'agregar' && (
-          <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
-            <p className="text-xs text-slate-500">
+          <div className="px-4 py-3 border-t border-cuaderno-renglon flex items-center justify-between gap-3">
+            <p className="text-[14px] text-cuaderno-grafito">
               {seleccion.size > 0
                 ? `${seleccion.size} seleccionado${seleccion.size !== 1 ? 's' : ''}`
                 : 'Marca a quienes quieras mover a este centro'}
             </p>
             <button onClick={guardarAsignacion} disabled={!seleccion.size || guardando}
-              className="px-5 py-2 bg-violet-600 hover:bg-violet-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm rounded-xl transition-colors">
+              className="px-5 py-2 bg-cuaderno-tinta hover:bg-cuaderno-tinta disabled:bg-cuaderno-separador disabled:text-cuaderno-grafito text-cuaderno-hoja text-[16px] rounded-md transition-colors">
               {guardando ? 'Asignando…' : `Asignar a ${centro.codigo}`}
             </button>
           </div>
@@ -2559,21 +2560,21 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
       {/* KPIs resumen */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Centros definidos', value: centros.length, color: 'text-violet-600', mono: false },
-          { label: 'Presupuesto total', value: fmt(totalPresupuesto), color: 'text-slate-700', mono: true },
-          { label: `Costo ${etiquetaMes}`, value: costos.cargando ? '…' : fmt(totalCosto), color: totalCosto > totalPresupuesto ? 'text-red-500' : 'text-emerald-600', mono: true },
+          { label: 'Centros definidos', value: centros.length, color: 'text-cuaderno-tinta', mono: false },
+          { label: 'Presupuesto total', value: fmt(totalPresupuesto), color: 'text-cuaderno-tinta', mono: true },
+          { label: `Costo ${etiquetaMes}`, value: costos.cargando ? '…' : fmt(totalCosto), color: totalCosto > totalPresupuesto ? 'text-cuaderno-roja' : 'text-cuaderno-verde', mono: true },
         ].map(({ label, value, color, mono }) => (
-          <div key={label} className="rounded-xl px-4 py-3.5 border border-slate-100 bg-white shadow-sm">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</p>
-            <p className={`${mono ? 'text-xl' : 'text-3xl'} font-black ${color} mt-1`}>{value}</p>
+          <div key={label} className="rounded-md px-4 py-3.5 border border-cuaderno-renglon bg-cuaderno-hoja ">
+            <p className="text-[13px] text-cuaderno-grafito ">{label}</p>
+            <p className={`${mono ? 'text-[22px]' : 'text-[28px]'} ${color} mt-1`}>{value}</p>
           </div>
         ))}
       </div>
 
       {/* Formulario */}
-      <div className="rounded-xl border border-slate-200 p-4 bg-slate-50/50">
-        <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3">
-          {editId ? '✏️ Editando centro' : '+ Nuevo centro de costo'}
+      <div className="rounded-md border border-cuaderno-renglon p-4 bg-cuaderno-papel/50">
+        <p className="text-[14px] text-cuaderno-grafito mb-3">
+          {editId ? 'Editando centro' : '+ Nuevo centro de costo'}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <input className={inp} placeholder="Código (ej: OBR-01)" value={form.codigo}
@@ -2592,19 +2593,19 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
         </div>
         <div className="flex gap-2 mt-3">
           <button onClick={handleSave} disabled={saving}
-            className="px-4 py-2 text-white font-bold text-sm rounded-xl disabled:opacity-50 transition-all active:scale-95"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', boxShadow: '0 4px 12px rgba(124,58,237,0.25)' }}>
+            className="px-4 py-2 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
+            style={{ background: '#F5F8EF', boxShadow: 'none' }}>
             {saving ? 'Guardando…' : editId ? 'Actualizar' : 'Agregar centro'}
           </button>
           {!editId && obrasSinCentro.length > 0 && (
             <button onClick={crearDesdeObras} disabled={saving}
-              className="px-4 py-2 bg-white border border-violet-200 hover:bg-violet-50 text-violet-700 font-bold text-sm rounded-xl transition-colors disabled:opacity-50">
+              className="px-4 py-2 bg-cuaderno-hoja border border-cuaderno-columna hover:bg-cuaderno-lavanda/60 text-cuaderno-tinta text-[16px] rounded-md transition-colors disabled:opacity-50">
               Crear desde obras ({obrasSinCentro.length})
             </button>
           )}
           {editId && (
             <button onClick={() => { setEditId(null); setForm({ codigo: '', nombre: '', descripcion: '', presupuesto: '', projectId: '' }); }}
-              className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm rounded-xl transition-colors">
+              className="px-4 py-2 bg-cuaderno-separador hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors">
               Cancelar
             </button>
           )}
@@ -2613,35 +2614,35 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
 
       {/* Tarjetas de centros */}
       {centrosConData.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-slate-400">
-          <span className="text-3xl mb-2">🏗️</span>
-          <p className="text-sm font-semibold">Sin centros de costo definidos</p>
+        <div className="flex flex-col items-center justify-center py-12 text-cuaderno-grafito">
+          <span className="text-[28px] mb-2"></span>
+          <p className="text-[16px] ">Sin centros de costo definidos</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {centrosConData.map(cc => {
             const sobrePpto = cc.presupuesto > 0 && cc._costoMes > cc.presupuesto;
-            const barColor = sobrePpto ? '#ef4444' : cc._pct > 80 ? '#f59e0b' : '#7c3aed';
+            const barColor = sobrePpto ? '#A3302A' : cc._pct > 80 ? '#C9665A' : '#1F2B45';
             return (
               <div key={cc.id} onClick={() => setDetalle(cc)}
-                className="rounded-xl border p-4 bg-white shadow-sm transition-all hover:shadow-md hover:border-violet-300 cursor-pointer"
-                style={{ borderColor: sobrePpto ? '#fecaca' : 'rgba(0,0,0,0.06)' }}>
+                className="rounded-md border p-4 bg-cuaderno-hoja transition-all hover:border-cuaderno-columna cursor-pointer"
+                style={{ borderColor: sobrePpto ? '#F5CFCB' : 'rgba(31,43,69,0.06)' }}>
                 {/* Header centro */}
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-violet-100 text-violet-700">{cc.codigo}</span>
-                      {sobrePpto && <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-red-100 text-red-600">⚠ Sobre presupuesto</span>}
+                      <span className="text-[13px] px-2 text-cuaderno-tinta resaltado resaltado-lavanda">{cc.codigo}</span>
+                      {sobrePpto && <span className="text-[13px] px-2 text-cuaderno-roja resaltado resaltado-rosa">Sobre presupuesto</span>}
                     </div>
-                    <p className="text-sm font-black text-slate-800 mt-1">{cc.nombre}</p>
-                    {cc.descripcion && <p className="text-[11px] text-slate-400">{cc.descripcion}</p>}
-                    <p className="text-[11px] text-slate-500">{cc.projectId ? `Obra: ${nombreObra(cc.projectId) || 'obra eliminada'}` : 'Sin obra'}</p>
+                    <p className="text-[16px] text-cuaderno-tinta mt-1">{cc.nombre}</p>
+                    {cc.descripcion && <p className="text-[14px] text-cuaderno-grafito">{cc.descripcion}</p>}
+                    <p className="text-[14px] text-cuaderno-grafito">{cc.projectId ? `Obra: ${nombreObra(cc.projectId) || 'obra eliminada'}` : 'Sin obra'}</p>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={e => { e.stopPropagation(); handleEdit(cc); }} className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors">
+                    <button onClick={e => { e.stopPropagation(); handleEdit(cc); }} className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors">
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                     </button>
-                    <button onClick={e => { e.stopPropagation(); pedirBorrar(cc); }} className="p-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors">
+                    <button onClick={e => { e.stopPropagation(); pedirBorrar(cc); }} className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors">
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                     </button>
                   </div>
@@ -2650,36 +2651,36 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
                 {/* Barra presupuesto */}
                 {cc.presupuesto > 0 && (
                   <div className="mb-3">
-                    <div className="flex justify-between text-[11px] mb-1">
-                      <span className="text-slate-400 font-medium">Ejecución {etiquetaMes}</span>
-                      <span className="font-black" style={{ color: barColor }}>{cc._pct}%</span>
+                    <div className="flex justify-between text-[14px] mb-1">
+                      <span className="text-cuaderno-grafito ">Ejecución {etiquetaMes}</span>
+                      <span className="" style={{ color: barColor }}>{cc._pct}%</span>
                     </div>
-                    <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 bg-cuaderno-papel rounded-full overflow-hidden">
                       <div className="h-full rounded-full transition-all" style={{ width: `${Math.min(cc._pct, 100)}%`, background: barColor }} />
                     </div>
-                    <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-                      <span>Costo: <strong className="text-slate-600">{fmt(cc._costoMes)}</strong></span>
-                      <span>Ppto: <strong className="text-slate-600">{fmt(cc.presupuesto)}</strong></span>
+                    <div className="flex justify-between text-[13px] text-cuaderno-grafito mt-1">
+                      <span>Costo: <strong className="text-cuaderno-tinta"><Cifra valor={cc._costoMes} escala="pesos" color="heredar" vacio="0" /></strong></span>
+                      <span>Ppto: <strong className="text-cuaderno-tinta"><Cifra valor={cc.presupuesto} escala="pesos" color="heredar" vacio="0" /></strong></span>
                     </div>
                   </div>
                 )}
 
                 {/* Personal */}
-                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-2.5 border-t border-cuaderno-renglon">
                   <div className="flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    <span className="text-xs text-slate-500 font-medium">{cc._asignados.length} persona{cc._asignados.length !== 1 ? 's' : ''} asignada{cc._asignados.length !== 1 ? 's' : ''}</span>
+                    <svg className="w-3.5 h-3.5 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span className="text-[14px] text-cuaderno-grafito ">{cc._asignados.length} persona{cc._asignados.length !== 1 ? 's' : ''} asignada{cc._asignados.length !== 1 ? 's' : ''}</span>
                   </div>
                   {cc._asignados.length > 0 && (
                     <div className="flex -space-x-1">
                       {cc._asignados.slice(0, 5).map(t => (
-                        <div key={t.id} className="w-5 h-5 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-white text-[8px] font-black border-2 border-white"
+                        <div key={t.id} className="w-5 h-5 rounded-full bg-cuaderno-tinta flex items-center justify-center text-cuaderno-hoja text-[12px] border-2 border-cuaderno-columna"
                           title={`${t.nombre} ${t.apellidoPaterno}`}>
                           {t.nombre?.[0]}{t.apellidoPaterno?.[0]}
                         </div>
                       ))}
                       {cc._asignados.length > 5 && (
-                        <div className="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 text-[8px] font-black border-2 border-white">
+                        <div className="w-5 h-5 rounded-full bg-cuaderno-separador flex items-center justify-center text-cuaderno-grafito text-[12px] border-2 border-cuaderno-columna">
                           +{cc._asignados.length - 5}
                         </div>
                       )}
@@ -2709,13 +2710,13 @@ function CentrosCostoSection({ trabajadores, contratos, liquidaciones, centros, 
       {/* Confirm delete */}
       {confirm && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setConfirm(null)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full">
-            <h3 className="text-base font-black text-slate-900 text-center">¿Eliminar centro de costo?</h3>
-            <p className="text-sm text-slate-500 text-center mt-1 mb-5">Se eliminará <strong>{confirm.nombre}</strong>.</p>
+          <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={() => setConfirm(null)} />
+          <div className="relative bg-cuaderno-hoja rounded-md p-6 max-w-sm w-full">
+            <h3 className="text-[18px] text-cuaderno-tinta text-center">¿Eliminar centro de costo?</h3>
+            <p className="text-[16px] text-cuaderno-grafito text-center mt-1 mb-5">Se eliminará <strong>{confirm.nombre}</strong>.</p>
             <div className="flex gap-3">
-              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
-              <button onClick={handleDelete} className="flex-1 py-2.5 text-white font-bold rounded-xl text-sm" style={{ background: 'linear-gradient(135deg, #ef4444, #e11d48)', boxShadow: '0 4px 12px rgba(239,68,68,0.3)' }}>Eliminar</button>
+              <button onClick={() => setConfirm(null)} className="flex-1 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta rounded-md text-[16px]">Cancelar</button>
+              <button onClick={handleDelete} className="flex-1 py-2.5 text-cuaderno-tinta rounded-md text-[16px]" style={{ background: '#F5F8EF', boxShadow: 'none' }}>Eliminar</button>
             </div>
           </div>
         </div>
@@ -2767,7 +2768,7 @@ function OrganizacionSection() {
 
   if (loading) return (
     <div className="flex items-center justify-center py-32">
-      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(124,58,237,0.15)", borderTopColor: "#7c3aed" }} />
+      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(31,43,69,0.15)", borderTopColor: "#1F2B45" }} />
     </div>
   );
 
@@ -2777,27 +2778,27 @@ function OrganizacionSection() {
       {/* Stats rápidas */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          ['Activos totales', activos.length, 'text-purple-600', false],
-          ['Áreas con personal', new Set(activos.map(t => t.area).filter(Boolean)).size, 'text-indigo-600', false],
-          ['Bandas definidas', bandas.length, 'text-slate-700', false],
-          ['Centros de costo', centros.length, 'text-emerald-600', false],
+          ['Activos totales', activos.length, 'text-cuaderno-tinta', false],
+          ['Áreas con personal', new Set(activos.map(t => t.area).filter(Boolean)).size, 'text-cuaderno-tinta', false],
+          ['Bandas definidas', bandas.length, 'text-cuaderno-tinta', false],
+          ['Centros de costo', centros.length, 'text-cuaderno-verde', false],
         ].map(([l, v, c, m]) => (
-          <div key={l} className="rounded-2xl px-5 py-4" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(124,58,237,0.04)" }}>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-            <p className={`text-4xl font-black ${c} mt-1`}>{v}</p>
+          <div key={l} className="rounded-md px-5 py-4" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+            <p className="text-[14px] text-cuaderno-grafito ">{l}</p>
+            <p className={`text-[32px] ${c} mt-1`}>{v}</p>
           </div>
         ))}
       </div>
 
       {/* Sub-tabs internos */}
-      <div className="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md overflow-hidden">
         {/* Nav */}
-        <div className="flex border-b border-slate-100">
+        <div className="flex border-b border-cuaderno-renglon">
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
-              className={`flex-1 px-4 py-3.5 text-sm font-bold transition-colors border-b-2 -mb-px ${tabInner === t.id
-                  ? 'border-violet-600 text-violet-700 bg-violet-50/60'
-                  : 'border-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/80'
+              className={`flex-1 px-4 py-3.5 text-[16px] transition-colors border-b-2 -mb-px ${tabInner === t.id
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
                 }`}>{t.label}</button>
           ))}
         </div>
@@ -2808,8 +2809,8 @@ function OrganizacionSection() {
           {tabInner === 'organigrama' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Vista por área · {activos.length} activos</p>
-                <select className="px-3 py-1.5 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400 font-semibold"
+                <p className="text-[14px] text-cuaderno-grafito ">Vista por área · {activos.length} activos</p>
+                <select className="px-3 py-1.5 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta "
                   value={filtroEmpresa} onChange={e => setFiltroEmpresa(e.target.value)}>
                   <option value="">Todas las empresas</option>
                   {EMPRESAS.map(e => <option key={e}>{e}</option>)}
@@ -2863,13 +2864,13 @@ function OrganizacionSection() {
 function TablaReporte({ cols, filas, totales, vacio, grupos }) {
   if (!filas.length) {
     return (
-      <div className="text-center py-16 rounded-2xl border border-dashed border-slate-200 bg-slate-50/40">
-        <div className="w-11 h-11 rounded-2xl bg-slate-100 mx-auto flex items-center justify-center mb-3">
-          <svg className="w-5 h-5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+      <div className="text-center py-16 rounded-md border border-dashed border-cuaderno-renglon bg-cuaderno-papel/40">
+        <div className="w-11 h-11 rounded-md bg-cuaderno-papel mx-auto flex items-center justify-center mb-3">
+          <svg className="w-5 h-5 text-cuaderno-columna" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
         </div>
-        <p className="text-sm text-slate-400 max-w-xs mx-auto leading-snug">{vacio}</p>
+        <p className="text-[16px] text-cuaderno-grafito max-w-xs mx-auto leading-snug">{vacio}</p>
       </div>
     );
   }
@@ -2880,15 +2881,15 @@ function TablaReporte({ cols, filas, totales, vacio, grupos }) {
   ].join(' ');
 
   return (
-    <div className="rounded-2xl border border-slate-200/70 overflow-hidden" style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
+    <div className="rounded-md border border-cuaderno-renglon overflow-hidden" style={{ boxShadow: 'none' }}>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-[16px]">
           {grupos && (
             <thead>
               <tr>
                 {grupos.map((g, i) => (
                   <th key={i} colSpan={g.span}
-                    className="px-3 pt-2.5 pb-1 text-[9px] font-black uppercase tracking-[0.12em] text-center"
+                    className="px-3 pt-2.5 pb-1 text-[13px] tracking-[0.12em] text-center"
                     style={{ color: g.color, background: g.bg, borderBottom: `2px solid ${g.color}22` }}>
                     {g.label}
                   </th>
@@ -2897,9 +2898,9 @@ function TablaReporte({ cols, filas, totales, vacio, grupos }) {
             </thead>
           )}
           <thead>
-            <tr className="bg-slate-50/80 border-b border-slate-200/70">
+            <tr className="bg-cuaderno-papel/80 border-b border-cuaderno-renglon">
               {cols.map((c, i) => (
-                <th key={i} className={`${cls(c, i)} text-[10px] font-black uppercase tracking-widest ${c.destacar ? 'text-slate-600' : 'text-slate-400'}`}>
+                <th key={i} className={`${cls(c, i)} text-[13px] ${c.destacar ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito'}`}>
                   {c.h}
                 </th>
               ))}
@@ -2907,15 +2908,15 @@ function TablaReporte({ cols, filas, totales, vacio, grupos }) {
           </thead>
           <tbody>
             {filas.map((fila, fi) => (
-              <tr key={fi} className={`border-b border-slate-50 last:border-0 transition-colors hover:bg-violet-50/50 ${fi % 2 ? 'bg-slate-50/30' : ''}`}>
+              <tr key={fi} className={`border-b border-cuaderno-renglon last:border-0 transition-colors hover:bg-cuaderno-lavanda/60 ${fi % 2 ? 'bg-cuaderno-papel/30' : ''}`}>
                 {fila.map((celda, ci) => {
                   const c = cols[ci] || {};
                   return (
                     <td key={ci} className={`${cls(c, ci)} ${
-                      ci === 0 ? 'font-bold text-slate-800'
-                      : c.destacar ? 'font-black text-slate-900'
-                      : c.tenue ? 'text-slate-400'
-                      : 'text-slate-600'
+                      ci === 0 ? ' text-cuaderno-tinta'
+                      : c.destacar ? ' text-cuaderno-tinta'
+                      : c.tenue ? 'text-cuaderno-grafito'
+                      : 'text-cuaderno-tinta'
                     }`}>
                       {celda}
                     </td>
@@ -2926,9 +2927,9 @@ function TablaReporte({ cols, filas, totales, vacio, grupos }) {
           </tbody>
           {totales && (
             <tfoot>
-              <tr style={{ background: 'linear-gradient(90deg,#faf5ff,#f5f3ff)' }} className="border-t-2 border-violet-200">
+              <tr style={{ background: '#F5F8EF' }} className="border-t-2 border-cuaderno-columna">
                 {totales.map((celda, ci) => (
-                  <td key={ci} className={`${cls(cols[ci] || {}, ci)} font-black ${cols[ci]?.destacar ? 'text-violet-800 text-base' : 'text-slate-700'}`}>
+                  <td key={ci} className={`${cls(cols[ci] || {}, ci)} ${cols[ci]?.destacar ? 'text-cuaderno-tinta text-[18px]' : 'text-cuaderno-tinta'}`}>
                     {celda}
                   </td>
                 ))}
@@ -2944,25 +2945,25 @@ function TablaReporte({ cols, filas, totales, vacio, grupos }) {
 /** Tarjeta de institución, con el color de su tipo. */
 function CardInstitucion({ tipo, nombre, monto, personas, fmt }) {
   const COLORES = {
-    AFP:    { bg: 'from-violet-500 to-purple-600',   chip: 'bg-violet-100 text-violet-700' },
-    Salud:  { bg: 'from-sky-500 to-blue-600',        chip: 'bg-sky-100 text-sky-700' },
-    AFC:    { bg: 'from-amber-500 to-orange-600',    chip: 'bg-amber-100 text-amber-700' },
-    Mutual: { bg: 'from-emerald-500 to-teal-600',    chip: 'bg-emerald-100 text-emerald-700' },
-    SII:    { bg: 'from-rose-500 to-red-600',        chip: 'bg-rose-100 text-rose-700' },
+    AFP: { bg: ' ', chip: 'bg-cuaderno-papel text-cuaderno-tinta' },
+    Salud: { bg: ' ', chip: 'bg-cuaderno-papel text-cuaderno-tinta' },
+    AFC: { bg: ' ', chip: 'bg-cuaderno-durazno text-cuaderno-margen' },
+    Mutual: { bg: ' ', chip: 'bg-cuaderno-menta text-cuaderno-verde' },
+    SII: { bg: ' ', chip: 'bg-cuaderno-rosa text-cuaderno-roja' },
   };
   const c = COLORES[tipo] || COLORES.AFP;
   return (
-    <div className="rounded-2xl bg-white border border-slate-200/70 p-4 hover:shadow-md transition-shadow"
-      style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+    <div className="rounded-md bg-cuaderno-hoja border border-cuaderno-renglon p-4 transition-shadow"
+      style={{ boxShadow: 'none' }}>
       <div className="flex items-start justify-between gap-2 mb-3">
-        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${c.bg} flex items-center justify-center flex-shrink-0`}>
-          <span className="text-white text-[10px] font-black">{tipo.slice(0, 3).toUpperCase()}</span>
+        <div className={`w-9 h-9 rounded-md bg-cuaderno-hoja ${c.bg} flex items-center justify-center flex-shrink-0`}>
+          <span className="text-cuaderno-tinta text-[13px] ">{tipo.slice(0, 3).toUpperCase()}</span>
         </div>
-        <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-full ${c.chip}`}>{tipo}</span>
+        <span className={`text-[13px] px-2 py-1 rounded-full ${c.chip}`}>{tipo}</span>
       </div>
-      <p className="text-xs font-bold text-slate-500 truncate" title={nombre}>{nombre}</p>
-      <p className="text-xl font-black text-slate-900 mt-0.5 tracking-tight">{fmt(monto)}</p>
-      <p className="text-[10px] text-slate-400 mt-1">{personas} {personas === 1 ? 'persona' : 'personas'}</p>
+      <p className="text-[14px] text-cuaderno-grafito truncate" title={nombre}>{nombre}</p>
+      <p className="text-[22px] text-cuaderno-tinta mt-0.5 "><Cifra valor={monto} escala="pesos" color="heredar" vacio="0" /></p>
+      <p className="text-[13px] text-cuaderno-grafito mt-1">{personas} {personas === 1 ? 'persona' : 'personas'}</p>
     </div>
   );
 }
@@ -2972,11 +2973,11 @@ function CabeceraReporte({ titulo, sub, onCSV, puedeCSV }) {
   return (
     <div className="flex items-end justify-between gap-4 flex-wrap">
       <div>
-        <h3 className="text-lg font-black text-slate-900 tracking-tight">{titulo}</h3>
-        <p className="text-xs text-slate-400 mt-0.5">{sub}</p>
+        <h3 className="text-[20px] text-cuaderno-tinta ">{titulo}</h3>
+        <p className="text-[14px] text-cuaderno-grafito mt-0.5">{sub}</p>
       </div>
       <button onClick={onCSV} disabled={!puedeCSV}
-        className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+        className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[14px] disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
         </svg>
@@ -3253,7 +3254,7 @@ function ReportesSection() {
 
   if (loading) return (
     <div className="flex items-center justify-center py-32">
-      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(124,58,237,0.15)", borderTopColor: "#7c3aed" }} />
+      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(31,43,69,0.15)", borderTopColor: "#1F2B45" }} />
     </div>
   );
 
@@ -3324,35 +3325,35 @@ function ReportesSection() {
     <div className="space-y-5">
 
       {/* Filtros globales */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4 flex flex-wrap items-end gap-3">
+      <div className="bg-cuaderno-hoja rounded-md border border-cuaderno-renglon px-5 py-4 flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-[140px]">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Empresa</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Empresa</p>
           <select className={inp} value={filtroEmpresa} onChange={e => setFiltroEmpresa(e.target.value)}>
             <option value="">Todas</option>
             {EMPRESAS.map(e => <option key={e}>{e}</option>)}
           </select>
         </div>
         <div className="flex-1 min-w-[120px]">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Área</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Área</p>
           <select className={inp} value={filtroArea} onChange={e => setFiltroArea(e.target.value)}>
             <option value="">Todas</option>
             {AREAS.map(a => <option key={a}>{a}</option>)}
           </select>
         </div>
         <div className="flex-1 min-w-[120px]">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Período</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Período</p>
           <select className={inp} value={periodoMeses} onChange={e => setPeriodoMeses(parseInt(e.target.value))}>
             {[3, 6, 9, 12].map(m => <option key={m} value={m}>Últimos {m} meses</option>)}
           </select>
         </div>
         <div className="flex gap-2 ml-auto">
           <button onClick={handleCSV}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-sm rounded-xl transition-colors">
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-hoja hover:bg-cuaderno-menta text-cuaderno-verde text-[16px] rounded-md transition-colors">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
             Excel
           </button>
           <button onClick={handlePDF}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm rounded-xl hover:opacity-90 transition-all shadow-sm">
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md hover:opacity-90 transition-all ">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
             PDF ejecutivo
           </button>
@@ -3360,13 +3361,13 @@ function ReportesSection() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="rounded-2xl overflow-hidden" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), 0 8px 24px rgba(124,58,237,0.04)" }}>
-        <div className="flex border-b border-slate-100 overflow-x-auto">
+      <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+        <div className="flex border-b border-cuaderno-renglon overflow-x-auto">
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
-              className={`flex-shrink-0 px-5 py-3.5 text-sm font-bold transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
-                  ? 'border-violet-600 text-violet-700 bg-violet-50/60'
-                  : 'border-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/80'
+              className={`flex-shrink-0 px-5 py-3.5 text-[16px] transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
                 }`}>{t.label}</button>
           ))}
         </div>
@@ -3380,27 +3381,27 @@ function ReportesSection() {
             <div className="space-y-6">
               {/* Row 1 — Dotación */}
               <div>
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Dotación actual</p>
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Dotación actual</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <KPICard label="Activos" valor={totalActivos} color="text-purple-700" bg="bg-purple-50" />
-                  <KPICard label="Inactivos" valor={totalInactivos} color="text-slate-600" bg="bg-slate-50" />
-                  <KPICard label="Finiquitados" valor={totalFiniquitados} color="text-rose-600" bg="bg-rose-50" />
-                  <KPICard label="Total registrados" valor={trabFilt.length} color="text-indigo-700" bg="bg-indigo-50" />
+                  <KPICard label="Activos" valor={totalActivos} color="text-cuaderno-tinta" bg="bg-cuaderno-papel" />
+                  <KPICard label="Inactivos" valor={totalInactivos} color="text-cuaderno-tinta" bg="bg-cuaderno-papel" />
+                  <KPICard label="Finiquitados" valor={totalFiniquitados} color="text-cuaderno-roja" bg="bg-cuaderno-rosa/60" />
+                  <KPICard label="Total registrados" valor={trabFilt.length} color="text-cuaderno-tinta" bg="bg-cuaderno-papel" />
                 </div>
               </div>
 
               {/* Row 2 — Nómina mes actual */}
               <div>
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">
+                <p className="text-[14px] text-cuaderno-grafito mb-3">
                   Nómina — {mesActual.label || '—'}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <KPICard label="Masa imponible" valor={fmtK(mesActual.masaImponible || 0)} color="text-purple-700" bg="bg-purple-50"
+                  <KPICard label="Masa imponible" valor={fmtK(mesActual.masaImponible || 0)} color="text-cuaderno-tinta" bg="bg-cuaderno-papel"
                     trend={trend(mesActual.masaImponible, mesAnterior.masaImponible)} />
-                  <KPICard label="Total cotizaciones" valor={fmtK(mesActual.totalCotiz || 0)} color="text-red-600" bg="bg-red-50" />
-                  <KPICard label="Líquido total" valor={fmtK(mesActual.totalLiquido || 0)} color="text-emerald-700" bg="bg-emerald-50"
+                  <KPICard label="Total cotizaciones" valor={fmtK(mesActual.totalCotiz || 0)} color="text-cuaderno-roja" bg="bg-cuaderno-rosa/60" />
+                  <KPICard label="Líquido total" valor={fmtK(mesActual.totalLiquido || 0)} color="text-cuaderno-verde" bg="bg-cuaderno-menta/60"
                     trend={trend(mesActual.totalLiquido, mesAnterior.totalLiquido)} />
-                  <KPICard label="Costo empresa" valor={fmtK(mesActual.costoEmp || 0)} color="text-indigo-700" bg="bg-indigo-50"
+                  <KPICard label="Costo empresa" valor={fmtK(mesActual.costoEmp || 0)} color="text-cuaderno-tinta" bg="bg-cuaderno-papel"
                     sub="incl. aportes empleador"
                     trend={trend(mesActual.costoEmp, mesAnterior.costoEmp)} />
                 </div>
@@ -3408,52 +3409,52 @@ function ReportesSection() {
 
               {/* Row 3 — Proyecciones */}
               <div>
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Proyección anual</p>
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Proyección anual</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <KPICard label="Costo laboral anual" valor={fmtK(proyAnual)} color="text-purple-800" bg="bg-purple-50"
+                  <KPICard label="Costo laboral anual" valor={fmtK(proyAnual)} color="text-cuaderno-tinta" bg="bg-cuaderno-papel"
                     sub={`basado en ${mesActual.label || '—'} × 12`} />
-                  <KPICard label="Costo por trabajador/mes" valor={totalActivos ? fmtK(Math.round((mesActual.costoEmp || 0) / totalActivos)) : '—'} color="text-indigo-700" bg="bg-indigo-50" />
-                  <KPICard label="Ratio cotiz./imponible" valor={mesActual.masaImponible ? `${Math.round((mesActual.totalCotiz || 0) / (mesActual.masaImponible) * 100)}%` : '—'} color="text-slate-700" bg="bg-slate-50" />
+                  <KPICard label="Costo por trabajador/mes" valor={totalActivos ? fmtK(Math.round((mesActual.costoEmp || 0) / totalActivos)) : '—'} color="text-cuaderno-tinta" bg="bg-cuaderno-papel" />
+                  <KPICard label="Ratio cotiz./imponible" valor={mesActual.masaImponible ? `${Math.round((mesActual.totalCotiz || 0) / (mesActual.masaImponible) * 100)}%` : '—'} color="text-cuaderno-tinta" bg="bg-cuaderno-papel" />
                 </div>
               </div>
 
               {/* Row 4 — Rotación y alertas */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-slate-50 rounded-2xl p-4">
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Tasa de rotación</p>
+                <div className="bg-cuaderno-papel rounded-md p-4">
+                  <p className="text-[14px] text-cuaderno-grafito mb-3">Tasa de rotación</p>
                   <div className="flex items-end gap-4">
                     <div>
-                      <p className={`text-4xl font-black ${rotacionActual > 5 ? 'text-red-500' : rotacionActual > 2 ? 'text-amber-500' : 'text-emerald-600'}`}>{rotacionActual}%</p>
-                      <p className="text-xs text-slate-400 mt-1">{mesActual.label || '—'} · Ref. saludable: &lt;2%/mes</p>
+                      <p className={`text-[32px] ${rotacionActual > 5 ? 'text-cuaderno-roja' : rotacionActual > 2 ? 'text-cuaderno-margen' : 'text-cuaderno-verde'}`}>{rotacionActual}%</p>
+                      <p className="text-[14px] text-cuaderno-grafito mt-1">{mesActual.label || '—'} · Ref. saludable: &lt;2%/mes</p>
                     </div>
-                    <LineaMini data={rotacionSerie} color={rotacionActual > 5 ? '#ef4444' : rotacionActual > 2 ? '#f59e0b' : '#10b981'} height={44} />
+                    <LineaMini data={rotacionSerie} color={rotacionActual > 5 ? '#A3302A' : rotacionActual > 2 ? '#C9665A' : '#2F6B4F'} height={44} />
                   </div>
                 </div>
-                <div className="bg-slate-50 rounded-2xl p-4">
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Alertas clave</p>
+                <div className="bg-cuaderno-papel rounded-md p-4">
+                  <p className="text-[14px] text-cuaderno-grafito mb-3">Alertas clave</p>
                   <div className="space-y-2">
                     {rotacionActual > 5 && (
-                      <div className="flex items-start gap-2 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-red-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-red-700 font-medium">Rotación alta ({rotacionActual}%). Revisar causales de salida.</span>
+                      <div className="flex items-start gap-2 text-[14px]">
+                        <span className="w-2 h-2 rounded-full bg-cuaderno-roja mt-0.5 flex-shrink-0" />
+                        <span className="text-cuaderno-roja ">Rotación alta ({rotacionActual}%). Revisar causales de salida.</span>
                       </div>
                     )}
                     {(mesActual.costoEmp || 0) > (mesAnterior.costoEmp || 0) * 1.1 && (
-                      <div className="flex items-start gap-2 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-amber-400 mt-0.5 flex-shrink-0" />
-                        <span className="text-amber-700 font-medium">Costo laboral creció más de un 10% vs. mes anterior.</span>
+                      <div className="flex items-start gap-2 text-[14px]">
+                        <span className="w-2 h-2 rounded-full bg-cuaderno-durazno mt-0.5 flex-shrink-0" />
+                        <span className="text-cuaderno-margen ">Costo laboral creció más de un 10% vs. mes anterior.</span>
                       </div>
                     )}
                     {totalActivos > 0 && (
-                      <div className="flex items-start gap-2 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-emerald-700 font-medium">{totalActivos} trabajadores activos. {totalInactivos > 0 ? `${totalInactivos} inactivos.` : ''}</span>
+                      <div className="flex items-start gap-2 text-[14px]">
+                        <span className="w-2 h-2 rounded-full bg-cuaderno-verde mt-0.5 flex-shrink-0" />
+                        <span className="text-cuaderno-verde ">{totalActivos} trabajadores activos. {totalInactivos > 0 ? `${totalInactivos} inactivos.` : ''}</span>
                       </div>
                     )}
                     {mesActual.dotacion === 0 && (
-                      <div className="flex items-start gap-2 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-slate-400 mt-0.5 flex-shrink-0" />
-                        <span className="text-slate-500 font-medium">Sin liquidaciones registradas para {mesActual.label}.</span>
+                      <div className="flex items-start gap-2 text-[14px]">
+                        <span className="w-2 h-2 rounded-full bg-cuaderno-separador mt-0.5 flex-shrink-0" />
+                        <span className="text-cuaderno-grafito ">Sin liquidaciones registradas para {mesActual.label}.</span>
                       </div>
                     )}
                   </div>
@@ -3467,7 +3468,7 @@ function ReportesSection() {
           ════════════════════════════════════ */}
           {tabInner === 'nomina' && (
             <div className="space-y-5">
-              <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Evolución masa salarial — últimos {periodoMeses} meses</p>
+              <p className="text-[14px] text-cuaderno-grafito ">Evolución masa salarial — últimos {periodoMeses} meses</p>
 
               {/* Barras horizontales por mes */}
               <div>
@@ -3476,14 +3477,14 @@ function ReportesSection() {
                   const esActual = i === dataPorMes.length - 1;
                   return (
                     <div key={m.label} className={`flex items-center gap-3 mb-2 ${esActual ? 'opacity-100' : 'opacity-80'}`}>
-                      <span className="text-xs font-bold text-slate-500 w-24 text-right flex-shrink-0">{m.label}</span>
-                      <div className="flex-1 h-7 bg-slate-100 rounded-lg overflow-hidden relative">
-                        <div className={`h-full rounded-lg transition-all duration-500 flex items-center justify-end pr-2 ${esActual ? 'bg-gradient-to-r from-purple-500 to-indigo-500' : 'bg-gradient-to-r from-purple-300 to-indigo-300'}`}
+                      <span className="text-[14px] text-cuaderno-grafito w-24 text-right flex-shrink-0">{m.label}</span>
+                      <div className="flex-1 h-7 bg-cuaderno-papel rounded-md overflow-hidden relative">
+                        <div className={`h-full rounded-md transition-all duration-500 flex items-center justify-end pr-2 ${esActual ? 'bg-cuaderno-hoja ' : 'bg-cuaderno-hoja '}`}
                           style={{ width: `${Math.max((m.masaImponible / maxMasa) * 100, 3)}%` }}>
                         </div>
                       </div>
-                      <span className="text-xs font-black text-slate-700 w-20 flex-shrink-0">{fmtK(m.masaImponible)}</span>
-                      <span className={`text-xs font-bold w-14 flex-shrink-0 ${m.costoEmp > (dataPorMes[i - 1]?.costoEmp || 0) ? 'text-rose-500' : 'text-emerald-500'}`}>
+                      <span className="text-[14px] text-cuaderno-tinta w-20 flex-shrink-0">{fmtK(m.masaImponible)}</span>
+                      <span className={`text-[14px] w-14 flex-shrink-0 ${m.costoEmp > (dataPorMes[i - 1]?.costoEmp || 0) ? 'text-cuaderno-roja' : 'text-cuaderno-verde'}`}>
                         {i > 0 ? (m.masaImponible > (dataPorMes[i - 1]?.masaImponible || 0) ? '▲' : '▼') : ''} {i > 0 && dataPorMes[i - 1]?.masaImponible ? `${Math.abs(Math.round(((m.masaImponible - (dataPorMes[i - 1]?.masaImponible || 0)) / (dataPorMes[i - 1]?.masaImponible || 1)) * 100))}%` : ''}
                       </span>
                     </div>
@@ -3492,37 +3493,37 @@ function ReportesSection() {
               </div>
 
               {/* Tabla detalle */}
-              <div className="overflow-x-auto rounded-xl border border-slate-100">
-                <table className="w-full min-w-[700px] text-sm">
+              <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+                <table className="w-full min-w-[700px] text-[16px]">
                   <thead>
-                    <tr style={{ background: "#1e1b4b" }}>
+                    <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                       {['Mes', 'Dotación', 'Liquidaciones', 'Masa imp.', 'No imp.', 'Cotizaciones', 'Líquido', 'Costo empresa'].map(h => (
-                        <th key={h} className="px-3 py-2.5 text-left text-[10px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                        <th key={h} className="px-3 py-2.5 text-left text-[13px] text-cuaderno-grafito ">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-50">
+                  <tbody className="divide-y divide-cuaderno-renglon">
                     {dataPorMes.map((m, i) => (
-                      <tr key={m.label} className={`${i === dataPorMes.length - 1 ? 'bg-purple-50/40' : ''} hover:bg-slate-50 transition-colors`}>
-                        <td className="px-3 py-2.5 font-bold text-slate-700">{m.label}</td>
-                        <td className="px-3 py-2.5 text-center text-slate-600">{m.dotacion}</td>
-                        <td className="px-3 py-2.5 text-center text-slate-600">{m.liquidaciones}</td>
-                        <td className="px-3 py-2.5 font-bold text-purple-700">{fmtK(m.masaImponible)}</td>
-                        <td className="px-3 py-2.5 text-slate-500">{fmtK(m.masaNoImp)}</td>
-                        <td className="px-3 py-2.5 text-red-400">{fmtK(m.totalCotiz)}</td>
-                        <td className="px-3 py-2.5 font-bold text-emerald-600">{fmtK(m.totalLiquido)}</td>
-                        <td className="px-3 py-2.5 font-black text-indigo-700">{fmtK(m.costoEmp)}</td>
+                      <tr key={m.label} className={`${i === dataPorMes.length - 1 ? 'bg-cuaderno-papel' : ''} hover:bg-cuaderno-papel transition-colors`}>
+                        <td className="px-3 py-2.5 text-cuaderno-tinta">{m.label}</td>
+                        <td className="px-3 py-2.5 text-center text-cuaderno-tinta">{m.dotacion}</td>
+                        <td className="px-3 py-2.5 text-center text-cuaderno-tinta">{m.liquidaciones}</td>
+                        <td className="px-3 py-2.5 text-cuaderno-tinta">{fmtK(m.masaImponible)}</td>
+                        <td className="px-3 py-2.5 text-cuaderno-grafito">{fmtK(m.masaNoImp)}</td>
+                        <td className="px-3 py-2.5 text-cuaderno-roja">{fmtK(m.totalCotiz)}</td>
+                        <td className="px-3 py-2.5 text-cuaderno-verde">{fmtK(m.totalLiquido)}</td>
+                        <td className="px-3 py-2.5 text-cuaderno-tinta">{fmtK(m.costoEmp)}</td>
                       </tr>
                     ))}
                   </tbody>
                   <tfoot>
-                    <tr style={{ background: "#1e1b4b" }}>
-                      <td className="px-3 py-2.5 font-black text-white text-xs" colSpan={3}>PROYECCIÓN ANUAL</td>
-                      <td className="px-3 py-2.5 font-black text-purple-300">{fmtK(proyAnual / 12 * 12)}</td>
+                    <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
+                      <td className="px-3 py-2.5 text-cuaderno-tinta text-[14px]" colSpan={3}>PROYECCIÓN ANUAL</td>
+                      <td className="px-3 py-2.5 text-cuaderno-tinta">{fmtK(proyAnual / 12 * 12)}</td>
                       <td />
                       <td />
                       <td />
-                      <td className="px-3 py-2.5 font-black text-indigo-300">{fmtK(proyAnual)}</td>
+                      <td className="px-3 py-2.5 text-cuaderno-tinta">{fmtK(proyAnual)}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -3537,29 +3538,29 @@ function ReportesSection() {
               REPORTES OPERATIVOS
           ════════════════════════════════════ */}
           {['leyes', 'vencimientos', 'ausentismo', 'finiq'].includes(tabInner) && (
-            <div className="mb-5 flex flex-wrap items-end gap-3 pb-4 border-b border-slate-100">
+            <div className="mb-5 flex flex-wrap items-end gap-3 pb-4 border-b border-cuaderno-renglon">
               {tabInner !== 'vencimientos' ? (
                 <>
                   <div>
-                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mes</label>
+                    <label className="text-[13px] text-cuaderno-grafito">Mes</label>
                     <select value={repMes} onChange={e => setRepMes(e.target.value)} className={inp + ' mt-1'}>
                       {MESES.map((m, i) => <option key={m} value={String(i + 1).padStart(2, '0')}>{m}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Año</label>
+                    <label className="text-[13px] text-cuaderno-grafito">Año</label>
                     <input value={repAnio} onChange={e => setRepAnio(e.target.value)} className={inp + ' mt-1 w-24'} />
                   </div>
                 </>
               ) : (
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Ventana</label>
+                  <label className="text-[13px] text-cuaderno-grafito">Ventana</label>
                   <select value={mesesVenc} onChange={e => setMesesVenc(Number(e.target.value))} className={inp + ' mt-1'}>
                     {[1, 2, 3, 6, 12].map(n => <option key={n} value={n}>Próximos {n} {n === 1 ? 'mes' : 'meses'}</option>)}
                   </select>
                 </div>
               )}
-              <p className="text-[11px] text-slate-400 ml-auto max-w-sm leading-snug">
+              <p className="text-[14px] text-cuaderno-grafito ml-auto max-w-sm leading-snug">
                 Los filtros de empresa y área de arriba también se aplican. Lo que ves es lo que se descarga.
               </p>
             </div>
@@ -3583,29 +3584,29 @@ function ReportesSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
                   {/* Dónde se va la plata: la pregunta de una línea que hoy
                       había que responder sumando doce columnas a mano. */}
-                  <div className="lg:col-span-2 rounded-2xl bg-white border border-slate-200/70 p-5"
-                    style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Distribución</p>
+                  <div className="lg:col-span-2 rounded-md bg-cuaderno-hoja border border-cuaderno-renglon p-5"
+                    style={{ boxShadow: 'none' }}>
+                    <p className="text-[13px] text-cuaderno-grafito mb-4">Distribución</p>
                     <div className="flex items-center gap-5">
                       <DonutChart size={120} thickness={20} segments={[
-                        { label: 'AFP + SIS', value: totalLeyes.afpM + totalLeyes.sisEmp, color: '#7c3aed' },
-                        { label: 'Salud',     value: totalLeyes.salM,  color: '#0284c7' },
-                        { label: 'AFC',       value: totalLeyes.cesM + totalLeyes.cesEmp, color: '#f59e0b' },
-                        { label: 'Mutual',    value: totalLeyes.mutual, color: '#10b981' },
-                        { label: 'Impuesto',  value: totalLeyes.iut,    color: '#f43f5e' },
+                        { label: 'AFP + SIS', value: totalLeyes.afpM + totalLeyes.sisEmp, color: '#1F2B45' },
+                        { label: 'Salud',     value: totalLeyes.salM,  color: '#1F2B45' },
+                        { label: 'AFC',       value: totalLeyes.cesM + totalLeyes.cesEmp, color: '#C9665A' },
+                        { label: 'Mutual',    value: totalLeyes.mutual, color: '#2F6B4F' },
+                        { label: 'Impuesto',  value: totalLeyes.iut,    color: '#A3302A' },
                       ]} />
                       <div className="space-y-1.5 min-w-0">
                         {[
-                          ['AFP + SIS', totalLeyes.afpM + totalLeyes.sisEmp, '#7c3aed'],
-                          ['Salud',     totalLeyes.salM,  '#0284c7'],
-                          ['AFC',       totalLeyes.cesM + totalLeyes.cesEmp, '#f59e0b'],
-                          ['Mutual',    totalLeyes.mutual, '#10b981'],
-                          ['Impuesto',  totalLeyes.iut,    '#f43f5e'],
+                          ['AFP + SIS', totalLeyes.afpM + totalLeyes.sisEmp, '#1F2B45'],
+                          ['Salud',     totalLeyes.salM,  '#1F2B45'],
+                          ['AFC',       totalLeyes.cesM + totalLeyes.cesEmp, '#C9665A'],
+                          ['Mutual',    totalLeyes.mutual, '#2F6B4F'],
+                          ['Impuesto',  totalLeyes.iut,    '#A3302A'],
                         ].filter(([, v]) => v > 0).map(([l, v, c]) => (
                           <div key={l} className="flex items-center gap-2">
                             <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: c }} />
-                            <span className="text-[11px] text-slate-500 flex-1">{l}</span>
-                            <span className="text-[11px] font-black text-slate-700">{fmtK(v)}</span>
+                            <span className="text-[14px] text-cuaderno-grafito flex-1">{l}</span>
+                            <span className="text-[14px] text-cuaderno-tinta">{fmtK(v)}</span>
                           </div>
                         ))}
                       </div>
@@ -3615,30 +3616,30 @@ function ReportesSection() {
                   {/* Dos bolsillos distintos, separados: lo que se le descuenta
                       al trabajador y lo que sale del bolsillo de la empresa. */}
                   <div className="lg:col-span-3 grid grid-cols-2 gap-4">
-                    <div className="rounded-2xl p-5" style={{ background: 'linear-gradient(135deg,#faf5ff,#f5f3ff)', border: '1px solid rgba(124,58,237,0.15)' }}>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-violet-500">Descuento al trabajador</p>
-                      <p className="text-2xl font-black text-violet-900 mt-1 tracking-tight">
-                        {fmt(totalLeyes.afpM + totalLeyes.salM + totalLeyes.cesM)}
+                    <div className="rounded-md p-5" style={{ background: '#F5F8EF', border: '1px solid rgba(31,43,69,0.15)' }}>
+                      <p className="text-[13px] text-cuaderno-tinta">Descuento al trabajador</p>
+                      <p className="text-[24px] text-cuaderno-tinta mt-1 ">
+                        <Cifra valor={totalLeyes.afpM + totalLeyes.salM + totalLeyes.cesM} escala="pesos" color="heredar" vacio="0" />
                       </p>
-                      <p className="text-[11px] text-violet-600/70 mt-0.5">AFP, salud y cesantía</p>
+                      <p className="text-[14px] text-cuaderno-tinta/70 mt-0.5">AFP, salud y cesantía</p>
                     </div>
-                    <div className="rounded-2xl p-5" style={{ background: 'linear-gradient(135deg,#ecfdf5,#f0fdfa)', border: '1px solid rgba(16,185,129,0.18)' }}>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Costo de la empresa</p>
-                      <p className="text-2xl font-black text-emerald-900 mt-1 tracking-tight">
-                        {fmt(totalLeyes.sisEmp + totalLeyes.cesEmp + totalLeyes.mutual)}
+                    <div className="rounded-md p-5" style={{ background: '#F5F8EF', border: '1px solid rgba(47,107,79,0.18)' }}>
+                      <p className="text-[13px] text-cuaderno-verde">Costo de la empresa</p>
+                      <p className="text-[24px] text-cuaderno-verde mt-1 ">
+                        <Cifra valor={totalLeyes.sisEmp + totalLeyes.cesEmp + totalLeyes.mutual} escala="pesos" color="heredar" vacio="0" />
                       </p>
-                      <p className="text-[11px] text-emerald-700/70 mt-0.5">SIS, AFC empleador y mutual</p>
+                      <p className="text-[14px] text-cuaderno-verde/70 mt-0.5">SIS, AFC empleador y mutual</p>
                     </div>
-                    <div className="col-span-2 rounded-2xl bg-white border border-slate-200/70 px-5 py-4"
-                      style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+                    <div className="col-span-2 rounded-md bg-cuaderno-hoja border border-cuaderno-renglon px-5 py-4"
+                      style={{ boxShadow: 'none' }}>
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Masa imponible</p>
-                          <p className="text-xl font-black text-slate-900 mt-0.5">{fmt(totalLeyes.imponible)}</p>
+                          <p className="text-[13px] text-cuaderno-grafito">Masa imponible</p>
+                          <p className="text-[22px] text-cuaderno-tinta mt-0.5"><Cifra valor={totalLeyes.imponible} escala="pesos" color="heredar" vacio="0" /></p>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Carga total</p>
-                          <p className="text-xl font-black text-slate-700 mt-0.5">
+                          <p className="text-[13px] text-cuaderno-grafito">Carga total</p>
+                          <p className="text-[22px] text-cuaderno-tinta mt-0.5">
                             {totalLeyes.imponible ? Math.round(((totalLeyes.afpM + totalLeyes.salM + totalLeyes.cesM + totalLeyes.sisEmp + totalLeyes.cesEmp + totalLeyes.mutual) / totalLeyes.imponible) * 100) : 0}%
                           </p>
                         </div>
@@ -3650,7 +3651,7 @@ function ReportesSection() {
 
               {filasLeyes.length > 0 && (
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Montos a pagar por institución</p>
+                  <p className="text-[13px] text-cuaderno-grafito mb-3">Montos a pagar por institución</p>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     {porInstitucion.filter(x => x.monto > 0).map(x => (
                       <CardInstitucion key={x.tipo + x.nombre} {...x} fmt={fmt} />
@@ -3661,10 +3662,10 @@ function ReportesSection() {
 
               <TablaReporte
                 grupos={filasLeyes.length ? [
-                  { span: 5, label: 'Trabajador',           color: '#64748b', bg: '#f8fafc' },
-                  { span: 3, label: 'Descuento al trabajador', color: '#7c3aed', bg: '#faf5ff' },
-                  { span: 3, label: 'Costo de la empresa',  color: '#059669', bg: '#ecfdf5' },
-                  { span: 1, label: 'SII',                  color: '#e11d48', bg: '#fff1f2' },
+                  { span: 5, label: 'Trabajador',           color: '#5F635B', bg: '#C9D6E6' },
+                  { span: 3, label: 'Descuento al trabajador', color: '#1F2B45', bg: '#DCD6F0' },
+                  { span: 3, label: 'Costo de la empresa',  color: '#2F6B4F', bg: '#CFE8D5' },
+                  { span: 1, label: 'SII',                  color: '#A3302A', bg: '#F5CFCB' },
                 ] : null}
                 cols={[
                   { h: 'Nombre', align: 'left' }, { h: 'RUT', tenue: true }, { h: 'AFP', tenue: true },
@@ -3709,14 +3710,14 @@ function ReportesSection() {
 
                 <div className="grid grid-cols-3 gap-4">
                   {[
-                    ['Vencidos sin cerrar', vencidos.length, '#e11d48', '#fff1f2', 'Su plazo ya pasó y siguen vigentes'],
-                    ['Vencen en 30 días',   urgentes.length, '#f59e0b', '#fffbeb', 'Hay que decidir renovar o finiquitar'],
-                    ['Pasan a indefinido',  indef.length,    '#7c3aed', '#faf5ff', 'Art. 159 N°4 — segunda renovación'],
+                    ['Vencidos sin cerrar', vencidos.length, '#A3302A', '#F5CFCB', 'Su plazo ya pasó y siguen vigentes'],
+                    ['Vencen en 30 días',   urgentes.length, '#C9665A', '#F7DCC4', 'Hay que decidir renovar o finiquitar'],
+                    ['Pasan a indefinido',  indef.length,    '#1F2B45', '#DCD6F0', 'Art. 159 N°4 — segunda renovación'],
                   ].map(([label, valor, color, bg, nota]) => (
-                    <div key={label} className="rounded-2xl p-5" style={{ background: bg, border: `1px solid ${color}22` }}>
-                      <p className="text-[10px] font-black uppercase tracking-widest" style={{ color }}>{label}</p>
-                      <p className="text-3xl font-black mt-1 tracking-tight" style={{ color: valor > 0 ? color : '#cbd5e1' }}>{valor}</p>
-                      <p className="text-[11px] text-slate-500 mt-1 leading-snug">{nota}</p>
+                    <div key={label} className="rounded-md p-5" style={{ background: bg, border: `1px solid ${color}22` }}>
+                      <p className="text-[13px] " style={{ color }}>{label}</p>
+                      <p className="text-[28px] mt-1 " style={{ color: valor > 0 ? color : '#1F2B45' }}>{valor}</p>
+                      <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">{nota}</p>
                     </div>
                   ))}
                 </div>
@@ -3772,32 +3773,32 @@ function ReportesSection() {
                   <>
                     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
                       {[
-                        ['Sin goce',      tot.sinGoce, '#e11d48', 'descuentan'],
-                        ['Injustificadas', tot.inj,    '#f97316', 'descuentan'],
-                        ['Con goce',      tot.conGoce, '#0284c7', 'no descuentan'],
-                        ['Licencia',      tot.lic,     '#7c3aed', 'las paga la isapre'],
-                        ['Horas extra',   tot.he,      '#059669', fmt(tot.monto)],
+                        ['Sin goce',      tot.sinGoce, '#A3302A', 'descuentan'],
+                        ['Injustificadas', tot.inj,    '#C9665A', 'descuentan'],
+                        ['Con goce',      tot.conGoce, '#1F2B45', 'no descuentan'],
+                        ['Licencia',      tot.lic,     '#1F2B45', 'las paga la isapre'],
+                        ['Horas extra',   tot.he,      '#2F6B4F', fmt(tot.monto)],
                       ].map(([l, v, c, nota]) => (
-                        <div key={l} className="rounded-2xl bg-white border border-slate-200/70 p-4"
-                          style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+                        <div key={l} className="rounded-md bg-cuaderno-hoja border border-cuaderno-renglon p-4"
+                          style={{ boxShadow: 'none' }}>
                           <div className="w-1.5 h-1.5 rounded-full mb-2" style={{ background: c }} />
-                          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{l}</p>
-                          <p className="text-2xl font-black mt-0.5 tracking-tight" style={{ color: v > 0 ? c : '#cbd5e1' }}>{v}</p>
-                          <p className="text-[10px] text-slate-400 mt-0.5">{nota}</p>
+                          <p className="text-[13px] text-cuaderno-grafito">{l}</p>
+                          <p className="text-[24px] mt-0.5 " style={{ color: v > 0 ? c : '#C9D6E6' }}>{v}</p>
+                          <p className="text-[13px] text-cuaderno-grafito mt-0.5">{nota}</p>
                         </div>
                       ))}
                     </div>
 
                     {porArea.length > 0 && (
-                      <div className="rounded-2xl bg-white border border-slate-200/70 p-5"
-                        style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">
+                      <div className="rounded-md bg-cuaderno-hoja border border-cuaderno-renglon p-5"
+                        style={{ boxShadow: 'none' }}>
+                        <p className="text-[13px] text-cuaderno-grafito mb-4">
                           Días no trabajados por área
                         </p>
                         <div className="space-y-3">
                           {porArea.map(a => (
                             <BarraH key={a.area} label={a.area} sub={`${a.personas} ${a.personas === 1 ? 'persona' : 'personas'}`}
-                              value={a.dias} max={maxArea} color="#7c3aed"
+                              value={a.dias} max={maxArea} color="#1F2B45"
                               formatValue={(v) => `${v} días`} />
                           ))}
                         </div>
@@ -3808,10 +3809,10 @@ function ReportesSection() {
 
                 <TablaReporte
                   grupos={filasAusentismo.length ? [
-                    { span: 3, label: 'Trabajador',      color: '#64748b', bg: '#f8fafc' },
-                    { span: 2, label: 'Descuentan',      color: '#e11d48', bg: '#fff1f2' },
-                    { span: 2, label: 'No descuentan',   color: '#0284c7', bg: '#f0f9ff' },
-                    { span: 2, label: 'Horas extra',     color: '#059669', bg: '#ecfdf5' },
+                    { span: 3, label: 'Trabajador',      color: '#5F635B', bg: '#C9D6E6' },
+                    { span: 2, label: 'Descuentan',      color: '#A3302A', bg: '#F5CFCB' },
+                    { span: 2, label: 'No descuentan',   color: '#1F2B45', bg: '#C9D6E6' },
+                    { span: 2, label: 'Horas extra',     color: '#2F6B4F', bg: '#CFE8D5' },
                   ] : null}
                   cols={[
                     { h: 'Nombre', align: 'left' }, { h: 'Área', tenue: true }, { h: 'Días trab.', destacar: true },
@@ -3852,16 +3853,16 @@ function ReportesSection() {
               {filasFiniq.length > 0 && (
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   {[
-                    ['Salidas',             filasFiniq.length, '#7c3aed'],
-                    ['Indemnización años',  fmtK(filasFiniq.reduce((s, x) => s + (x.calc?.indemMonto || 0) + (x.calc?.indemObraMonto || 0), 0)), '#e11d48'],
-                    ['Feriado',             fmtK(filasFiniq.reduce((s, x) => s + (x.calc?.totalFeriado || 0), 0)), '#0284c7'],
-                    ['Total del período',   fmtK(totalFiniq), '#059669'],
+                    ['Salidas',             filasFiniq.length, '#1F2B45'],
+                    ['Indemnización años',  fmtK(filasFiniq.reduce((s, x) => s + (x.calc?.indemMonto || 0) + (x.calc?.indemObraMonto || 0), 0)), '#A3302A'],
+                    ['Feriado',             fmtK(filasFiniq.reduce((s, x) => s + (x.calc?.totalFeriado || 0), 0)), '#1F2B45'],
+                    ['Total del período',   fmtK(totalFiniq), '#2F6B4F'],
                   ].map(([l, v, c]) => (
-                    <div key={l} className="rounded-2xl bg-white border border-slate-200/70 p-4"
-                      style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+                    <div key={l} className="rounded-md bg-cuaderno-hoja border border-cuaderno-renglon p-4"
+                      style={{ boxShadow: 'none' }}>
                       <div className="w-1.5 h-1.5 rounded-full mb-2" style={{ background: c }} />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{l}</p>
-                      <p className="text-xl font-black mt-0.5 tracking-tight" style={{ color: c }}>{v}</p>
+                      <p className="text-[13px] text-cuaderno-grafito">{l}</p>
+                      <p className="text-[22px] mt-0.5 " style={{ color: c }}>{v}</p>
                     </div>
                   ))}
                 </div>
@@ -3888,56 +3889,56 @@ function ReportesSection() {
 
           {tabInner === 'rotacion' && (
             <div className="space-y-5">
-              <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Análisis de rotación — últimos {periodoMeses} meses</p>
+              <p className="text-[14px] text-cuaderno-grafito ">Análisis de rotación — últimos {periodoMeses} meses</p>
 
               {/* Serie rotación */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <KPICard label="Rotación mes actual" valor={`${rotacionActual}%`}
-                  color={rotacionActual > 5 ? 'text-red-600' : rotacionActual > 2 ? 'text-amber-600' : 'text-emerald-600'}
-                  bg={rotacionActual > 5 ? 'bg-red-50' : rotacionActual > 2 ? 'bg-amber-50' : 'bg-emerald-50'}
+                  color={rotacionActual > 5 ? 'text-cuaderno-roja' : rotacionActual > 2 ? 'text-cuaderno-margen' : 'text-cuaderno-verde'}
+                  bg={rotacionActual > 5 ? 'bg-cuaderno-rosa/60' : rotacionActual > 2 ? 'bg-cuaderno-durazno/60' : 'bg-cuaderno-menta/60'}
                   sub="(ingresos+egresos)/2/dotación" />
-                <KPICard label="Ingresos en período" valor={dataPorMes.reduce((s, m) => s + m.ingresos, 0)} color="text-emerald-700" bg="bg-emerald-50" />
-                <KPICard label="Egresos en período" valor={dataPorMes.reduce((s, m) => s + m.egresos, 0)} color="text-rose-600" bg="bg-rose-50" />
+                <KPICard label="Ingresos en período" valor={dataPorMes.reduce((s, m) => s + m.ingresos, 0)} color="text-cuaderno-verde" bg="bg-cuaderno-menta/60" />
+                <KPICard label="Egresos en período" valor={dataPorMes.reduce((s, m) => s + m.egresos, 0)} color="text-cuaderno-roja" bg="bg-cuaderno-rosa/60" />
               </div>
 
               {/* Gráfica ingr/egr por mes */}
-              <div className="bg-slate-50 rounded-2xl p-4">
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Ingresos vs. Egresos por mes</p>
+              <div className="bg-cuaderno-papel rounded-md p-4">
+                <p className="text-[14px] text-cuaderno-grafito mb-4">Ingresos vs. Egresos por mes</p>
                 {dataPorMes.map((m, i) => (
                   <div key={m.label} className="flex items-center gap-3 mb-2.5">
-                    <span className="text-xs font-bold text-slate-500 w-24 text-right flex-shrink-0">{m.label}</span>
+                    <span className="text-[14px] text-cuaderno-grafito w-24 text-right flex-shrink-0">{m.label}</span>
                     <div className="flex-1 flex gap-1 items-center">
                       {m.ingresos > 0 && (
-                        <div className="bg-emerald-400 rounded-l-full h-5 flex items-center justify-end pr-1.5 transition-all"
+                        <div className="bg-cuaderno-menta rounded-l-full h-5 flex items-center justify-end pr-1.5 transition-all"
                           style={{ width: `${Math.max(m.ingresos * 24, 8)}px`, minWidth: '8px' }}>
-                          <span className="text-[10px] text-white font-black">{m.ingresos}</span>
+                          <span className="text-[13px] text-cuaderno-tinta ">{m.ingresos}</span>
                         </div>
                       )}
                       {m.egresos > 0 && (
-                        <div className="bg-rose-400 rounded-r-full h-5 flex items-center justify-start pl-1.5 transition-all"
+                        <div className="bg-cuaderno-rosa rounded-r-full h-5 flex items-center justify-start pl-1.5 transition-all"
                           style={{ width: `${Math.max(m.egresos * 24, 8)}px`, minWidth: '8px' }}>
-                          <span className="text-[10px] text-white font-black">{m.egresos}</span>
+                          <span className="text-[13px] text-cuaderno-tinta ">{m.egresos}</span>
                         </div>
                       )}
                       {m.ingresos === 0 && m.egresos === 0 && (
-                        <span className="text-xs text-slate-300 font-medium">Sin movimientos</span>
+                        <span className="text-[14px] text-cuaderno-columna ">Sin movimientos</span>
                       )}
                     </div>
-                    <span className={`text-xs font-black w-10 flex-shrink-0 ${rotacionSerie[i] > 5 ? 'text-red-500' : rotacionSerie[i] > 2 ? 'text-amber-500' : 'text-emerald-500'}`}>
+                    <span className={`text-[14px] w-10 flex-shrink-0 ${rotacionSerie[i] > 5 ? 'text-cuaderno-roja' : rotacionSerie[i] > 2 ? 'text-cuaderno-margen' : 'text-cuaderno-verde'}`}>
                       {rotacionSerie[i]}%
                     </span>
                   </div>
                 ))}
-                <div className="flex gap-4 mt-3 text-xs font-bold text-slate-500">
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />Ingresos</span>
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />Egresos</span>
+                <div className="flex gap-4 mt-3 text-[14px] text-cuaderno-grafito">
+                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-cuaderno-menta inline-block" />Ingresos</span>
+                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-cuaderno-rosa inline-block" />Egresos</span>
                 </div>
               </div>
 
               {/* Causales de finiquito */}
               {finiquitos.filter(f => idsTrab.has(f.trabajadorId)).length > 0 && (
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Causales de término</p>
+                  <p className="text-[14px] text-cuaderno-grafito mb-3">Causales de término</p>
                   <div className="space-y-2">
                     {Object.entries(
                       finiquitos.filter(f => idsTrab.has(f.trabajadorId)).reduce((acc, f) => {
@@ -3960,13 +3961,13 @@ function ReportesSection() {
           ════════════════════════════════════ */}
           {tabInner === 'costos' && (
             <div className="space-y-5">
-              <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Distribución costo laboral — {mesActual.label || '—'}</p>
+              <p className="text-[14px] text-cuaderno-grafito ">Distribución costo laboral — {mesActual.label || '—'}</p>
 
               {/* Por empresa */}
               <div>
-                <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-3">Por empresa</p>
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Por empresa</p>
                 {costoEmpresa.length === 0
-                  ? <p className="text-sm text-slate-400 text-center py-6">Sin datos de liquidaciones para este período</p>
+                  ? <p className="text-[16px] text-cuaderno-grafito text-center py-6">Sin datos de liquidaciones para este período</p>
                   : costoEmpresa.map(e => (
                     <BarraH key={e.empresa} label={e.empresa} sub={`${e.trabajadores} trab.`}
                       valor={e.costo} max={maxCosto} fmt={fmtK} />
@@ -3975,9 +3976,9 @@ function ReportesSection() {
 
               {/* Por área */}
               <div>
-                <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-3">Sueldo promedio por área</p>
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Sueldo promedio por área</p>
                 {promedioArea.length === 0
-                  ? <p className="text-sm text-slate-400 text-center py-6">Sin datos</p>
+                  ? <p className="text-[16px] text-cuaderno-grafito text-center py-6">Sin datos</p>
                   : promedioArea.map(a => (
                     <BarraH key={a.area} label={a.area} sub={`${a.count} trab.`}
                       valor={a.promedio} max={maxPromedio} fmt={fmt}
@@ -3986,25 +3987,25 @@ function ReportesSection() {
               </div>
 
               {/* Desglose costo empresa */}
-              <div className="bg-slate-50 rounded-2xl p-4">
-                <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-3">Composición costo total empleador</p>
+              <div className="bg-cuaderno-papel rounded-md p-4">
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Composición costo total empleador</p>
                 <div className="space-y-2">
                   {[
-                    ['Masa imponible (sueldos)', mesActual.masaImponible || 0, '#7c3aed'],
-                    ['Masa no imponible (beneficios)', mesActual.masaNoImp || 0, '#a78bfa'],
-                    ['Cotizaciones empleador', (mesActual.costoEmp || 0) - (mesActual.masaImponible || 0), '#ef4444'],
+                    ['Masa imponible (sueldos)', mesActual.masaImponible || 0, '#1F2B45'],
+                    ['Masa no imponible (beneficios)', mesActual.masaNoImp || 0, '#1F2B45'],
+                    ['Cotizaciones empleador', (mesActual.costoEmp || 0) - (mesActual.masaImponible || 0), '#A3302A'],
                   ].map(([l, v, c]) => (
                     <div key={l} className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: c }} />
-                        <span className="text-sm font-medium text-slate-600">{l}</span>
+                        <span className="text-[16px] text-cuaderno-tinta">{l}</span>
                       </div>
-                      <span className="text-sm font-black text-slate-800">{fmtK(v)}</span>
+                      <span className="text-[16px] text-cuaderno-tinta">{fmtK(v)}</span>
                     </div>
                   ))}
-                  <div className="border-t border-slate-200 pt-2 flex items-center justify-between">
-                    <span className="text-sm font-black text-slate-800">Total costo empresa</span>
-                    <span className="text-sm font-black text-indigo-700">{fmtK(mesActual.costoEmp || 0)}</span>
+                  <div className="border-t border-cuaderno-renglon pt-2 flex items-center justify-between">
+                    <span className="text-[16px] text-cuaderno-tinta">Total costo empresa</span>
+                    <span className="text-[16px] text-cuaderno-tinta">{fmtK(mesActual.costoEmp || 0)}</span>
                   </div>
                 </div>
               </div>
@@ -4016,22 +4017,22 @@ function ReportesSection() {
           ════════════════════════════════════ */}
           {tabInner === 'headcount' && (
             <div className="space-y-5">
-              <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Evolución dotación — últimos {periodoMeses} meses</p>
+              <p className="text-[14px] text-cuaderno-grafito ">Evolución dotación — últimos {periodoMeses} meses</p>
 
               {/* Sparkline dotación */}
-              <div className="bg-slate-50 rounded-2xl p-4">
+              <div className="bg-cuaderno-papel rounded-md p-4">
                 <div className="flex items-end justify-between mb-2">
                   <div>
-                    <p className="text-3xl font-black text-purple-700">{totalActivos}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Activos hoy</p>
+                    <p className="text-[28px] text-cuaderno-tinta">{totalActivos}</p>
+                    <p className="text-[14px] text-cuaderno-grafito mt-0.5">Activos hoy</p>
                   </div>
-                  <LineaMini data={dataPorMes.map(m => m.dotacion)} color="#7c3aed" height={50} />
+                  <LineaMini data={dataPorMes.map(m => m.dotacion)} color="#1F2B45" height={50} />
                 </div>
                 <div className="grid grid-cols-3 gap-2 mt-3">
                   {dataPorMes.slice(-3).map(m => (
                     <div key={m.label} className="text-center">
-                      <p className="text-lg font-black text-purple-700">{m.dotacion}</p>
-                      <p className="text-[10px] text-slate-400">{m.label}</p>
+                      <p className="text-[20px] text-cuaderno-tinta">{m.dotacion}</p>
+                      <p className="text-[13px] text-cuaderno-grafito">{m.label}</p>
                     </div>
                   ))}
                 </div>
@@ -4039,7 +4040,7 @@ function ReportesSection() {
 
               {/* Por área */}
               <div>
-                <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-3">Distribución por área</p>
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Distribución por área</p>
                 {AREAS.map(area => {
                   const count = trabFilt.filter(t => t.area === area && t.estado === 'activo').length;
                   const total = totalActivos || 1;
@@ -4048,10 +4049,10 @@ function ReportesSection() {
                   return (
                     <div key={area} className="mb-3">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-slate-700">{area}</span>
-                        <span className="text-sm font-black" style={{ color: color.bg }}>{count} ({Math.round(count / total * 100)}%)</span>
+                        <span className="text-[16px] text-cuaderno-tinta">{area}</span>
+                        <span className="text-[16px] " style={{ color: color.bg }}>{count} ({Math.round(count / total * 100)}%)</span>
                       </div>
-                      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-2.5 bg-cuaderno-papel rounded-full overflow-hidden">
                         <div className="h-full rounded-full" style={{ width: `${(count / total) * 100}%`, background: color.bg }} />
                       </div>
                     </div>
@@ -4061,17 +4062,17 @@ function ReportesSection() {
 
               {/* Por empresa */}
               <div>
-                <p className="text-xs font-black text-slate-500 uppercase tracking-wide mb-3">Distribución por empresa</p>
-                <div className="overflow-x-auto rounded-xl border border-slate-100">
-                  <table className="w-full text-sm">
+                <p className="text-[14px] text-cuaderno-grafito mb-3">Distribución por empresa</p>
+                <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+                  <table className="w-full text-[16px]">
                     <thead>
-                      <tr style={{ background: "#1e1b4b" }}>
+                      <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                         {['Empresa', 'Activos', 'Inactivos', 'Finiquitados', '% del total'].map(h => (
-                          <th key={h} className="px-3 py-2.5 text-left text-[10px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                          <th key={h} className="px-3 py-2.5 text-left text-[13px] text-cuaderno-grafito ">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-50">
+                    <tbody className="divide-y divide-cuaderno-renglon">
                       {EMPRESAS.map(emp => {
                         const travEmp = trabFilt.filter(t => t.empresa === emp);
                         if (!travEmp.length) return null;
@@ -4080,17 +4081,17 @@ function ReportesSection() {
                         const fin = travEmp.filter(t => t.estado === 'finiquitado').length;
                         const pct = totalActivos ? Math.round((act / totalActivos) * 100) : 0;
                         return (
-                          <tr key={emp} className="hover:bg-slate-50">
-                            <td className="px-3 py-2.5 font-bold text-slate-800">{emp}</td>
-                            <td className="px-3 py-2.5 font-black text-purple-700">{act}</td>
-                            <td className="px-3 py-2.5 text-slate-500">{inac || '—'}</td>
-                            <td className="px-3 py-2.5 text-rose-400">{fin || '—'}</td>
+                          <tr key={emp} className="hover:bg-cuaderno-papel">
+                            <td className="px-3 py-2.5 text-cuaderno-tinta">{emp}</td>
+                            <td className="px-3 py-2.5 text-cuaderno-tinta">{act}</td>
+                            <td className="px-3 py-2.5 text-cuaderno-grafito">{inac || '—'}</td>
+                            <td className="px-3 py-2.5 text-cuaderno-roja">{fin || '—'}</td>
                             <td className="px-3 py-2.5">
                               <div className="flex items-center gap-2">
-                                <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                  <div className="h-full bg-purple-500 rounded-full" style={{ width: `${pct}%` }} />
+                                <div className="flex-1 h-1.5 bg-cuaderno-papel rounded-full overflow-hidden">
+                                  <div className="h-full bg-cuaderno-tinta rounded-full" style={{ width: `${pct}%` }} />
                                 </div>
-                                <span className="text-xs font-bold text-slate-500 w-8">{pct}%</span>
+                                <span className="text-[14px] text-cuaderno-grafito w-8">{pct}%</span>
                               </div>
                             </td>
                           </tr>
@@ -4221,7 +4222,7 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
 
   if (loading) return (
     <div className="flex items-center justify-center py-32">
-      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(124,58,237,0.15)", borderTopColor: "#7c3aed" }} />
+      <div className="w-10 h-10 rounded-full animate-spin" style={{ border: "2px solid rgba(31,43,69,0.15)", borderTopColor: "#1F2B45" }} />
     </div>
   );
 
@@ -4229,48 +4230,48 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
     <div className="space-y-5">
 
       {/* ── Barra de configuración global ── */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4">
+      <div className="bg-cuaderno-hoja rounded-md border border-cuaderno-renglon px-5 py-4">
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-[110px]">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Mes</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Mes</p>
             <select className={inp} value={filtroMes} onChange={e => { setFiltroMes(e.target.value); setValidRuts(null); }}>
               {MESES.map((m, i) => <option key={m} value={String(i + 1).padStart(2, '0')}>{m}</option>)}
             </select>
           </div>
           <div className="min-w-[90px]">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Año</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Año</p>
             <select className={inp} value={filtroAnio} onChange={e => { setFiltroAnio(e.target.value); setValidRuts(null); }}>
               {[2023, 2024, 2025, 2026].map(y => <option key={y}>{y}</option>)}
             </select>
           </div>
           <div className="min-w-[150px]">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Empresa</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Empresa</p>
             <select className={inp} value={filtroEmpresa} onChange={e => setFiltroEmpresa(e.target.value)}>
               <option value="">Todas</option>
               {EMPRESAS.map(e => <option key={e}>{e}</option>)}
             </select>
           </div>
           <div className="min-w-[200px]">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">UTM del período</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">UTM del período</p>
             {/* Ya no se ingresa a mano: cada liquidación usa la UTM de SU período
                 (o la congelada al aprobarla). Un input manual hacía que el pago y
                 los asientos retuvieran un impuesto distinto al del PDF. */}
-            <div className={`px-3 py-2.5 rounded-xl text-sm font-bold border ${ind.utmCargada ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-700'}`}>
+            <div className={`px-3 py-2.5 rounded-md text-[16px] border ${ind.utmCargada ? 'bg-cuaderno-menta/60 border-cuaderno-columna text-cuaderno-verde' : 'bg-cuaderno-rosa/60 border-cuaderno-columna text-cuaderno-roja'}`}>
               ${paramsDe({ mes: filtroMes, anio: filtroAnio }).utm.toLocaleString('es-CL')}
-              <span className="text-[10px] font-semibold ml-2">{ind.cargando ? 'cargando…' : ind.utmCargada ? 'cargada' : 'respaldo — no declarar'}</span>
+              <span className="text-[13px] ml-2">{ind.cargando ? 'cargando…' : ind.utmCargada ? 'cargada' : 'respaldo — no declarar'}</span>
             </div>
             {borradoresExcluidos > 0 && (
-              <p className="text-[10px] text-amber-600 font-bold mt-1">{borradoresExcluidos} borrador(es) sin aprobar quedan fuera</p>
+              <p className="text-[13px] text-cuaderno-margen mt-1">{borradoresExcluidos} borrador(es) sin aprobar quedan fuera</p>
             )}
           </div>
 
           {/* Stats rápidas del período */}
           <div className="ml-auto flex items-center gap-3">
             <div className="text-right">
-              <p className="text-[10px] font-bold text-slate-400 uppercase">{liqEnriquecidas.length} liquidaciones · {periodo}</p>
-              <p className="text-sm font-black text-purple-700">{fmtK(totalesPeriodo.costoEmp)} costo empresa</p>
+              <p className="text-[13px] text-cuaderno-grafito ">{liqEnriquecidas.length} liquidaciones · {periodo}</p>
+              <p className="text-[16px] text-cuaderno-tinta">{fmtK(totalesPeriodo.costoEmp)} costo empresa</p>
             </div>
-            <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black ${cuadrado && liqEnriquecidas.length > 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-400'}`}>
+            <div className={`w-8 h-8 rounded-md flex items-center justify-center text-[16px] ${cuadrado && liqEnriquecidas.length > 0 ? 'bg-cuaderno-menta text-cuaderno-verde' : 'bg-cuaderno-papel text-cuaderno-grafito'}`}>
               {liqEnriquecidas.length > 0 ? (cuadrado ? '✓' : '!') : '—'}
             </div>
           </div>
@@ -4281,29 +4282,29 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
       {liqEnriquecidas.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
           {[
-            ['Masa imp.', fmtK(totalesPeriodo.masaImponible), 'text-purple-700', 'bg-purple-50'],
-            ['AFP', fmt(totalesPeriodo.totalAfp), 'text-red-500', 'bg-red-50'],
-            ['Salud', fmt(totalesPeriodo.totalSalud), 'text-red-400', 'bg-red-50'],
-            ['Cesantía', fmt(totalesPeriodo.totalCesTrab + totalesPeriodo.totalCesEmp), 'text-orange-500', 'bg-orange-50'],
-            ['IUT 2ª Cat.', fmt(totalesPeriodo.totalIUT), 'text-violet-700', 'bg-violet-50'],
-            ['Líquido', fmtK(totalesPeriodo.liquido), 'text-emerald-700', 'bg-emerald-50'],
+            ['Masa imp.', fmtK(totalesPeriodo.masaImponible), 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+            ['AFP', fmt(totalesPeriodo.totalAfp), 'text-cuaderno-roja', 'bg-cuaderno-rosa/60'],
+            ['Salud', fmt(totalesPeriodo.totalSalud), 'text-cuaderno-roja', 'bg-cuaderno-rosa/60'],
+            ['Cesantía', fmt(totalesPeriodo.totalCesTrab + totalesPeriodo.totalCesEmp), 'text-cuaderno-margen', 'bg-cuaderno-durazno/60'],
+            ['IUT 2ª Cat.', fmt(totalesPeriodo.totalIUT), 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+            ['Líquido', fmtK(totalesPeriodo.liquido), 'text-cuaderno-verde', 'bg-cuaderno-menta/60'],
           ].map(([l, v, c, bg]) => (
-            <div key={l} className={`${bg} rounded-xl px-3 py-3 shadow-sm border border-slate-100`}>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-              <p className={`text-base font-black ${c} mt-0.5`}>{v}</p>
+            <div key={l} className={`${bg} rounded-md px-3 py-3 border border-cuaderno-renglon`}>
+              <p className="text-[13px] text-cuaderno-grafito ">{l}</p>
+              <p className={`text-[18px] ${c} mt-0.5`}>{v}</p>
             </div>
           ))}
         </div>
       )}
 
       {/* ── Sub-tabs ── */}
-      <div className="rounded-2xl overflow-hidden" style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), 0 8px 24px rgba(124,58,237,0.04)" }}>
-        <div className="flex border-b border-slate-100 overflow-x-auto">
+      <div className="rounded-md overflow-hidden" style={{ background: "#F5F8EF", border: "1px solid rgba(31,43,69,0.06)", boxShadow: "none" }}>
+        <div className="flex border-b border-cuaderno-renglon overflow-x-auto">
           {INNER_TABS.map(t => (
             <button key={t.id} onClick={() => setTabInner(t.id)}
-              className={`flex-shrink-0 px-5 py-3.5 text-sm font-bold transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
-                  ? 'border-violet-600 text-violet-700 bg-violet-50/60'
-                  : 'border-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/80'
+              className={`flex-shrink-0 px-5 py-3.5 text-[16px] transition-colors border-b-2 -mb-px whitespace-nowrap ${tabInner === t.id
+                  ? 'border-cuaderno-tinta text-cuaderno-tinta bg-cuaderno-papel'
+                  : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-papel/80'
                 }`}>{t.label}</button>
           ))}
         </div>
@@ -4317,16 +4318,16 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Comprobante nómina — {periodo}</p>
+                  <p className="text-[14px] text-cuaderno-grafito ">Comprobante nómina — {periodo}</p>
                   {liqEnriquecidas.length > 0 && (
-                    <p className={`text-xs font-bold mt-0.5 ${cuadrado ? 'text-emerald-600' : 'text-red-500'}`}>
-                      {cuadrado ? `✓ Asiento cuadrado · Debe = Haber = ${fmt(totalDebe)}` : `⚠ Desbalance: Debe ${fmt(totalDebe)} ≠ Haber ${fmt(totalHaber)}`}
+                    <p className={`text-[14px] mt-0.5 ${cuadrado ? 'text-cuaderno-verde' : 'text-cuaderno-roja'}`}>
+                      {cuadrado ? `✓ Asiento cuadrado · Debe = Haber = ${fmt(totalDebe)}` : `Desbalance: Debe ${fmt(totalDebe)} ≠ Haber ${fmt(totalHaber)}`}
                     </p>
                   )}
                 </div>
                 {liqEnriquecidas.length > 0 && (
                   <button onClick={() => generarPDFAsientos(asientos, periodo, filtroEmpresa || 'Todas las empresas', totalesPeriodo)}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm rounded-xl hover:opacity-90 shadow-sm">
+                    className="flex items-center gap-1.5 px-4 py-2 bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md hover:opacity-90 ">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
                     PDF libro diario
                   </button>
@@ -4334,42 +4335,42 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
               </div>
 
               {liqEnriquecidas.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-slate-50 rounded-2xl">
-                  <span className="text-4xl mb-3">📒</span>
-                  <p className="font-semibold">Sin liquidaciones para {periodo}</p>
-                  <p className="text-xs mt-1">Registra liquidaciones en la pestaña Remuneraciones</p>
+                <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito bg-cuaderno-papel rounded-md">
+                  <span className="text-[32px] mb-3"></span>
+                  <p className="">Sin liquidaciones para {periodo}</p>
+                  <p className="text-[14px] mt-1">Registra liquidaciones en la pestaña Remuneraciones</p>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-slate-100">
-                  <table className="w-full text-sm">
+                <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+                  <table className="w-full text-[16px]">
                     <thead>
-                      <tr style={{ background: "#1e1b4b" }}>
+                      <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                         {['Tipo', 'Cuenta', 'Glosa', 'Monto', 'Debe', 'Haber'].map(h => (
-                          <th key={h} className="px-4 py-3 text-left text-[10px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                          <th key={h} className="px-4 py-3 text-left text-[13px] text-cuaderno-grafito ">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-50">
+                    <tbody className="divide-y divide-cuaderno-renglon">
                       {asientos.map((a, i) => (
-                        <tr key={i} className={`hover:bg-slate-50 transition-colors ${i > 0 && asientos[i - 1].lado !== a.lado ? 'border-t-2 border-slate-200' : ''}`}>
+                        <tr key={i} className={`hover:bg-cuaderno-papel transition-colors ${i > 0 && asientos[i - 1].lado !== a.lado ? 'border-t-2 border-cuaderno-renglon' : ''}`}>
                           <td className="px-4 py-2.5">
-                            <span className={`text-xs font-black px-2 py-0.5 rounded-full ${a.lado === 'D' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}`}>
+                            <span className={`text-[14px] px-2 py-0.5 rounded-full ${a.lado === 'D' ? 'bg-cuaderno-papel text-cuaderno-tinta' : 'bg-cuaderno-papel text-cuaderno-tinta'}`}>
                               {a.lado === 'D' ? 'DEBE' : 'HABER'}
                             </span>
                           </td>
-                          <td className="px-4 py-2.5 font-mono font-bold text-slate-600 text-xs">{a.cuenta}</td>
-                          <td className="px-4 py-2.5 text-slate-700">{a.glosa}</td>
-                          <td className="px-4 py-2.5 font-black text-slate-800">{fmt(a.monto)}</td>
-                          <td className="px-4 py-2.5 font-bold text-purple-600">{a.lado === 'D' ? fmt(a.monto) : '—'}</td>
-                          <td className="px-4 py-2.5 font-bold text-blue-600">{a.lado === 'H' ? fmt(a.monto) : '—'}</td>
+                          <td className="px-4 py-2.5 text-cuaderno-tinta text-[14px]">{a.cuenta}</td>
+                          <td className="px-4 py-2.5 text-cuaderno-tinta">{a.glosa}</td>
+                          <td className="px-4 py-2.5 text-cuaderno-tinta"><Cifra valor={a.monto} escala="pesos" color="heredar" vacio="0" /></td>
+                          <td className="px-4 py-2.5 text-cuaderno-tinta">{a.lado === 'D' ? fmt(a.monto) : '—'}</td>
+                          <td className="px-4 py-2.5 text-cuaderno-tinta">{a.lado === 'H' ? fmt(a.monto) : '—'}</td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr style={{ background: "#1e1b4b" }}>
-                        <td colSpan={4} className="px-4 py-2.5 text-right text-xs font-black text-white">TOTALES</td>
-                        <td className="px-4 py-2.5 font-black text-purple-300">{fmt(totalDebe)}</td>
-                        <td className="px-4 py-2.5 font-black text-blue-300">{fmt(totalHaber)}</td>
+                      <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
+                        <td colSpan={4} className="px-4 py-2.5 text-right text-[14px] text-cuaderno-tinta">TOTALES</td>
+                        <td className="px-4 py-2.5 text-cuaderno-tinta"><Cifra valor={totalDebe} escala="pesos" color="heredar" vacio="0" /></td>
+                        <td className="px-4 py-2.5 text-cuaderno-tinta"><Cifra valor={totalHaber} escala="pesos" color="heredar" vacio="0" /></td>
                       </tr>
                     </tfoot>
                   </table>
@@ -4385,17 +4386,17 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Previred — {periodo}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{liqEnriquecidas.length} trabajadores · Validación de RUTs incluida</p>
+                  <p className="text-[14px] text-cuaderno-grafito ">Previred — {periodo}</p>
+                  <p className="text-[14px] text-cuaderno-grafito mt-0.5">{liqEnriquecidas.length} trabajadores · Validación de RUTs incluida</p>
                 </div>
                 <div className="flex gap-2">
                   <button onClick={validarRuts} disabled={validando || liqEnriquecidas.length === 0}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-sm rounded-xl transition-colors disabled:opacity-40">
+                    className="flex items-center gap-1.5 px-4 py-2 bg-cuaderno-hoja hover:bg-cuaderno-durazno text-cuaderno-margen text-[16px] rounded-md transition-colors disabled:opacity-40">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     {validando ? 'Validando...' : 'Validar RUTs'}
                   </button>
                   <button onClick={() => generarPreviredAvanzado(liqEnriquecidas, periodo)} disabled={liqEnriquecidas.length === 0}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm rounded-xl hover:opacity-90 shadow-sm disabled:opacity-40">
+                    className="flex items-center gap-1.5 px-4 py-2 bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md hover:opacity-90 disabled:opacity-40">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                     Descargar Previred
                   </button>
@@ -4406,35 +4407,35 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
               {validRuts && (
                 <div className="space-y-2">
                   <div className="flex gap-3 mb-3">
-                    <span className="text-xs font-black bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg">
+                    <span className="text-[14px] text-cuaderno-verde px-2 resaltado resaltado-menta">
                       ✓ {validRuts.filter(r => r.ok).length} RUTs válidos
                     </span>
                     {validRuts.filter(r => !r.ok).length > 0 && (
-                      <span className="text-xs font-black bg-red-100 text-red-600 px-2 py-1 rounded-lg">
+                      <span className="text-[14px] text-cuaderno-roja px-2 resaltado resaltado-rosa">
                         ✗ {validRuts.filter(r => !r.ok).length} con error
                       </span>
                     )}
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-slate-100">
-                    <table className="w-full text-sm">
+                  <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+                    <table className="w-full text-[16px]">
                       <thead>
-                        <tr style={{ background: "#1e1b4b" }}>
+                        <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                           {['Trabajador', 'RUT', 'Estado', 'Detalle'].map(h => (
-                            <th key={h} className="px-3 py-2.5 text-left text-[10px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                            <th key={h} className="px-3 py-2.5 text-left text-[13px] text-cuaderno-grafito ">{h}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-50">
+                      <tbody className="divide-y divide-cuaderno-renglon">
                         {validRuts.map((r, i) => (
-                          <tr key={i} className={`hover:bg-slate-50 ${!r.ok ? 'bg-red-50/40' : ''}`}>
-                            <td className="px-3 py-2 font-bold text-slate-700">{r.nombre}</td>
-                            <td className="px-3 py-2 font-mono text-slate-600">{r.rut}</td>
+                          <tr key={i} className={`hover:bg-cuaderno-papel ${!r.ok ? 'bg-cuaderno-rosa/60' : ''}`}>
+                            <td className="px-3 py-2 text-cuaderno-tinta">{r.nombre}</td>
+                            <td className="px-3 py-2 text-cuaderno-tinta">{r.rut}</td>
                             <td className="px-3 py-2">
-                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${r.ok ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}`}>
+                              <span className={`text-[13px] px-2 py-0.5 rounded-full ${r.ok ? 'bg-cuaderno-menta text-cuaderno-verde' : 'bg-cuaderno-rosa text-cuaderno-roja'}`}>
                                 {r.ok ? '✓ Válido' : '✗ Error'}
                               </span>
                             </td>
-                            <td className="px-3 py-2 text-xs text-slate-500">{r.ok ? 'Módulo 11 OK' : r.error}</td>
+                            <td className="px-3 py-2 text-[14px] text-cuaderno-grafito">{r.ok ? 'Módulo 11 OK' : r.error}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -4447,47 +4448,47 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
               {liqEnriquecidas.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
-                    <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Preview nómina Previred</p>
+                    <p className="text-[14px] text-cuaderno-grafito ">Preview nómina Previred</p>
                     {/* La tabla muestra ocho de sesenta. Para revisar a alguien
                         puntual antes de declarar había que descargar el archivo
                         y buscarlo ahí; ahora se abre su línea completa. */}
                     <button onClick={() => setSelPrevired(true)}
-                      className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
+                      className="px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta transition-colors">
                       Buscar trabajador ({liqEnriquecidas.length})
                     </button>
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-slate-100">
-                    <table className="w-full text-xs min-w-[900px]">
+                  <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+                    <table className="w-full text-[14px] min-w-[900px]">
                       <thead>
-                        <tr style={{ background: "#1e1b4b" }}>
+                        <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                           {['RUT', 'Nombre', 'AFP', 'Cot. AFP', 'Salud', 'Cot. Salud', 'SIS', 'Ces. Trab', 'Ces. Emp', 'Renta Imp.', 'Tipo'].map(h => (
-                            <th key={h} className="px-3 py-2.5 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left">{h}</th>
+                            <th key={h} className="px-3 py-2.5 text-[13px] text-cuaderno-grafito text-left">{h}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-50">
+                      <tbody className="divide-y divide-cuaderno-renglon">
                         {liqEnriquecidas.slice(0, 8).map(({ trabajador, contrato, liq, calc }, i) => {
                           const c = calc || liquidacionDe(trabajador, contrato, liq);
                           return (
-                            <tr key={i} className="hover:bg-slate-50">
-                              <td className="px-3 py-2 font-mono font-bold text-slate-600">{trabajador?.rut || '—'}</td>
-                              <td className="px-3 py-2 font-bold text-slate-700 max-w-[120px] truncate">{trabajador?.apellidoPaterno} {trabajador?.nombre}</td>
-                              <td className="px-3 py-2 text-slate-500">{trabajador?.afp || '—'}</td>
-                              <td className="px-3 py-2 text-red-400 font-bold">{fmt(c.afpM)}</td>
-                              <td className="px-3 py-2 text-slate-500">{trabajador?.prevision || 'Fonasa'}</td>
-                              <td className="px-3 py-2 text-red-400 font-bold">{fmt(c.salM)}</td>
-                              <td className="px-3 py-2 text-orange-400">{fmt(c.sisM)}</td>
-                              <td className="px-3 py-2 text-red-400">{fmt(c.cesM)}</td>
-                              <td className="px-3 py-2 text-red-400">{fmt(c.cesEmpM || 0)}</td>
-                              <td className="px-3 py-2 font-black text-purple-700">{fmt(c.imponible)}</td>
+                            <tr key={i} className="hover:bg-cuaderno-papel">
+                              <td className="px-3 py-2 text-cuaderno-tinta">{trabajador?.rut || '—'}</td>
+                              <td className="px-3 py-2 text-cuaderno-tinta max-w-[120px] truncate">{trabajador?.apellidoPaterno} {trabajador?.nombre}</td>
+                              <td className="px-3 py-2 text-cuaderno-grafito">{trabajador?.afp || '—'}</td>
+                              <td className="px-3 py-2 text-cuaderno-roja "><Cifra valor={c.afpM} escala="pesos" color="heredar" vacio="0" /></td>
+                              <td className="px-3 py-2 text-cuaderno-grafito">{trabajador?.prevision || 'Fonasa'}</td>
+                              <td className="px-3 py-2 text-cuaderno-roja "><Cifra valor={c.salM} escala="pesos" color="heredar" vacio="0" /></td>
+                              <td className="px-3 py-2 text-cuaderno-margen"><Cifra valor={c.sisM} escala="pesos" color="heredar" vacio="0" /></td>
+                              <td className="px-3 py-2 text-cuaderno-roja"><Cifra valor={c.cesM} escala="pesos" color="heredar" vacio="0" /></td>
+                              <td className="px-3 py-2 text-cuaderno-roja"><Cifra valor={c.cesEmpM || 0} escala="pesos" color="heredar" vacio="0" /></td>
+                              <td className="px-3 py-2 text-cuaderno-tinta"><Cifra valor={c.imponible} escala="pesos" color="heredar" vacio="0" /></td>
                               <td className="px-3 py-2">
-                                <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{(contrato?.tipoContrato || '').toLowerCase().includes('plazo') ? 'PF' : 'IND'}</span>
+                                <span className="text-[13px] bg-cuaderno-papel text-cuaderno-tinta px-1.5 py-0.5 rounded">{(contrato?.tipoContrato || '').toLowerCase().includes('plazo') ? 'PF' : 'IND'}</span>
                               </td>
                             </tr>
                           );
                         })}
                         {liqEnriquecidas.length > 8 && (
-                          <tr><td colSpan={11} className="px-3 py-2 text-center text-xs text-slate-400">... y {liqEnriquecidas.length - 8} más en el archivo descargado</td></tr>
+                          <tr><td colSpan={11} className="px-3 py-2 text-center text-[14px] text-cuaderno-grafito">... y {liqEnriquecidas.length - 8} más en el archivo descargado</td></tr>
                         )}
                       </tbody>
                     </table>
@@ -4499,7 +4500,7 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
                     titulo="Línea Previred del trabajador"
                     subtitulo={`${MESES[parseInt(filtroMes) - 1] || filtroMes} ${filtroAnio}`}
                     onSelect={setDetallePrevired}
-                    meta={t => <span className="text-[10px] font-bold text-slate-400">{t.afp || 'sin AFP'}</span>} />
+                    meta={t => <span className="text-[13px] text-cuaderno-grafito">{t.afp || 'sin AFP'}</span>} />
 
                   {detallePrevired && (() => {
                     const fila = liqEnriquecidas.find(x => x.trabajador?.id === detallePrevired.id);
@@ -4524,11 +4525,11 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
                         title={`${detallePrevired.nombre} ${detallePrevired.apellidoPaterno}`}
                         subtitle={`Previred · ${MESES[parseInt(filtroMes) - 1] || filtroMes} ${filtroAnio}`}
                         maxWidth="max-w-lg">
-                        <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+                        <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
                           {filas.map(([k, v]) => (
                             <div key={k} className="flex items-center justify-between px-4 py-2.5">
-                              <span className="text-xs font-semibold text-slate-500">{k}</span>
-                              <span className="text-sm font-black text-slate-800">{v}</span>
+                              <span className="text-[14px] text-cuaderno-grafito">{k}</span>
+                              <span className="text-[16px] text-cuaderno-tinta">{v}</span>
                             </div>
                           ))}
                         </div>
@@ -4560,15 +4561,15 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
           {tabInner === 'plan' && (
             <div className="space-y-4">
               <div>
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Plan de cuentas contables</p>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                <p className="text-[14px] text-cuaderno-grafito ">Plan de cuentas contables</p>
+                <p className="text-[16px] text-cuaderno-tinta mt-2 leading-relaxed">
                   Las cuentas contables de las remuneraciones ya no se editan aquí. Se configuran una sola vez en
                   {' '}<strong>Contabilidad → Libro Diario → Importar → Centralizar remuneraciones (RRHH)</strong>, que
                   arma cada mes el asiento de centralización con las mismas liquidaciones y el mismo motor del Libro de
                   Remuneraciones Electrónico, y guarda a qué cuenta del plan contable va cada concepto (gasto de
                   remuneraciones, leyes sociales, AFP, salud, AFC, mutual, impuesto único, líquido por pagar…).
                 </p>
-                <p className="text-xs text-slate-400 mt-2">
+                <p className="text-[14px] text-cuaderno-grafito mt-2">
                   El editor que había antes no guardaba los cambios y no lo usaba ningún informe. La pestaña
                   {' '}"Asientos contables" sigue mostrando el resumen del período para revisión.
                 </p>
@@ -4581,7 +4582,7 @@ function ContabilidadSection({ initialTab = 'asientos' }) {
                   } catch { /* almacenamiento bloqueado: se abre en la vista por defecto */ }
                   window.location.assign('/contabilidad');
                 }}
-                className="px-4 py-2 font-bold text-sm rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition-colors">
+                className="px-4 py-2 text-[16px] rounded-md bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja transition-colors">
                 Ir a Contabilidad → Libro Diario
               </button>
             </div>

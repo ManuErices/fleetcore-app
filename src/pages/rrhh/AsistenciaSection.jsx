@@ -744,18 +744,18 @@ export default function AsistenciaSection() {
   return (
     <div className="space-y-6">
       {/* ── TOP HEADER / NAVIGATION TABS ── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between border-b border-slate-200 pb-4 gap-4">
+      <div className="flex flex-col sm:flex-row items-center justify-between border-b border-cuaderno-renglon pb-4 gap-4">
         <div>
-          <h2 className="text-xl font-black text-slate-900 tracking-tight">Gestión de Asistencia y Personal</h2>
-          <p className="text-xs text-slate-400 mt-0.5">Control de turnos, jornadas y registro de trabajadores en tiempo real.</p>
+          <h2 className="text-[22px] text-cuaderno-tinta ">Gestión de Asistencia y Personal</h2>
+          <p className="text-[14px] text-cuaderno-grafito mt-0.5">Control de turnos, jornadas y registro de trabajadores en tiempo real.</p>
         </div>
-        <div className="flex overflow-x-auto p-1.5 bg-slate-100/80 border border-slate-200/50 rounded-2xl gap-1.5 max-w-full backdrop-blur-sm shadow-sm">
+        <div className="flex overflow-x-auto p-1.5 bg-cuaderno-papel/80 border border-cuaderno-renglon rounded-md gap-1.5 max-w-full backdrop-blur-sm ">
           {[
             { 
               id: 'marcador', 
               label: 'Marcador', 
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               )
@@ -764,7 +764,7 @@ export default function AsistenciaSection() {
               id: 'jornadas', 
               label: 'Jornadas', 
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               )
@@ -773,7 +773,7 @@ export default function AsistenciaSection() {
               id: 'asignaciones', 
               label: 'Asignación', 
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                 </svg>
               )
@@ -782,7 +782,7 @@ export default function AsistenciaSection() {
               id: 'turnos', 
               label: 'Turnos', 
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
@@ -792,7 +792,7 @@ export default function AsistenciaSection() {
               id: 'trabajadores', 
               label: 'Trabajadores', 
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               )
@@ -801,7 +801,7 @@ export default function AsistenciaSection() {
               id: 'vacaciones',
               label: 'Vacaciones',
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
               )
@@ -810,7 +810,7 @@ export default function AsistenciaSection() {
               id: 'ausencias',
               label: 'Ausencias / Licencias',
               icon: (active) => (
-                <svg className={`w-4 h-4 mr-2 ${active ? 'text-purple-600' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 mr-2 ${active ? 'text-cuaderno-tinta' : 'text-cuaderno-grafito group-hover:text-cuaderno-tinta'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
               )
@@ -825,10 +825,10 @@ export default function AsistenciaSection() {
                   setBusqueda('');
                   setPagina(1);
                 }}
-                className={`flex items-center px-4 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap group ${
+                className={`flex items-center px-4 py-2 text-[14px] rounded-md transition-all whitespace-nowrap group ${
                   active 
-                    ? 'bg-white text-purple-600 shadow-sm border border-slate-200/30' 
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-white/40'
+                    ? 'bg-cuaderno-hoja text-cuaderno-tinta border border-cuaderno-renglon' 
+                    : 'text-cuaderno-grafito hover:text-cuaderno-tinta hover:bg-cuaderno-hoja'
                 }`}
               >
                 {t.icon(active)}
@@ -845,8 +845,8 @@ export default function AsistenciaSection() {
       {activeTab === 'marcador' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Fichador central */}
-          <div className="md:col-span-2 bg-slate-900 text-white rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between shadow-xl min-h-[450px]"
-               style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)' }}>
+          <div className="md:col-span-2 bg-cuaderno-tinta text-cuaderno-hoja rounded-md p-6 relative overflow-hidden flex flex-col justify-between min-h-[450px]"
+               style={{ background: '#F5F8EF' }}>
             <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
               <svg className="absolute -right-20 -top-20 w-96 h-96" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="1" fill="none"/>
@@ -857,16 +857,16 @@ export default function AsistenciaSection() {
 
             <div className="flex justify-between items-start z-10">
               <div>
-                <span className="text-[10px] font-black tracking-widest text-purple-400 uppercase bg-purple-950/60 border border-purple-800/40 px-2.5 py-1 rounded-full">Reloj de Fichaje</span>
-                <p className="text-sm font-semibold text-slate-400 mt-2">
+                <span className="text-[13px] text-cuaderno-tinta bg-cuaderno-tinta/60 border border-cuaderno-tinta px-2.5 py-1 rounded-full">Reloj de Fichaje</span>
+                <p className="text-[16px] text-cuaderno-grafito mt-2">
                   {currentTime.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-xs text-slate-400 font-mono">Geolocalización activa</span>
+                <span className="text-[14px] text-cuaderno-grafito ">Geolocalización activa</span>
                 <div className="flex items-center gap-1.5 justify-end mt-0.5">
-                  <div className={`w-2.5 h-2.5 rounded-full ${obtainingGps ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400 animate-pulse'}`}/>
-                  <span className="text-[11px] font-bold text-slate-300 font-mono">
+                  <div className={`w-2.5 h-2.5 rounded-full ${obtainingGps ? 'bg-cuaderno-durazno animate-pulse' : 'bg-cuaderno-menta animate-pulse'}`}/>
+                  <span className="text-[14px] text-cuaderno-columna ">
                     {gpsSimulated.lat.toFixed(4)}, {gpsSimulated.lng.toFixed(4)}
                   </span>
                 </div>
@@ -875,31 +875,31 @@ export default function AsistenciaSection() {
 
             {/* RELOJ DIGITAL */}
             <div className="text-center my-6 z-10">
-              <h1 className="text-6xl sm:text-7xl font-black font-mono tracking-tight text-white select-none">
+              <h1 className="text-6xl sm:text-7xl text-cuaderno-tinta select-none">
                 {currentTime.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
               </h1>
             </div>
 
             <div className="z-10 space-y-4">
               {punchMessage && (
-                <div className={`p-4 rounded-xl text-sm font-medium border ${
-                  punchMessage.tipo === 'success' ? 'bg-emerald-950/80 border-emerald-800/50 text-emerald-300' : 'bg-red-950/80 border-red-800/50 text-red-300'
+                <div className={`p-4 rounded-md text-[16px] border ${
+                  punchMessage.tipo === 'success' ? 'bg-cuaderno-verde/80 border-cuaderno-tinta text-cuaderno-verde' : 'bg-cuaderno-roja/80 border-cuaderno-roja text-cuaderno-roja'
                 }`}>
                   {punchMessage.text}
                 </div>
               )}
 
               {selectedMarcadorWorker ? (
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                <div className="bg-cuaderno-hoja backdrop-blur-md rounded-md p-4 border border-cuaderno-columna">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-600 flex items-center justify-center font-black text-sm text-white">
+                    <div className="w-10 h-10 rounded-md bg-cuaderno-tinta flex items-center justify-center text-[16px] text-cuaderno-hoja">
                       {`${selectedMarcadorWorker.nombre?.[0] || ''}${selectedMarcadorWorker.apellidoPaterno?.[0] || ''}`.toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-white text-sm truncate">{selectedMarcadorWorker.nombre} {selectedMarcadorWorker.apellidoPaterno}</h4>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">{selectedMarcadorWorker.rut} · {selectedMarcadorWorker.cargo || 'Sin cargo'}</p>
+                      <h4 className=" text-cuaderno-tinta text-[16px] truncate">{selectedMarcadorWorker.nombre} {selectedMarcadorWorker.apellidoPaterno}</h4>
+                      <p className="text-[14px] text-cuaderno-grafito mt-0.5">{selectedMarcadorWorker.rut} · {selectedMarcadorWorker.cargo || 'Sin cargo'}</p>
                     </div>
-                    <button onClick={() => { setSelectedMarcadorWorker(null); setWorkerTodayMarcacion(null); }} className="text-slate-400 hover:text-white text-xs">
+                    <button onClick={() => { setSelectedMarcadorWorker(null); setWorkerTodayMarcacion(null); }} className="text-cuaderno-grafito hover:text-cuaderno-tinta text-[14px]">
                       Cambiar
                     </button>
                   </div>
@@ -912,14 +912,14 @@ export default function AsistenciaSection() {
                     const dayConfig = activeShift?.dias?.[todayDay];
 
                     return (
-                      <div className="mt-3 pt-3 border-t border-white/5 flex flex-wrap justify-between items-center text-xs text-slate-300 gap-2">
+                      <div className="mt-3 pt-3 border-t border-cuaderno-columna flex flex-wrap justify-between items-center text-[14px] text-cuaderno-columna gap-2">
                         <div>
-                          <span className="text-slate-500 font-bold block uppercase text-[9px] tracking-widest">Turno Asignado</span>
-                          <span className="font-semibold text-purple-300">{activeShift?.nombre || 'General (Sin Turno)'}</span>
+                          <span className="text-cuaderno-grafito block text-[13px] ">Turno Asignado</span>
+                          <span className=" text-cuaderno-tinta">{activeShift?.nombre || 'General (Sin Turno)'}</span>
                         </div>
                         <div className="text-right">
-                          <span className="text-slate-500 font-bold block uppercase text-[9px] tracking-widest">Horario Hoy</span>
-                          <span className="font-semibold">
+                          <span className="text-cuaderno-grafito block text-[13px] ">Horario Hoy</span>
+                          <span className="">
                             {dayConfig?.activo ? `${dayConfig.entrada} - ${dayConfig.salida} (${dayConfig.colacionMins}m col.)` : 'Libre / Descanso'}
                           </span>
                         </div>
@@ -928,17 +928,17 @@ export default function AsistenciaSection() {
                   })()}
 
                   {/* Hoy Marcación stats */}
-                  <div className="mt-3 grid grid-cols-2 gap-3 pt-3 border-t border-white/5 text-xs">
-                    <div className="bg-white/5 rounded-lg p-2 text-center">
-                      <span className="text-slate-500 block text-[9px] uppercase tracking-wider mb-0.5">Entrada Registrada</span>
-                      <span className="font-bold font-mono text-sm">
-                        {workerTodayMarcacion?.entrada ? fmtHora(workerTodayMarcacion.entrada) : <span className="text-slate-500">—</span>}
+                  <div className="mt-3 grid grid-cols-2 gap-3 pt-3 border-t border-cuaderno-columna text-[14px]">
+                    <div className="bg-cuaderno-hoja rounded-md p-2 text-center">
+                      <span className="text-cuaderno-grafito block text-[13px] mb-0.5">Entrada Registrada</span>
+                      <span className=" text-[16px]">
+                        {workerTodayMarcacion?.entrada ? fmtHora(workerTodayMarcacion.entrada) : <span className="text-cuaderno-grafito">—</span>}
                       </span>
                     </div>
-                    <div className="bg-white/5 rounded-lg p-2 text-center">
-                      <span className="text-slate-500 block text-[9px] uppercase tracking-wider mb-0.5">Salida Registrada</span>
-                      <span className="font-bold font-mono text-sm">
-                        {workerTodayMarcacion?.salida ? fmtHora(workerTodayMarcacion.salida) : <span className="text-slate-500">—</span>}
+                    <div className="bg-cuaderno-hoja rounded-md p-2 text-center">
+                      <span className="text-cuaderno-grafito block text-[13px] mb-0.5">Salida Registrada</span>
+                      <span className=" text-[16px]">
+                        {workerTodayMarcacion?.salida ? fmtHora(workerTodayMarcacion.salida) : <span className="text-cuaderno-grafito">—</span>}
                       </span>
                     </div>
                   </div>
@@ -948,42 +948,42 @@ export default function AsistenciaSection() {
                     <button
                       disabled={!!workerTodayMarcacion?.entrada}
                       onClick={() => handleMarcadorPunch('entrada')}
-                      className="py-3 rounded-xl font-black text-sm text-white transition-all active:scale-95 disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-1.5 shadow-lg"
-                      style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                      className="py-3 rounded-md text-[16px] text-cuaderno-tinta transition-all active:scale-95 disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-1.5 "
+                      style={{ background: '#F5F8EF' }}
                     >
-                      🚪 Marcar Entrada
+                      Marcar Entrada
                     </button>
                     <button
                       disabled={!workerTodayMarcacion?.entrada || !!workerTodayMarcacion?.salida}
                       onClick={() => handleMarcadorPunch('salida')}
-                      className="py-3 rounded-xl font-black text-sm text-white transition-all active:scale-95 disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-1.5 shadow-lg"
-                      style={{ background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' }}
+                      className="py-3 rounded-md text-[16px] text-cuaderno-tinta transition-all active:scale-95 disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-1.5 "
+                      style={{ background: '#F5F8EF' }}
                     >
-                      🚪 Marcar Salida
+                      Marcar Salida
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 text-center text-slate-400">
-                  <p className="text-sm font-semibold">Selecciona un trabajador en la barra lateral para registrar marcas.</p>
+                <div className="bg-cuaderno-hoja backdrop-blur-md rounded-md p-6 border border-cuaderno-columna text-center text-cuaderno-grafito">
+                  <p className="text-[16px] ">Selecciona un trabajador en la barra lateral para registrar marcas.</p>
                 </div>
               )}
             </div>
           </div>
 
           {/* Listado de trabajadores para selección */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col h-[450px]">
-            <h3 className="font-black text-slate-800 text-sm mb-3">Trabajadores Activos</h3>
+          <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md p-4 flex flex-col h-[450px]">
+            <h3 className=" text-cuaderno-tinta text-[16px] mb-3">Trabajadores Activos</h3>
             <div className="relative mb-3">
-              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
               <input
-                className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-lg text-xs bg-slate-50 focus:outline-none focus:border-purple-400"
+                className="w-full pl-9 pr-3 py-2 border border-cuaderno-renglon rounded-md text-[14px] bg-cuaderno-papel focus:outline-none focus:border-cuaderno-tinta"
                 placeholder="Buscar por nombre o RUT..."
                 value={busqueda}
                 onChange={e => setBusqueda(e.target.value)}
               />
             </div>
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100 pr-1">
+            <div className="flex-1 overflow-y-auto divide-y divide-cuaderno-renglon pr-1">
               {trabajadores
                 .filter(t => (!t.estado || t.estado === 'activo') && (!busqueda || `${t.nombre} ${t.apellidoPaterno} ${t.rut || ''}`.toLowerCase().includes(busqueda.toLowerCase())))
                 .map(t => {
@@ -996,20 +996,20 @@ export default function AsistenciaSection() {
                         setSelectedMarcadorWorker(t);
                         obtenerGeolocalizacion();
                       }}
-                      className={`w-full flex items-center justify-between py-2.5 px-2 rounded-lg text-left transition-all ${
-                        isSelected ? 'bg-purple-50 text-purple-900 border border-purple-100 shadow-sm' : 'hover:bg-slate-50'
+                      className={`w-full flex items-center justify-between py-2.5 px-2 rounded-md text-left transition-all ${
+                        isSelected ? 'bg-cuaderno-papel text-cuaderno-tinta border border-cuaderno-columna ' : 'hover:bg-cuaderno-papel'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-white font-black text-[10px] flex-shrink-0 ${isSelected ? 'bg-purple-600' : 'bg-slate-400'}`}>
+                        <div className={`w-7 h-7 rounded-md flex items-center justify-center text-cuaderno-hoja text-[13px] flex-shrink-0 ${isSelected ? 'bg-cuaderno-tinta' : 'bg-cuaderno-separador'}`}>
                           {`${t.nombre?.[0] || ''}${t.apellidoPaterno?.[0] || ''}`.toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-xs truncate text-slate-800">{t.nombre} {t.apellidoPaterno}</p>
-                          <p className="text-[10px] text-slate-400 font-mono mt-0.5">{t.rut || '—'}</p>
+                          <p className=" text-[14px] truncate text-cuaderno-tinta">{t.nombre} {t.apellidoPaterno}</p>
+                          <p className="text-[13px] text-cuaderno-grafito mt-0.5">{t.rut || '—'}</p>
                         </div>
                       </div>
-                      <span className="text-[9px] font-bold px-2 py-0.5 bg-slate-100 text-slate-500 rounded-full max-w-[80px] truncate">
+                      <span className="text-[13px] px-2 text-cuaderno-grafito max-w-[80px] truncate">
                         {activeShift?.nombre || 'Sin Turno'}
                       </span>
                     </button>
@@ -1026,24 +1026,24 @@ export default function AsistenciaSection() {
       {activeTab === 'jornadas' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center flex-wrap gap-2">
-            <div className="flex bg-slate-100 p-1 rounded-lg">
+            <div className="flex bg-cuaderno-papel p-1 rounded-md">
               <button
                 onClick={() => { setJornadasVista('hoy'); setBusqueda(''); }}
-                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${jornadasVista === 'hoy' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500'}`}
+                className={`px-4 py-1.5 rounded-md text-[14px] transition-all ${jornadasVista === 'hoy' ? 'bg-cuaderno-hoja text-cuaderno-tinta ' : 'text-cuaderno-grafito'}`}
               >
                 Hoy en tiempo real
               </button>
               <button
                 onClick={() => { setJornadasVista('historial'); setBusqueda(''); setPagina(1); }}
-                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${jornadasVista === 'historial' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500'}`}
+                className={`px-4 py-1.5 rounded-md text-[14px] transition-all ${jornadasVista === 'historial' ? 'bg-cuaderno-hoja text-cuaderno-tinta ' : 'text-cuaderno-grafito'}`}
               >
                 Historial mensual
               </button>
             </div>
 
             {jornadasVista === 'hoy' && (
-              <span className="text-xs font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-3 py-1.5 border border-slate-100 rounded-xl">
-                🟢 {currentTime.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}
+              <span className="text-[14px] text-cuaderno-grafito bg-cuaderno-papel px-3 py-1.5 border border-cuaderno-renglon rounded-md">
+                {currentTime.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}
               </span>
             )}
           </div>
@@ -1054,25 +1054,25 @@ export default function AsistenciaSection() {
               {/* Stats del día */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
-                  { label: 'Sin marcar hoy', value: sinMarcar.length, color: 'text-red-500', bg: 'bg-red-50 border-red-100', dot: 'bg-red-400' },
-                  { label: 'En jornada', value: enJornada.length, color: 'text-amber-600', bg: 'bg-amber-50 border-amber-100', dot: 'bg-amber-400' },
-                  { label: 'Jornada completa', value: completas.length, color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100', dot: 'bg-emerald-400' }
+                  { label: 'Sin marcar hoy', value: sinMarcar.length, color: 'text-cuaderno-roja', bg: 'bg-cuaderno-rosa/60 border-cuaderno-columna', dot: 'bg-cuaderno-rosa' },
+                  { label: 'En jornada', value: enJornada.length, color: 'text-cuaderno-margen', bg: 'bg-cuaderno-durazno/60 border-cuaderno-columna', dot: 'bg-cuaderno-durazno' },
+                  { label: 'Jornada completa', value: completas.length, color: 'text-cuaderno-verde', bg: 'bg-cuaderno-menta/60 border-cuaderno-columna', dot: 'bg-cuaderno-menta' }
                 ].map(s => (
-                  <div key={s.label} className={`rounded-2xl px-5 py-4 border ${s.bg} shadow-sm`}>
+                  <div key={s.label} className={`rounded-md px-5 py-4 border ${s.bg} `}>
                     <div className="flex items-center gap-1.5 mb-1">
                       <div className={`w-2.5 h-2.5 rounded-full ${s.dot}`} />
-                      <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider">{s.label}</span>
+                      <span className="text-[13px] text-cuaderno-grafito ">{s.label}</span>
                     </div>
-                    <p className={`text-4xl font-black ${s.color}`}>{s.value}</p>
+                    <p className={`text-[32px] ${s.color}`}>{s.value}</p>
                   </div>
                 ))}
               </div>
 
               {/* Búsqueda */}
               <div className="relative">
-                <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+                <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
                 <input
-                  className="w-full pl-9 pr-4 py-2.5 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-400 bg-white"
+                  className="w-full pl-9 pr-4 py-2.5 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja"
                   placeholder="Buscar trabajador por nombre o RUT..."
                   value={busqueda}
                   onChange={e => setBusqueda(e.target.value)}
@@ -1080,17 +1080,17 @@ export default function AsistenciaSection() {
               </div>
 
               {/* Tabla tiempo real */}
-              <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <div className="rounded-md overflow-hidden border border-cuaderno-renglon bg-cuaderno-hoja ">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[700px]">
                     <thead>
-                      <tr style={{ background: '#1e1b4b' }}>
+                      <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                         {['Trabajador', 'Turno hoy', 'Estado', 'Entrada', 'Salida', 'Horas', 'Acciones'].map(h => (
-                          <th key={h} className="px-4 py-3.5 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                          <th key={h} className="px-4 py-3.5 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-cuaderno-renglon">
                       {realTimeJornadasFiltradas.map(t => {
                         const uid = t.portalUid || t.id;
                         const marc = t._marc || {};
@@ -1099,50 +1099,50 @@ export default function AsistenciaSection() {
 
                         let statusBadge, statusLabel;
                         if (!uid) {
-                          statusBadge = 'bg-slate-100 text-slate-400';
+                          statusBadge = 'bg-cuaderno-papel text-cuaderno-grafito';
                           statusLabel = '○ Sin cuenta';
                         } else if (marc.entrada && marc.salida) {
-                          statusBadge = 'bg-emerald-100 text-emerald-700';
+                          statusBadge = 'bg-cuaderno-menta text-cuaderno-verde';
                           statusLabel = marc.estadoJornada === 'retraso' ? '✓ Retraso Just.' : '✓ Completa';
                         } else if (marc.entrada) {
-                          statusBadge = 'bg-amber-100 text-amber-700';
+                          statusBadge = 'bg-cuaderno-durazno text-cuaderno-margen';
                           statusLabel = marc.estadoJornada === 'retraso' ? '● Retraso (En Jornada)' : '● En jornada';
                         } else {
-                          statusBadge = 'bg-red-100 text-red-600';
+                          statusBadge = 'bg-cuaderno-rosa text-cuaderno-roja';
                           statusLabel = '— Sin marcar';
                         }
 
                         return (
-                          <tr key={t.id} className="hover:bg-slate-50/50 transition-colors">
+                          <tr key={t.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xs">
+                                <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
                                   {ini}
                                 </div>
                                 <div>
-                                  <p className="font-bold text-slate-800 text-sm">{t.nombre} {t.apellidoPaterno}</p>
-                                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">{t.rut || '—'}</p>
+                                  <p className=" text-cuaderno-tinta text-[16px]">{t.nombre} {t.apellidoPaterno}</p>
+                                  <p className="text-[14px] text-cuaderno-grafito mt-0.5">{t.rut || '—'}</p>
                                 </div>
                               </div>
                             </td>
                             <td className="px-4 py-3">
-                              <span className="text-xs font-semibold text-slate-600">
-                                {activeShift ? activeShift.nombre : <span className="text-slate-400">Sin Turno (General)</span>}
+                              <span className="text-[14px] text-cuaderno-tinta">
+                                {activeShift ? activeShift.nombre : <span className="text-cuaderno-grafito">Sin Turno (General)</span>}
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${statusBadge}`}>
+                              <span className={`inline-flex px-2.5 py-1 rounded-full text-[13px] ${statusBadge}`}>
                                 {statusLabel}
                               </span>
                             </td>
-                            <td className="px-4 py-3 font-mono text-sm font-semibold">
-                              {marc.entrada ? fmtHora(marc.entrada) : <span className="text-slate-300">—</span>}
+                            <td className="px-4 py-3 text-[16px] ">
+                              {marc.entrada ? fmtHora(marc.entrada) : <span className="text-cuaderno-columna">—</span>}
                             </td>
-                            <td className="px-4 py-3 font-mono text-sm font-semibold">
-                              {marc.salida ? fmtHora(marc.salida) : <span className="text-slate-300">—</span>}
+                            <td className="px-4 py-3 text-[16px] ">
+                              {marc.salida ? fmtHora(marc.salida) : <span className="text-cuaderno-columna">—</span>}
                             </td>
-                            <td className="px-4 py-3 font-mono text-sm text-emerald-600 font-bold">
-                              {marc.horasTrabajadas ? `${marc.horasTrabajadas} hrs` : <span className="text-slate-300">—</span>}
+                            <td className="px-4 py-3 text-[16px] text-cuaderno-verde ">
+                              {marc.horasTrabajadas ? `${marc.horasTrabajadas} hrs` : <span className="text-cuaderno-columna">—</span>}
                             </td>
                             <td className="px-4 py-3">
                               {(isUserAdmin || marc.docId) && (
@@ -1157,10 +1157,10 @@ export default function AsistenciaSection() {
                                     estadoJornada: marc.estadoJornada || 'presente',
                                     modificaciones: marc.modificaciones || []
                                   })}
-                                  className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors"
+                                  className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
                                   title="Editar registro (Auditoría DT)"
                                 >
-                                  ✏️
+                                  
                                 </button>
                               )}
                             </td>
@@ -1178,11 +1178,11 @@ export default function AsistenciaSection() {
           {jornadasVista === 'historial' && (
             <>
               {/* Filtros historial */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center gap-3">
+              <div className="bg-cuaderno-papel border border-cuaderno-renglon rounded-md p-4 flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-500">Mes:</span>
+                  <span className="text-[14px] text-cuaderno-grafito">Mes:</span>
                   <select
-                    className="px-3 py-2 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400"
+                    className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta"
                     value={filtroMes}
                     onChange={e => { setFiltroMes(e.target.value); setPagina(1); }}
                   >
@@ -1191,9 +1191,9 @@ export default function AsistenciaSection() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-500">Año:</span>
+                  <span className="text-[14px] text-cuaderno-grafito">Año:</span>
                   <select
-                    className="px-3 py-2 border-2 border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-purple-400"
+                    className="px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta"
                     value={filtroAnio}
                     onChange={e => { setFiltroAnio(e.target.value); setPagina(1); }}
                   >
@@ -1202,9 +1202,9 @@ export default function AsistenciaSection() {
                 </div>
 
                 <div className="relative flex-1 min-w-[200px]">
-                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
                   <input
-                    className="w-full pl-9 pr-4 py-2 border-2 border-slate-200 rounded-xl text-xs bg-white focus:outline-none focus:border-purple-400"
+                    className="w-full pl-9 pr-4 py-2 border-2 border-cuaderno-renglon rounded-md text-[14px] bg-cuaderno-hoja focus:outline-none focus:border-cuaderno-tinta"
                     placeholder="Buscar por trabajador o RUT..."
                     value={busqueda}
                     onChange={e => { setBusqueda(e.target.value); setPagina(1); }}
@@ -1213,17 +1213,17 @@ export default function AsistenciaSection() {
               </div>
 
               {/* Tabla de Historial */}
-              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+              <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md overflow-hidden ">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[700px]">
                     <thead>
-                      <tr style={{ background: '#1e1b4b' }}>
+                      <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                         {['Trabajador', 'Período', 'Días con Marca', 'Modificaciones', 'Acciones'].map(h => (
-                          <th key={h} className="px-4 py-3.5 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                          <th key={h} className="px-4 py-3.5 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-cuaderno-renglon">
                       {pagHistorialJornadas.map(row => {
                         const t = row._trabajador;
                         const ini = `${t?.nombre?.[0] || ''}${t?.apellidoPaterno?.[0] || ''}`.toUpperCase();
@@ -1231,42 +1231,42 @@ export default function AsistenciaSection() {
                         const mods = (row.modificaciones || []).length;
 
                         return (
-                          <tr key={row.id} className="hover:bg-slate-50/50 transition-colors">
+                          <tr key={row.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xs">
+                                <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
                                   {ini}
                                 </div>
                                 <div>
-                                  <p className="font-bold text-slate-800 text-sm">{t ? `${t.nombre} ${t.apellidoPaterno}` : row.trabajadorNombre}</p>
-                                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">{t?.rut || '—'}</p>
+                                  <p className=" text-cuaderno-tinta text-[16px]">{t ? `${t.nombre} ${t.apellidoPaterno}` : row.trabajadorNombre}</p>
+                                  <p className="text-[14px] text-cuaderno-grafito mt-0.5">{t?.rut || '—'}</p>
                                 </div>
                               </div>
                             </td>
-                            <td className="px-4 py-3 font-bold text-slate-600 text-xs">
+                            <td className="px-4 py-3 text-cuaderno-tinta text-[14px]">
                               {MESES[parseInt(row.mes) - 1]} {row.anio}
                             </td>
                             <td className="px-4 py-3">
-                              <span className="text-base font-black text-purple-600">{diasConEntrada}</span>
-                              <span className="text-xs text-slate-400 ml-1">días marcados</span>
+                              <span className="text-[18px] text-cuaderno-tinta">{diasConEntrada}</span>
+                              <span className="text-[14px] text-cuaderno-grafito ml-1">días marcados</span>
                             </td>
                             <td className="px-4 py-3">
                               {mods > 0 ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 uppercase tracking-wide">
-                                  ⚠️ {mods} cambios
+                                <span className="inline-flex items-center gap-1 px-2.5 text-[13px] text-cuaderno-margen resaltado resaltado-durazno">
+                                  {mods} cambios
                                 </span>
                               ) : (
-                                <span className="text-xs text-slate-300">Sin cambios</span>
+                                <span className="text-[14px] text-cuaderno-columna">Sin cambios</span>
                               )}
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex gap-2">
                                 <button
                                   onClick={() => exportarAsistenciaCSV(t, row._contrato || {}, row.registros || {}, row.mes, row.anio)}
-                                  className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors"
+                                  className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors"
                                   title="Exportar CSV"
                                 >
-                                  📥
+                                  
                                 </button>
                                 <button
                                   onClick={() => {
@@ -1279,17 +1279,17 @@ export default function AsistenciaSection() {
                                       modificaciones: row.modificaciones || []
                                     });
                                   }}
-                                  className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-lg transition-colors"
+                                  className="px-2.5 py-1 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta text-[14px] rounded-md transition-colors"
                                 >
                                   Ver Ficha
                                 </button>
                                 {isUserAdmin && (
                                   <button
                                     onClick={() => handleDeleteJornadaDoc(row.id)}
-                                    className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition-colors"
+                                    className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors"
                                     title="Eliminar registro completo de este mes"
                                   >
-                                    🗑️
+                                    
                                   </button>
                                 )}
                               </div>
@@ -1304,11 +1304,11 @@ export default function AsistenciaSection() {
 
               {/* Paginación */}
               {totalPagHistJornadas > 1 && (
-                <div className="flex items-center justify-between px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
-                  <p className="text-xs text-slate-400">Mostrando {(pagina - 1) * PAG_LIMIT + 1}–{Math.min(pagina * PAG_LIMIT, historicalJornadasEnriquecidas.length)} de <strong>{historicalJornadasEnriquecidas.length}</strong></p>
+                <div className="flex items-center justify-between px-4 py-3 border border-cuaderno-renglon rounded-md bg-cuaderno-papel">
+                  <p className="text-[14px] text-cuaderno-grafito">Mostrando {(pagina - 1) * PAG_LIMIT + 1}–{Math.min(pagina * PAG_LIMIT, historicalJornadasEnriquecidas.length)} de <strong>{historicalJornadasEnriquecidas.length}</strong></p>
                   <div className="flex gap-1">
-                    <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:border-purple-300 disabled:opacity-40">← Ant</button>
-                    <button disabled={pagina === totalPagHistJornadas} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:border-purple-300 disabled:opacity-40">Sig →</button>
+                    <button disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border border-cuaderno-renglon rounded-md hover:border-cuaderno-columna disabled:opacity-40">← Ant</button>
+                    <button disabled={pagina === totalPagHistJornadas} onClick={() => setPagina(p => p + 1)} className="px-3 py-1.5 text-[14px] bg-cuaderno-hoja border border-cuaderno-renglon rounded-md hover:border-cuaderno-columna disabled:opacity-40">Sig →</button>
                   </div>
                 </div>
               )}
@@ -1323,11 +1323,11 @@ export default function AsistenciaSection() {
       {activeTab === 'asignaciones' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center flex-wrap gap-3">
-            <h3 className="font-black text-slate-800 text-base">Asignación de Turnos a Trabajadores</h3>
+            <h3 className=" text-cuaderno-tinta text-[18px]">Asignación de Turnos a Trabajadores</h3>
             <div className="relative w-64">
-              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
               <input
-                className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-400"
+                className="w-full pl-9 pr-3 py-2 border border-cuaderno-renglon rounded-md text-[14px] focus:outline-none focus:border-cuaderno-tinta"
                 placeholder="Buscar trabajador o turno..."
                 value={busqueda}
                 onChange={e => setBusqueda(e.target.value)}
@@ -1335,51 +1335,51 @@ export default function AsistenciaSection() {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md overflow-hidden ">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px]">
                 <thead>
-                  <tr style={{ background: '#1e1b4b' }}>
+                  <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                     {['Trabajador', 'RUT', 'Área', 'Turno Vigente', 'Fecha Inicio', 'Fecha Término', 'Acciones'].map(h => (
-                      <th key={h} className="px-4 py-3.5 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                      <th key={h} className="px-4 py-3.5 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-cuaderno-renglon">
                   {assignationsFiltrados.map(t => {
                     const ini = `${t.nombre?.[0] || ''}${t.apellidoPaterno?.[0] || ''}`.toUpperCase();
                     return (
-                      <tr key={t.id} className="hover:bg-slate-50/50 transition-colors">
+                      <tr key={t.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xs">
+                            <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
                               {ini}
                             </div>
-                            <span className="font-bold text-slate-800 text-sm">{t.nombre} {t.apellidoPaterno}</span>
+                            <span className=" text-cuaderno-tinta text-[16px]">{t.nombre} {t.apellidoPaterno}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-500">{t.rut || '—'}</td>
-                        <td className="px-4 py-3 text-xs text-slate-600">{t.area || '—'}</td>
+                        <td className="px-4 py-3 text-[14px] text-cuaderno-grafito">{t.rut || '—'}</td>
+                        <td className="px-4 py-3 text-[14px] text-cuaderno-tinta">{t.area || '—'}</td>
                         <td className="px-4 py-3">
                           {t._shift ? (
-                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 border border-purple-200">
+                            <span className="inline-flex px-2.5 text-[13px] text-cuaderno-tinta border border-cuaderno-columna resaltado resaltado-lavanda">
                               {t._shift.nombre}
                             </span>
                           ) : (
-                            <span className="text-xs text-slate-400 italic">General (Sin Turno)</span>
+                            <span className="text-[14px] text-cuaderno-grafito italic">General (Sin Turno)</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600">{t._assign?.fechaInicio || '—'}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600">{t._assign?.fechaFin || 'Indefinido'}</td>
+                        <td className="px-4 py-3 text-[14px] text-cuaderno-tinta">{t._assign?.fechaInicio || '—'}</td>
+                        <td className="px-4 py-3 text-[14px] text-cuaderno-tinta">{t._assign?.fechaFin || 'Indefinido'}</td>
                         <td className="px-4 py-3">
                           <button
                             onClick={() => {
                               setAssigningWorker(t);
                               setShowAssignModal(true);
                             }}
-                            className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-lg transition-colors"
+                            className="px-3 py-1.5 bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[14px] rounded-md transition-colors"
                           >
-                            🔄 Asignar Turno
+                            Asignar Turno
                           </button>
                         </td>
                       </tr>
@@ -1398,15 +1398,15 @@ export default function AsistenciaSection() {
       {activeTab === 'turnos' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center flex-wrap gap-3">
-            <h3 className="font-black text-slate-800 text-base">Configuración de Turnos de la Empresa</h3>
+            <h3 className=" text-cuaderno-tinta text-[18px]">Configuración de Turnos de la Empresa</h3>
             <button
               onClick={() => {
                 setEditingShift(null);
                 setShowShiftModal(true);
               }}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
+              className="px-4 py-2 bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[14px] rounded-md flex items-center gap-1.5 transition-all active:scale-95"
             >
-              ➕ Nuevo Turno
+              Nuevo Turno
             </button>
           </div>
 
@@ -1415,21 +1415,21 @@ export default function AsistenciaSection() {
             {turnosFiltrados.map(s => {
               const activeDays = Object.entries(s.dias || {}).filter(([_, d]) => d.activo);
               return (
-                <div key={s.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div key={s.id} className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md p-5 transition-all flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-start">
                       <div>
-                        <h4 className="font-black text-slate-800 text-base leading-snug">{s.nombre}</h4>
-                        <span className="inline-block mt-1 text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                        <h4 className=" text-cuaderno-tinta text-[18px] leading-snug">{s.nombre}</h4>
+                        <span className="inline-block mt-1 text-[13px] text-cuaderno-tinta px-2">
                           {s.tipo}
                         </span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-mono">Tolerancia: {s.toleranciaEntradaMins}m</span>
+                      <span className="text-[13px] text-cuaderno-grafito ">Tolerancia: {s.toleranciaEntradaMins}m</span>
                     </div>
 
                     {/* Timeline de días activos */}
                     <div className="mt-4 space-y-2">
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Horarios del Turno</p>
+                      <p className="text-[13px] text-cuaderno-grafito ">Horarios del Turno</p>
                       <div className="grid grid-cols-7 gap-1">
                         {['L','M','X','J','V','S','D'].map((dName, idx) => {
                           const keys = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
@@ -1438,8 +1438,8 @@ export default function AsistenciaSection() {
                           return (
                             <div
                               key={dName}
-                              className={`aspect-square rounded-lg flex items-center justify-center text-[10px] font-bold border transition-colors ${
-                                config?.activo ? 'bg-purple-50 border-purple-200 text-purple-700' : 'bg-slate-50 border-slate-200 text-slate-300'
+                              className={`aspect-square rounded-md flex items-center justify-center text-[13px] border transition-colors ${
+                                config?.activo ? 'bg-cuaderno-papel border-cuaderno-columna text-cuaderno-tinta' : 'bg-cuaderno-papel border-cuaderno-renglon text-cuaderno-columna'
                               }`}
                               title={config?.activo ? `${config.entrada} - ${config.salida} (${config.colacionMins}m break)` : 'Día Libre'}
                             >
@@ -1449,12 +1449,12 @@ export default function AsistenciaSection() {
                         })}
                       </div>
 
-                      <div className="divide-y divide-slate-100 max-h-36 overflow-y-auto mt-2 pr-1">
+                      <div className="divide-y divide-cuaderno-renglon max-h-36 overflow-y-auto mt-2 pr-1">
                         {activeDays.map(([dayKey, conf]) => (
-                          <div key={dayKey} className="flex justify-between items-center py-1.5 text-xs">
-                            <span className="capitalize font-semibold text-slate-700">{dayKey.replace('miercoles','miércoles').replace('sabado','sábado')}</span>
-                            <span className="font-mono text-slate-500">
-                              {conf.entrada} - {conf.salida} <span className="text-[10px] text-slate-400">({conf.colacionMins}m col.)</span>
+                          <div key={dayKey} className="flex justify-between items-center py-1.5 text-[14px]">
+                            <span className="capitalize text-cuaderno-tinta">{dayKey.replace('miercoles','miércoles').replace('sabado','sábado')}</span>
+                            <span className=" text-cuaderno-grafito">
+                              {conf.entrada} - {conf.salida} <span className="text-[13px] text-cuaderno-grafito">({conf.colacionMins}m col.)</span>
                             </span>
                           </div>
                         ))}
@@ -1462,22 +1462,22 @@ export default function AsistenciaSection() {
                     </div>
                   </div>
 
-                  <div className="flex gap-2 mt-5 pt-4 border-t border-slate-100">
+                  <div className="flex gap-2 mt-5 pt-4 border-t border-cuaderno-renglon">
                     <button
                       onClick={() => {
                         setEditingShift(s);
                         setShowShiftModal(true);
                       }}
-                      className="flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
+                      className="flex-1 py-1.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[14px] rounded-md transition-all"
                     >
-                      ✏️ Editar
+                      Editar
                     </button>
                     <button
                       onClick={() => setConfirmDeleteShift(s)}
-                      className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl transition-all"
+                      className="px-3 py-1.5 bg-cuaderno-hoja hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-all"
                       title="Eliminar turno"
                     >
-                      🗑️
+                      
                     </button>
                   </div>
                 </div>
@@ -1485,8 +1485,8 @@ export default function AsistenciaSection() {
             })}
 
             {turnosFiltrados.length === 0 && (
-              <div className="col-span-full py-16 text-center text-slate-400 bg-white border border-slate-200 rounded-2xl">
-                <p className="text-sm font-semibold">Sin turnos creados. Comienza agregando uno nuevo.</p>
+              <div className="col-span-full py-16 text-center text-cuaderno-grafito bg-cuaderno-hoja border border-cuaderno-renglon rounded-md">
+                <p className="text-[16px] ">Sin turnos creados. Comienza agregando uno nuevo.</p>
               </div>
             )}
           </div>
@@ -1497,7 +1497,7 @@ export default function AsistenciaSection() {
           TAB: TRABAJADORES CRUD (REUSED)
       ════════════════════════════════ */}
       {activeTab === 'trabajadores' && (
-        <div className="bg-slate-50/50 rounded-2xl p-2 border border-slate-200/60 shadow-sm">
+        <div className="bg-cuaderno-papel/50 rounded-md p-2 border border-cuaderno-renglon ">
           <TrabajadoresSection />
         </div>
       )}
@@ -1780,11 +1780,11 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
       <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Nombre del Turno</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Nombre del Turno</label>
             <input className={inp} placeholder="Ej: Oficina L-V" value={nombre} onChange={e => setNombre(e.target.value)} />
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Tipo de Turno</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Tipo de Turno</label>
             <select className={inp} value={tipo} onChange={e => setTipo(e.target.value)}>
               <option value="semanal">Semanal Estándar</option>
               <option value="rotativo">Rotativo</option>
@@ -1792,14 +1792,14 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Tolerancia Entrada (Mins)</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Tolerancia Entrada (Mins)</label>
             <input type="number" className={inp} placeholder="10" value={toleranciaEntradaMins} onChange={e => setTolerancia(e.target.value)} />
           </div>
         </div>
 
         {/* Schedule grid */}
-        <div className="mt-4 border border-slate-200 rounded-xl overflow-hidden">
-          <div className="bg-slate-50 px-4 py-2 border-b border-slate-200 flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest">
+        <div className="mt-4 border border-cuaderno-renglon rounded-md overflow-hidden">
+          <div className="bg-cuaderno-papel px-4 py-2 border-b border-cuaderno-renglon flex justify-between text-[13px] text-cuaderno-grafito ">
             <span className="w-24">Día</span>
             <span className="w-16 text-center">Activo</span>
             <span className="flex-1 text-center">Horario Entrada/Salida</span>
@@ -1807,7 +1807,7 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
             <span className="w-24 text-center">Acciones</span>
           </div>
 
-          <div className="divide-y divide-slate-100 bg-white">
+          <div className="divide-y divide-cuaderno-renglon bg-cuaderno-hoja">
             {DIAS_SEMANA.map(day => {
               const config = dias[day.key] || { activo: false, entrada: '09:00', salida: '18:00', colacionMins: 60 };
               const optionsEntrada = getOptionsForVal(config.entrada);
@@ -1815,14 +1815,14 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
 
               return (
                 <div key={day.key} className="px-4 py-3 flex items-center justify-between gap-4">
-                  <span className="w-24 font-bold text-slate-700 text-xs">{day.label}</span>
+                  <span className="w-24 text-cuaderno-tinta text-[14px]">{day.label}</span>
 
                   <div className="w-16 flex justify-center">
                     <input
                       type="checkbox"
                       checked={config.activo}
                       onChange={e => setDayVal(day.key, 'activo', e.target.checked)}
-                      className="w-4 h-4 rounded text-purple-600 focus:ring-purple-500 border-slate-300"
+                      className="w-4 h-4 rounded text-cuaderno-tinta focus:ring-cuaderno-tinta/30 border-cuaderno-columna"
                     />
                   </div>
 
@@ -1831,18 +1831,18 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
                       disabled={!config.activo}
                       value={config.entrada || '09:00'}
                       onChange={e => setDayVal(day.key, 'entrada', e.target.value)}
-                      className="px-2 py-1.5 text-xs border rounded-lg focus:outline-none focus:border-purple-400 disabled:bg-slate-50 bg-white cursor-pointer"
+                      className="px-2 py-1.5 text-[14px] border rounded-md focus:outline-none focus:border-cuaderno-tinta disabled:bg-cuaderno-papel bg-cuaderno-hoja cursor-pointer"
                     >
                       {optionsEntrada.map(opt => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
                       ))}
                     </select>
-                    <span className="text-slate-400 text-xs">a</span>
+                    <span className="text-cuaderno-grafito text-[14px]">a</span>
                     <select
                       disabled={!config.activo}
                       value={config.salida || '18:00'}
                       onChange={e => setDayVal(day.key, 'salida', e.target.value)}
-                      className="px-2 py-1.5 text-xs border rounded-lg focus:outline-none focus:border-purple-400 disabled:bg-slate-50 bg-white cursor-pointer"
+                      className="px-2 py-1.5 text-[14px] border rounded-md focus:outline-none focus:border-cuaderno-tinta disabled:bg-cuaderno-papel bg-cuaderno-hoja cursor-pointer"
                     >
                       {optionsSalida.map(opt => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -1857,7 +1857,7 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
                       placeholder="60"
                       value={config.colacionMins ?? 60}
                       onChange={e => setDayVal(day.key, 'colacionMins', parseInt(e.target.value) || 0)}
-                      className="w-full px-2 py-1.5 text-xs border rounded-lg text-center focus:outline-none focus:border-purple-400 disabled:bg-slate-50"
+                      className="w-full px-2 py-1.5 text-[14px] border rounded-md text-center focus:outline-none focus:border-cuaderno-tinta disabled:bg-cuaderno-papel"
                     />
                   </div>
 
@@ -1866,13 +1866,13 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
                       <button
                         type="button"
                         onClick={() => duplicarHorario(day.key)}
-                        className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-purple-600 rounded text-[10px] font-bold transition-all flex items-center gap-1 border border-purple-200 shadow-sm active:scale-95"
+                        className="px-2.5 py-1 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded text-[13px] transition-all flex items-center gap-1 border border-cuaderno-columna active:scale-95"
                         title="Copiar horario y colación de este día a los demás días seleccionados"
                       >
-                        📋 Copiar a seleccionados
+                        Copiar a seleccionados
                       </button>
                     ) : (
-                      <span className="text-[10px] text-slate-300 italic">Inactivo</span>
+                      <span className="text-[13px] text-cuaderno-columna italic">Inactivo</span>
                     )}
                   </div>
                 </div>
@@ -1882,13 +1882,13 @@ function ShiftModal({ isOpen, onClose, onSave, editData }) {
         </div>
 
         <div className="flex justify-end gap-2 pt-4">
-          <button onClick={onClose} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">
+          <button onClick={onClose} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md">
             Cancelar
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-white font-bold text-sm rounded-xl"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
+            style={{ background: '#F5F8EF' }}
           >
             {editData ? 'Actualizar Turno' : 'Crear Turno'}
           </button>
@@ -1932,7 +1932,7 @@ function AssignShiftModal({ isOpen, onClose, worker, turnos, currentAssignment, 
     <Modal isOpen={isOpen} onClose={onClose} title="Asignar Turno" subtitle={`Vincular turno de trabajo a: ${worker.nombre} ${worker.apellidoPaterno}`}>
       <div className="space-y-4">
         <div>
-          <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Seleccionar Turno</label>
+          <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Seleccionar Turno</label>
           <select className={inp} value={turnoId} onChange={e => setTurnoId(e.target.value)}>
             <option value="">Seleccionar turno de la empresa...</option>
             {turnos.map(t => (
@@ -1943,10 +1943,10 @@ function AssignShiftModal({ isOpen, onClose, worker, turnos, currentAssignment, 
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Fecha de Inicio</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Fecha de Inicio</label>
             <input type="date" className={inp} value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} />
             {!currentAssignment && (contrato?.fechaInicio || worker?.fechaIngreso) && (
-              <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+              <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">
                 Precargada con {contrato?.fechaInicio ? 'el inicio del contrato' : 'la fecha de ingreso'}:
                 así la asistencia ya registrada queda cubierta por el turno. Cámbiala si el turno
                 empieza después.
@@ -1954,25 +1954,25 @@ function AssignShiftModal({ isOpen, onClose, worker, turnos, currentAssignment, 
             )}
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Fecha de Término (Opcional)</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Fecha de Término (Opcional)</label>
             <input type="date" className={inp} value={fechaFin} onChange={e => setFechaFin(e.target.value)} />
           </div>
         </div>
 
         {currentAssignment && (
-          <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-xs font-semibold">
-            ⚠️ El trabajador ya tiene el turno "{turnos.find(t => t.id === currentAssignment.turnoId)?.nombre || ''}" asignado. Al guardar esta nueva asignación, la anterior se marcará como finalizada.
+          <div className="p-3 bg-cuaderno-hoja border border-cuaderno-columna text-cuaderno-margen rounded-md text-[14px]">
+            El trabajador ya tiene el turno "{turnos.find(t => t.id === currentAssignment.turnoId)?.nombre || ''}" asignado. Al guardar esta nueva asignación, la anterior se marcará como finalizada.
           </div>
         )}
 
         <div className="flex justify-end gap-2 pt-4">
-          <button onClick={onClose} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">
+          <button onClick={onClose} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md">
             Cancelar
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-white font-bold text-sm rounded-xl"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
+            style={{ background: '#F5F8EF' }}
           >
             Guardar Asignación
           </button>
@@ -1997,43 +1997,43 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
     onSave({ entrada, salida, estadoJornada, justificacion });
   };
 
-  const inpClass = 'w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white transition-all';
+  const inpClass = 'w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja transition-all';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={item.calendarView ? `Historial Mensual: ${item.nombre}` : 'Editar Fichaje'} subtitle={item.calendarView ? 'Modificación de asistencia histórica' : `Edición de marca para: ${item.nombre}`}>
       {item.calendarView ? (
         <div className="space-y-4">
-          <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 pr-1">
+          <div className="max-h-96 overflow-y-auto divide-y divide-cuaderno-renglon pr-1">
             {Object.entries(item.registros)
               .sort(([a], [b]) => Number(a) - Number(b))
               .map(([diaKey, r]) => (
-                <div key={diaKey} className="py-2.5 flex items-center justify-between gap-4 text-xs">
+                <div key={diaKey} className="py-2.5 flex items-center justify-between gap-4 text-[14px]">
                   <div>
-                    <span className="font-bold text-slate-800 text-sm w-8 inline-block">Día {diaKey}</span>
-                    <span className="text-slate-400 font-semibold">{r.turnoNombre || 'Sin Turno'}</span>
+                    <span className=" text-cuaderno-tinta text-[16px] w-8 inline-block">Día {diaKey}</span>
+                    <span className="text-cuaderno-grafito ">{r.turnoNombre || 'Sin Turno'}</span>
                   </div>
-                  <div className="flex items-center gap-3 font-mono">
-                    <span className="text-slate-600">Entrada: {r.entrada ? new Date(r.entrada.toDate ? r.entrada.toDate() : r.entrada).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}</span>
-                    <span className="text-slate-600">Salida: {r.salida ? new Date(r.salida.toDate ? r.salida.toDate() : r.salida).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}</span>
+                  <div className="flex items-center gap-3 ">
+                    <span className="text-cuaderno-tinta">Entrada: {r.entrada ? new Date(r.entrada.toDate ? r.entrada.toDate() : r.entrada).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}</span>
+                    <span className="text-cuaderno-tinta">Salida: {r.salida ? new Date(r.salida.toDate ? r.salida.toDate() : r.salida).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}</span>
                     {r.horasTrabajadas > 0 && (
-                      <span className="font-bold text-emerald-600">({r.horasTrabajadas} hrs)</span>
+                      <span className=" text-cuaderno-verde">({r.horasTrabajadas} hrs)</span>
                     )}
                     {isAdmin && (
                       <div className="flex gap-1 ml-2">
                         <button
                           onClick={() => onTriggerEdit(diaKey, r)}
-                          className="p-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded transition-colors"
+                          className="p-1 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded transition-colors"
                           title="Editar este día"
                         >
-                          ✏️
+                          
                         </button>
                         {(r.entrada || r.salida || r.estadoJornada !== 'libre') && (
                           <button
                             onClick={() => onTriggerDeleteDay(diaKey)}
-                            className="p-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded transition-colors"
+                            className="p-1 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded transition-colors"
                             title="Eliminar marca del día"
                           >
-                            🗑️
+                            
                           </button>
                         )}
                       </div>
@@ -2043,23 +2043,23 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
               ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-200">
-            <h4 className="font-bold text-slate-800 text-xs mb-2">Registro de Auditoría de Cambios ({item.modificaciones.length})</h4>
-            <div className="max-h-36 overflow-y-auto bg-slate-50 border border-slate-200 rounded-xl p-3 divide-y divide-slate-200">
+          <div className="pt-4 border-t border-cuaderno-renglon">
+            <h4 className=" text-cuaderno-tinta text-[14px] mb-2">Registro de Auditoría de Cambios ({item.modificaciones.length})</h4>
+            <div className="max-h-36 overflow-y-auto bg-cuaderno-papel border border-cuaderno-renglon rounded-md p-3 divide-y divide-cuaderno-renglon">
               {item.modificaciones.map((m, i) => (
-                <div key={i} className="py-2 text-[11px] first:pt-0 last:pb-0">
-                  <p className="font-semibold text-slate-700">{m.justificacion}</p>
-                  <p className="text-slate-400 mt-0.5">Modificado por {m.modificadoPor} el {m.timestamp?.toDate ? m.timestamp.toDate().toLocaleDateString('es-CL') : 'recientemente'}</p>
+                <div key={i} className="py-2 text-[14px] first:pt-0 last:pb-0">
+                  <p className=" text-cuaderno-tinta">{m.justificacion}</p>
+                  <p className="text-cuaderno-grafito mt-0.5">Modificado por {m.modificadoPor} el {m.timestamp?.toDate ? m.timestamp.toDate().toLocaleDateString('es-CL') : 'recientemente'}</p>
                 </div>
               ))}
               {item.modificaciones.length === 0 && (
-                <p className="text-xs text-slate-400 text-center py-4">No se registran cambios de auditoría.</p>
+                <p className="text-[14px] text-cuaderno-grafito text-center py-4">No se registran cambios de auditoría.</p>
               )}
             </div>
           </div>
 
           <div className="flex justify-end pt-4">
-            <button onClick={onClose} className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
+            <button onClick={onClose} className="px-5 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md">
               Cerrar
             </button>
           </div>
@@ -2068,17 +2068,17 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Hora Entrada</label>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Hora Entrada</label>
               <input type="time" className={inpClass} value={entrada} onChange={e => setEntrada(e.target.value)} />
             </div>
             <div>
-              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Hora Salida</label>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Hora Salida</label>
               <input type="time" className={inpClass} value={salida} onChange={e => setSalida(e.target.value)} />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Estado de Jornada</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Estado de Jornada</label>
             <select className={inpClass} value={estadoJornada} onChange={e => setEstadoJornada(e.target.value)}>
               <option value="presente">Presente</option>
               <option value="retraso">Retraso</option>
@@ -2090,8 +2090,8 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
           </div>
 
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">
-              Justificación de la Modificación <span className="text-red-400">*</span>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">
+              Justificación de la Modificación <span className="text-cuaderno-roja">*</span>
             </label>
             <textarea
               className={inpClass + ' resize-none'}
@@ -2103,23 +2103,23 @@ function EditMarcacionModal({ isOpen, onClose, item, onSave, isAdmin, onTriggerE
                 setError('');
               }}
             />
-            <p className="text-[10px] text-slate-400 mt-1">Este log es requerido por la Dirección del Trabajo (DT) para validar modificaciones manuales.</p>
+            <p className="text-[13px] text-cuaderno-grafito mt-1">Este log es requerido por la Dirección del Trabajo (DT) para validar modificaciones manuales.</p>
           </div>
 
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl">
-              ❌ {error}
+            <div className="p-3 bg-cuaderno-hoja border border-cuaderno-columna text-cuaderno-roja text-[14px] rounded-md">
+              {error}
             </div>
           )}
 
           <div className="flex justify-end gap-2 pt-4">
-            <button onClick={onClose} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">
+            <button onClick={onClose} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md">
               Cancelar
             </button>
             <button
               onClick={handleSave}
-              className="px-6 py-2 text-white font-bold text-sm rounded-xl"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+              className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
+              style={{ background: '#F5F8EF' }}
             >
               Guardar Cambios
             </button>
@@ -2164,64 +2164,64 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
       {/* ── KPI CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 p-5 text-white shadow-md shadow-emerald-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-emerald-100/80">Días Solicitados del Mes</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{diasSolicitadosMes}</h4>
+              <p className="text-[13px] text-cuaderno-verde/80">Días Solicitados del Mes</p>
+              <h4 className="text-[28px] mt-2 ">{diasSolicitadosMes}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
 
         {/* Card 2 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-500 to-slate-700 p-5 text-white shadow-md shadow-slate-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-slate-200/80">Días por Autorizar</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{diasPorAutorizar}</h4>
+              <p className="text-[13px] text-cuaderno-columna/80">Días por Autorizar</p>
+              <h4 className="text-[28px] mt-2 ">{diasPorAutorizar}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
 
         {/* Card 3 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-5 text-white shadow-md shadow-orange-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-amber-100/80">Días Aprobados este Año</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{diasAprobadosAnio}</h4>
+              <p className="text-[13px] text-cuaderno-margen/80">Días Aprobados este Año</p>
+              <h4 className="text-[28px] mt-2 ">{diasAprobadosAnio}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
       </div>
 
       {/* ── FILTERS AND ACTION BAR ── */}
-      <div className="bg-slate-50/50 border border-slate-200/60 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-cuaderno-papel/50 border border-cuaderno-renglon rounded-md p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 flex-1">
           {/* Search */}
           <div className="relative w-full sm:w-64">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
             <input
-              className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-400 bg-white"
+              className="w-full pl-9 pr-3 py-2.5 border border-cuaderno-renglon rounded-md text-[14px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja"
               placeholder="Buscar por trabajador..."
               value={busqueda}
               onChange={e => setBusqueda(e.target.value)}
@@ -2231,7 +2231,7 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
           {/* Status Select */}
           <div className="w-full sm:w-44">
             <select
-              className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-400 bg-white"
+              className="w-full px-3 py-2.5 border border-cuaderno-renglon rounded-md text-[14px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja"
               value={filtroEstado}
               onChange={e => setFiltroEstado(e.target.value)}
             >
@@ -2247,8 +2247,8 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
         <div>
           <button
             onClick={onSolicitar}
-            className="w-full sm:w-auto px-5 py-2.5 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-purple-100 hover:shadow-lg transition-all"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+            className="w-full sm:w-auto px-5 py-2.5 text-cuaderno-tinta text-[14px] rounded-md flex items-center justify-center gap-2 transition-all"
+            style={{ background: '#F5F8EF' }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -2259,31 +2259,31 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
       </div>
 
       {/* ── REQUESTS TABLE ── */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md overflow-hidden ">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[800px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'Días Solicitados', 'Días Disponibles', 'Desde', 'Hasta', 'Estado', 'Acciones'].map(h => (
-                  <th key={h} className="px-4 py-3.5 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                  <th key={h} className="px-4 py-3.5 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {filteredVacaciones.map(v => {
                 const ini = v.trabajadorNombre ? `${v.trabajadorNombre[0]}`.toUpperCase() : 'V';
                 return (
-                  <tr key={v.id} className="hover:bg-slate-50/50 transition-colors">
+                  <tr key={v.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                     {/* Trabajador */}
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xs">
+                        <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
                           {ini}
                         </div>
                         <div>
-                          <span className="font-bold text-slate-800 text-sm block">{v.trabajadorNombre}</span>
+                          <span className=" text-cuaderno-tinta text-[16px] block">{v.trabajadorNombre}</span>
                           {v.observaciones && (
-                            <span className="text-[10px] text-slate-400 font-medium block mt-0.5 line-clamp-1 max-w-[200px]" title={v.observaciones}>
+                            <span className="text-[13px] text-cuaderno-grafito block mt-0.5 line-clamp-1 max-w-[200px]" title={v.observaciones}>
                               "{v.observaciones}"
                             </span>
                           )}
@@ -2292,39 +2292,39 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
                     </td>
 
                     {/* Días Solicitados */}
-                    <td className="px-4 py-3.5 font-bold text-slate-700 text-sm">
+                    <td className="px-4 py-3.5 text-cuaderno-tinta text-[16px]">
                       {v.diasSolicitados} {v.diasSolicitados === 1 ? 'día' : 'días'}
                     </td>
 
                     {/* Días Disponibles */}
-                    <td className="px-4 py-3.5 text-slate-500 font-medium text-xs">
+                    <td className="px-4 py-3.5 text-cuaderno-grafito text-[14px]">
                       {v.diasDisponibles ?? 15.0} días
                     </td>
 
                     {/* Desde */}
-                    <td className="px-4 py-3.5 font-semibold text-slate-600 text-xs">
+                    <td className="px-4 py-3.5 text-cuaderno-tinta text-[14px]">
                       {v.desde}
                     </td>
 
                     {/* Hasta */}
-                    <td className="px-4 py-3.5 font-semibold text-slate-600 text-xs">
+                    <td className="px-4 py-3.5 text-cuaderno-tinta text-[14px]">
                       {v.hasta}
                     </td>
 
                     {/* Estado */}
                     <td className="px-4 py-3.5">
                       {v.estado === 'pendiente' && (
-                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-200">
+                        <span className="inline-flex px-2.5 text-[13px] text-cuaderno-margen border border-cuaderno-columna resaltado resaltado-durazno">
                           Pendiente
                         </span>
                       )}
                       {v.estado === 'aprobado' && (
-                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex px-2.5 text-[13px] text-cuaderno-verde border border-cuaderno-columna resaltado resaltado-menta">
                           Aprobado
                         </span>
                       )}
                       {v.estado === 'rechazado' && (
-                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-100 text-rose-700 border border-rose-200">
+                        <span className="inline-flex px-2.5 text-[13px] text-cuaderno-roja border border-cuaderno-columna resaltado resaltado-rosa">
                           Rechazado
                         </span>
                       )}
@@ -2336,19 +2336,19 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
                         <div className="flex gap-2">
                           <button
                             onClick={() => onAprobar(v)}
-                            className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px] rounded-lg shadow-sm hover:shadow transition-all"
+                            className="px-3 py-1.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[14px] rounded-md transition-all"
                           >
                             Aprobar
                           </button>
                           <button
                             onClick={() => onRechazar(v)}
-                            className="px-3 py-1.5 bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] rounded-lg shadow-sm hover:shadow transition-all"
+                            className="px-3 py-1.5 bg-cuaderno-roja hover:bg-cuaderno-roja text-cuaderno-hoja text-[14px] rounded-md transition-all"
                           >
                             Rechazar
                           </button>
                         </div>
                       ) : (
-                        <span className="text-[11px] text-slate-400 italic">Sin acciones</span>
+                        <span className="text-[14px] text-cuaderno-grafito italic">Sin acciones</span>
                       )}
                     </td>
                   </tr>
@@ -2357,7 +2357,7 @@ function VacacionesTabContent({ vacaciones, trabajadores, empresaId, onSolicitar
 
               {filteredVacaciones.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="text-center py-8 text-xs font-semibold text-slate-400 bg-slate-50/30">
+                  <td colSpan={7} className="text-center py-8 text-[14px] text-cuaderno-grafito bg-cuaderno-papel/30">
                     No se encontraron solicitudes de vacaciones.
                   </td>
                 </tr>
@@ -2414,9 +2414,9 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
     <Modal isOpen={isOpen} onClose={onClose} title="Solicitar Vacaciones" subtitle="Crear una nueva solicitud de días libres">
       <div className="space-y-4">
         <div>
-          <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Seleccionar Trabajador</label>
+          <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Seleccionar Trabajador</label>
           <select 
-            className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white" 
+            className="w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" 
             value={trabajadorId} 
             onChange={e => setTrabajadorId(e.target.value)}
           >
@@ -2431,19 +2431,19 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Desde</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Desde</label>
             <input 
               type="date" 
-              className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white" 
+              className="w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" 
               value={desde} 
               onChange={e => setDesde(e.target.value)} 
             />
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Hasta</label>
+            <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Hasta</label>
             <input 
               type="date" 
-              className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white" 
+              className="w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja" 
               value={hasta} 
               onChange={e => setHasta(e.target.value)} 
             />
@@ -2451,15 +2451,15 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
         </div>
 
         {desde && hasta && (
-          <div className="p-3 bg-purple-50 border border-purple-100 rounded-xl flex items-center justify-between text-xs font-semibold text-purple-950">
+          <div className="p-3 bg-cuaderno-hoja border border-cuaderno-columna rounded-md flex items-center justify-between text-[14px] text-cuaderno-tinta">
             <div>
-              <span className="block text-purple-600 uppercase tracking-wider text-[10px] font-black">Cálculo de Días Hábiles</span>
-              <span className="text-sm font-bold text-purple-800">{diasSolicitados} días solicitados</span>
+              <span className="block text-cuaderno-tinta text-[13px] ">Cálculo de Días Hábiles</span>
+              <span className="text-[16px] text-cuaderno-tinta">{diasSolicitados} días solicitados</span>
             </div>
             {selectedWorker && (
               <div className="text-right">
-                <span className="block text-purple-600 uppercase tracking-wider text-[10px] font-black">Saldo Proyectado</span>
-                <span className={`text-sm font-bold ${diasDisponibles - diasSolicitados < 0 ? 'text-rose-600' : 'text-purple-800'}`}>
+                <span className="block text-cuaderno-tinta text-[13px] ">Saldo Proyectado</span>
+                <span className={`text-[16px] ${diasDisponibles - diasSolicitados < 0 ? 'text-cuaderno-roja' : 'text-cuaderno-tinta'}`}>
                   {(diasDisponibles - diasSolicitados).toFixed(2)} días
                 </span>
               </div>
@@ -2468,9 +2468,9 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
         )}
 
         <div>
-          <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Observaciones</label>
+          <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Observaciones</label>
           <textarea 
-            className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-400 bg-white resize-none" 
+            className="w-full border-2 border-cuaderno-renglon rounded-md px-3 py-2.5 text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja resize-none" 
             rows={3} 
             placeholder="Ej: Vacaciones correspondientes al periodo 2025." 
             value={observaciones} 
@@ -2479,13 +2479,13 @@ function SolicitarVacacionesModal({ isOpen, onClose, trabajadores, vacaciones = 
         </div>
 
         <div className="flex justify-end gap-2 pt-4">
-          <button onClick={onClose} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">
+          <button onClick={onClose} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md">
             Cancelar
           </button>
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-white font-bold text-sm rounded-xl"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+            className="px-6 py-2 text-cuaderno-tinta text-[16px] rounded-md"
+            style={{ background: '#F5F8EF' }}
           >
             Crear Solicitud
           </button>
@@ -2552,64 +2552,64 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
       {/* ── KPI CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 p-5 text-white shadow-md shadow-purple-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-purple-100/80">Total Ausencias (Este Mes)</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{totalAusenciasMes}</h4>
+              <p className="text-[13px] text-cuaderno-tinta/80">Total Ausencias (Este Mes)</p>
+              <h4 className="text-[28px] mt-2 ">{totalAusenciasMes}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
 
         {/* Card 2 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-5 text-white shadow-md shadow-amber-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-amber-100/80">Licencias Médicas Activas</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{licenciasMedicasActivas}</h4>
+              <p className="text-[13px] text-cuaderno-margen/80">Licencias Médicas Activas</p>
+              <h4 className="text-[28px] mt-2 ">{licenciasMedicasActivas}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
 
         {/* Card 3 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 p-5 text-white shadow-md shadow-rose-100/50">
+        <div className="relative overflow-hidden rounded-md bg-cuaderno-tinta p-5 text-cuaderno-hoja ">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-rose-100/80">Permisos Sin Goce Activos</p>
-              <h4 className="text-3xl font-black mt-2 tracking-tight">{permisosSinGoceActivos}</h4>
+              <p className="text-[13px] text-cuaderno-roja/80">Permisos Sin Goce Activos</p>
+              <h4 className="text-[28px] mt-2 ">{permisosSinGoceActivos}</h4>
             </div>
-            <div className="p-2 bg-white/10 rounded-xl">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="p-2 bg-cuaderno-hoja rounded-md">
+              <svg className="w-5 h-5 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-24 h-24 bg-cuaderno-hoja rounded-full blur-xl pointer-events-none" />
         </div>
       </div>
 
       {/* ── FILTERS AND ACTION BAR ── */}
-      <div className="bg-slate-50/50 border border-slate-200/60 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-cuaderno-papel/50 border border-cuaderno-renglon rounded-md p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 flex-1">
           {/* Search */}
           <div className="relative w-full sm:w-64">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cuaderno-grafito" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
             <input
-              className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-400 bg-white"
+              className="w-full pl-9 pr-3 py-2.5 border border-cuaderno-renglon rounded-md text-[14px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja"
               placeholder="Buscar por trabajador o RUT..."
               value={busqueda}
               onChange={e => setBusqueda(e.target.value)}
@@ -2619,7 +2619,7 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
           {/* Type Select */}
           <div className="w-full sm:w-48">
             <select
-              className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-400 bg-white"
+              className="w-full px-3 py-2.5 border border-cuaderno-renglon rounded-md text-[14px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja"
               value={filtroTipo}
               onChange={e => setFiltroTipo(e.target.value)}
             >
@@ -2635,8 +2635,8 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
         <div>
           <button
             onClick={onAdd}
-            className="w-full sm:w-auto px-5 py-2.5 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-purple-100 hover:shadow-lg transition-all"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
+            className="w-full sm:w-auto px-5 py-2.5 text-cuaderno-tinta text-[14px] rounded-md flex items-center justify-center gap-2 transition-all"
+            style={{ background: '#F5F8EF' }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -2647,32 +2647,32 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
       </div>
 
       {/* ── AUSENCIAS TABLE ── */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-cuaderno-hoja border border-cuaderno-renglon rounded-md overflow-hidden ">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[800px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'Tipo', 'Fecha Desde', 'Duración', 'Motivo / Licencia', 'Médico', 'Observaciones', 'Acciones'].map(h => (
-                  <th key={h} className="px-4 py-3.5 text-left text-[11px] font-black text-slate-300 uppercase tracking-widest">{h}</th>
+                  <th key={h} className="px-4 py-3.5 text-left text-[14px] text-cuaderno-grafito ">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {filteredAusencias.map(a => {
                 const ini = a.trabajadorNombre ? `${a.trabajadorNombre[0]}`.toUpperCase() : 'T';
                 const isLic = a.tipo === 'licencia medica' || a.tipo === 'licencia maternal';
                 return (
-                  <tr key={a.id} className="hover:bg-slate-50/50 transition-colors">
+                  <tr key={a.id} className="hover:bg-cuaderno-papel/50 transition-colors">
                     {/* Trabajador */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xs">
+                        <div className="w-8 h-8 rounded-md bg-cuaderno-papel text-cuaderno-tinta flex items-center justify-center text-[14px]">
                           {ini}
                         </div>
                         <div>
-                          <span className="font-bold text-slate-800 text-sm block">{a.trabajadorNombre}</span>
+                          <span className=" text-cuaderno-tinta text-[16px] block">{a.trabajadorNombre}</span>
                           {a._worker?.rut && (
-                            <span className="text-[10px] text-slate-400 font-mono block mt-0.5">
+                            <span className="text-[13px] text-cuaderno-grafito block mt-0.5">
                               {a._worker.rut}
                             </span>
                           )}
@@ -2682,52 +2682,52 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
 
                     {/* Tipo */}
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                        a.tipo === 'sin goce' ? 'bg-red-100 text-red-700' :
-                        a.tipo === 'permiso con goce' ? 'bg-emerald-100 text-emerald-700' :
-                        a.tipo?.startsWith('licencia') ? 'bg-amber-100 text-amber-700' :
-                        'bg-slate-100 text-slate-700'
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[13px] ${
+                        a.tipo === 'sin goce' ? 'bg-cuaderno-rosa text-cuaderno-roja' :
+                        a.tipo === 'permiso con goce' ? 'bg-cuaderno-menta text-cuaderno-verde' :
+                        a.tipo?.startsWith('licencia') ? 'bg-cuaderno-durazno text-cuaderno-margen' :
+                        'bg-cuaderno-papel text-cuaderno-tinta'
                       }`}>
                         {a.tipo}
                       </span>
                     </td>
 
                     {/* Fecha Desde */}
-                    <td className="px-4 py-3 font-semibold text-slate-700 text-xs">
+                    <td className="px-4 py-3 text-cuaderno-tinta text-[14px]">
                       {a.fechaDesde ? new Date(a.fechaDesde + 'T00:00:00').toLocaleDateString('es-CL') : '—'}
                     </td>
 
                     {/* Duración */}
-                    <td className="px-4 py-3 text-slate-600 text-xs">
+                    <td className="px-4 py-3 text-cuaderno-tinta text-[14px]">
                       {a.medioDia ? (
-                        <span className="font-bold text-slate-700">Medio día</span>
+                        <span className=" text-cuaderno-tinta">Medio día</span>
                       ) : (
-                        <span className="font-bold text-slate-700">{a.dias} {a.dias === 1 ? 'día' : 'días'}</span>
+                        <span className=" text-cuaderno-tinta">{a.dias} {a.dias === 1 ? 'día' : 'días'}</span>
                       )}
                       {a.horaDesde && (
-                        <div className="text-[10px] text-slate-400 mt-0.5">
+                        <div className="text-[13px] text-cuaderno-grafito mt-0.5">
                           {a.horaDesde} ({a.horas}h {a.minutos}m)
                         </div>
                       )}
                     </td>
 
                     {/* Motivo / Licencia */}
-                    <td className="px-4 py-3 text-xs">
-                      <div className="font-bold text-slate-700">{a.motivo || '—'}</div>
+                    <td className="px-4 py-3 text-[14px]">
+                      <div className=" text-cuaderno-tinta">{a.motivo || '—'}</div>
                       {isLic && a.nroLicencia && (
-                        <div className="text-[10px] text-slate-400 mt-0.5">
+                        <div className="text-[13px] text-cuaderno-grafito mt-0.5">
                           Lic: {a.nroLicencia} {a.esContinuacion && ' (Continuación)'}
                         </div>
                       )}
                     </td>
 
                     {/* Médico */}
-                    <td className="px-4 py-3 text-xs text-slate-600 font-semibold">
+                    <td className="px-4 py-3 text-[14px] text-cuaderno-tinta ">
                       {isLic ? a.nombreMedico || '—' : '—'}
                     </td>
 
                     {/* Observaciones */}
-                    <td className="px-4 py-3 text-xs text-slate-500 max-w-[200px] truncate" title={a.observaciones}>
+                    <td className="px-4 py-3 text-[14px] text-cuaderno-grafito max-w-[200px] truncate" title={a.observaciones}>
                       {a.observaciones || '—'}
                     </td>
 
@@ -2736,17 +2736,17 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => onEdit(a)}
-                          className="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors"
+                          className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-lavanda text-cuaderno-tinta rounded-md transition-colors"
                           title="Editar"
                         >
-                          ✏️
+                          
                         </button>
                         <button
                           onClick={() => onDelete(a)}
-                          className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition-colors"
+                          className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors"
                           title="Eliminar"
                         >
-                          🗑️
+                          
                         </button>
                       </div>
                     </td>
@@ -2756,7 +2756,7 @@ function AusenciasTabContent({ ausencias, trabajadores, onAdd, onEdit, onDelete 
 
               {filteredAusencias.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="text-center py-8 text-xs font-semibold text-slate-400 bg-slate-50/30">
+                  <td colSpan={8} className="text-center py-8 text-[14px] text-cuaderno-grafito bg-cuaderno-papel/30">
                     No se encontraron registros de ausencias.
                   </td>
                 </tr>

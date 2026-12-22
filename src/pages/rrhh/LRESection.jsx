@@ -20,6 +20,7 @@ import { collection, getDocs, doc, getDoc, setDoc } from 'firebase/firestore';
 import { inp, MESES } from './shared';
 import { liquidacionDe, calcularIUT, calcularRentaTributable, liquidacionesVigentes, contratoAlPeriodo } from './calculo';
 import { useContextoPeriodo, extrasDelPeriodo, useIndicadoresPeriodo, esBorrador } from './periodo';
+import { Cifra } from '../finanzas/cuaderno';
 import {
   filaLRE, validarLRE, csvLRE, descargarLRE, nombreArchivoLRE,
   COLUMNAS_LRE, REGIONES, COD_CCAF, COD_MUTUAL,
@@ -135,20 +136,20 @@ export default function LRESection() {
       {/* ── Período y descarga ── */}
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Mes</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Mes</p>
           <select className={inp} value={mes} onChange={e => setMes(e.target.value)}>
             {MESES.map((m, i) => <option key={m} value={String(i + 1).padStart(2, '0')}>{m}</option>)}
           </select>
         </div>
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Año</p>
+          <p className="text-[13px] text-cuaderno-grafito mb-1">Año</p>
           <select className={inp} value={anio} onChange={e => setAnio(e.target.value)}>
             {[2024, 2025, 2026, 2027].map(y => <option key={y}>{y}</option>)}
           </select>
         </div>
         <div className="flex-1" />
         <button onClick={descargar} disabled={!listo}
-          className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:opacity-90 disabled:opacity-40 shadow-sm">
+          className="px-5 py-2.5 rounded-md text-[16px] bg-cuaderno-tinta text-cuaderno-hoja hover:opacity-90 disabled:opacity-40 ">
           Descargar {nombreArchivo}
         </button>
       </div>
@@ -156,25 +157,25 @@ export default function LRESection() {
       {/* ── KPIs ── */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          ['Trabajadores', totales.trabajadores, 'text-violet-700', 'bg-violet-50'],
-          ['Total haberes', fmt(totales.haberes), 'text-slate-700', 'bg-slate-50'],
-          ['Total líquido', fmt(totales.liquido), 'text-emerald-700', 'bg-emerald-50'],
+          ['Trabajadores', totales.trabajadores, 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+          ['Total haberes', fmt(totales.haberes), 'text-cuaderno-tinta', 'bg-cuaderno-papel'],
+          ['Total líquido', fmt(totales.liquido), 'text-cuaderno-verde', 'bg-cuaderno-menta/60'],
         ].map(([l, v, c, bg]) => (
-          <div key={l} className={`${bg} rounded-xl px-3 py-3 border border-slate-100`}>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{l}</p>
-            <p className={`text-base font-black ${c} mt-0.5`}>{v}</p>
+          <div key={l} className={`${bg} rounded-md px-3 py-3 border border-cuaderno-renglon`}>
+            <p className="text-[13px] text-cuaderno-grafito ">{l}</p>
+            <p className={`text-[18px] ${c} mt-0.5`}>{v}</p>
           </div>
         ))}
       </div>
 
       {/* ── Configuración ── */}
-      <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-4 space-y-3">
-        <p className="text-[10px] font-black text-violet-500 uppercase tracking-widest">
+      <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+        <p className="text-[13px] text-cuaderno-tinta ">
           Configuración del libro
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Región</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Región</p>
             <select className={inp} value={config.region}
               onChange={e => setConfig(c => ({ ...c, region: e.target.value }))}>
               <option value="">Seleccionar…</option>
@@ -182,19 +183,19 @@ export default function LRESection() {
             </select>
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Código comuna</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Código comuna</p>
             <input className={inp} value={config.comuna} inputMode="numeric" placeholder="Ej: 13101"
               onChange={e => setConfig(c => ({ ...c, comuna: e.target.value.replace(/\D/g, '') }))} />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCAF</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">CCAF</p>
             <select className={inp} value={config.ccaf}
               onChange={e => setConfig(c => ({ ...c, ccaf: Number(e.target.value) }))}>
               {Object.entries(COD_CCAF).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Ley 16.744</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-1">Ley 16.744</p>
             <select className={inp} value={config.mutual}
               onChange={e => setConfig(c => ({ ...c, mutual: Number(e.target.value) }))}>
               {Object.entries(COD_MUTUAL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -203,12 +204,12 @@ export default function LRESection() {
         </div>
         <div className="flex items-center gap-3">
           <button onClick={guardarConfig} disabled={guardandoCfg}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white disabled:opacity-40">
+            className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40">
             {guardandoCfg ? 'Guardando…' : 'Guardar configuración'}
           </button>
-          {cfgOk && <span className="text-[11px] font-bold text-emerald-600">Guardado</span>}
+          {cfgOk && <span className="text-[14px] text-cuaderno-verde">Guardado</span>}
         </div>
-        <p className="text-[11px] text-slate-400 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito leading-snug">
           Región y comuna son de <strong>prestación de los servicios</strong>, no del domicilio de la
           empresa. Si un contrato tiene faena en otra región, se define en el contrato
           (<code>lreRegion</code>, <code>lreComuna</code>) y manda sobre esto. Los códigos de comuna
@@ -217,8 +218,8 @@ export default function LRESection() {
       </div>
 
       {!ind.cargando && !ind.utmCargada && (
-        <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-bold text-red-800">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-roja">
             La UTM de {MESES[parseInt(mes) - 1]} {anio} no está cargada: el impuesto único se estaría declarando con un
             valor de respaldo. La descarga queda bloqueada hasta que se cargue.
           </p>
@@ -227,33 +228,33 @@ export default function LRESection() {
 
       {/* ── Validación previa ── */}
       {loading ? (
-        <p className="text-xs text-slate-400 py-6 text-center">Cargando…</p>
+        <p className="text-[14px] text-cuaderno-grafito py-6 text-center">Cargando…</p>
       ) : filas.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-slate-50 rounded-2xl">
-          <span className="text-4xl mb-3">📘</span>
-          <p className="font-semibold">Sin liquidaciones en {MESES[parseInt(mes) - 1]} {anio}</p>
+        <div className="flex flex-col items-center justify-center py-16 text-cuaderno-grafito bg-cuaderno-papel rounded-md">
+          <span className="text-[32px] mb-3"></span>
+          <p className="">Sin liquidaciones en {MESES[parseInt(mes) - 1]} {anio}</p>
         </div>
       ) : problemas.length > 0 ? (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-black text-amber-800 mb-1.5">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-margen mb-1.5">
             {problemas.length} {problemas.length === 1 ? 'trabajador tiene' : 'trabajadores tienen'} datos incompletos
           </p>
-          <p className="text-[11px] text-amber-700 mb-3 leading-snug">
+          <p className="text-[14px] text-cuaderno-margen mb-3 leading-snug">
             La DT rechaza el archivo completo si un solo campo obligatorio viene vacío, y la
             validación puede tardar 48 horas. Completa esto antes de generar.
           </p>
           <div className="space-y-2">
             {problemas.map((p, i) => (
-              <div key={i} className="text-[11px]">
-                <span className="font-bold text-amber-900">{p.nombre}</span>
-                <span className="text-amber-600"> — falta: {p.faltan.join(' · ')}</span>
+              <div key={i} className="text-[14px]">
+                <span className=" text-cuaderno-margen">{p.nombre}</span>
+                <span className="text-cuaderno-margen"> — falta: {p.faltan.join(' · ')}</span>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
-          <p className="text-xs font-bold text-emerald-800 leading-snug">
+        <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <p className="text-[14px] text-cuaderno-verde leading-snug">
             {filas.length} {filas.length === 1 ? 'trabajador listo' : 'trabajadores listos'} para declarar.
             El archivo sale en ANSI con delimitador «;» y {COLUMNAS_LRE.length} columnas, como exige la DT.
             No lo abras en Excel antes de subirlo: al guardarlo cambia el formato y la carga falla.
@@ -263,25 +264,25 @@ export default function LRESection() {
 
       {/* ── Detalle ── */}
       {filas.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-md border border-cuaderno-renglon">
+          <table className="w-full text-[16px]">
             <thead>
-              <tr style={{ background: '#1e1b4b' }}>
+              <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                 {['Trabajador', 'RUT', 'Días trab.', 'Días lic.', 'Total haberes', 'Descuentos', 'Líquido'].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-[13px] text-cuaderno-grafito text-left">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-cuaderno-renglon">
               {filas.map((f, i) => (
-                <tr key={i} className="hover:bg-slate-50">
-                  <td className="px-3 py-2.5 font-bold text-slate-800">{f.nombre}</td>
-                  <td className="px-3 py-2.5 font-mono text-slate-500 text-xs">{f.fila[1101] || f.rut}</td>
-                  <td className="px-3 py-2.5 font-mono text-slate-500 text-xs">{f.fila[1115]}</td>
-                  <td className="px-3 py-2.5 font-mono text-sky-600 text-xs">{f.fila[1116] || '—'}</td>
-                  <td className="px-3 py-2.5 font-black text-slate-700">{fmt(f.fila[5201])}</td>
-                  <td className="px-3 py-2.5 font-black text-red-500">-{fmt(f.fila[5301])}</td>
-                  <td className="px-3 py-2.5 font-black text-emerald-600">{fmt(f.fila[5501])}</td>
+                <tr key={i} className="hover:bg-cuaderno-papel">
+                  <td className="px-3 py-2.5 text-cuaderno-tinta">{f.nombre}</td>
+                  <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">{f.fila[1101] || f.rut}</td>
+                  <td className="px-3 py-2.5 text-cuaderno-grafito text-[14px]">{f.fila[1115]}</td>
+                  <td className="px-3 py-2.5 text-cuaderno-tinta text-[14px]">{f.fila[1116] || '—'}</td>
+                  <td className="px-3 py-2.5 text-cuaderno-tinta"><Cifra valor={f.fila[5201]} escala="pesos" color="heredar" vacio="0" /></td>
+                  <td className="px-3 py-2.5 text-cuaderno-roja">-<Cifra valor={f.fila[5301]} escala="pesos" color="heredar" vacio="0" /></td>
+                  <td className="px-3 py-2.5 text-cuaderno-verde"><Cifra valor={f.fila[5501]} escala="pesos" color="heredar" vacio="0" /></td>
                 </tr>
               ))}
             </tbody>
@@ -289,7 +290,7 @@ export default function LRESection() {
         </div>
       )}
 
-      <p className="text-[11px] text-slate-400 leading-snug">
+      <p className="text-[14px] text-cuaderno-grafito leading-snug">
         Plazo: hasta la medianoche del día 15 del mes siguiente al pago de la remuneración. Si cae
         domingo o festivo, corre al día hábil siguiente. Se puede rectificar sin límite mientras no
         haya otra carga del mismo mes en proceso, salvo entre el 14/02 y el 31/05 respecto de las

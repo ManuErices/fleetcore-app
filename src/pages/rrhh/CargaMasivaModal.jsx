@@ -20,6 +20,7 @@ import { liquidacionDe, calcularIUT, calcularRentaTributable, liquidacionesVigen
 import { clavePeriodoLiquidacion, snapshotCentroCosto } from './periodo';
 import { useItemsPago, ITEM_DIAS, COLOR_GRUPO, grupoDe, patchItem } from './itemsPago';
 
+import { Cifra, LineaGuia } from '../finanzas/cuaderno';
 // El catálogo ya no vive acá: los ítems fijos y los que crea la empresa se
 // resuelven en `itemsPago.js`, que es el único lugar que sabe si un ítem
 // escribe en su campo propio o en el arreglo `items` de la liquidación.
@@ -197,24 +198,24 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
 
       {resultado ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-6 text-center">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-5 py-6 text-center">
+            <div className="w-11 h-11 rounded-md bg-cuaderno-menta flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-cuaderno-verde" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
             </div>
-            <p className="text-sm font-black text-slate-800">{resultado.item} cargado</p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-[16px] text-cuaderno-tinta">{resultado.item} cargado</p>
+            <p className="text-[14px] text-cuaderno-grafito mt-1">
               {resultado.creadas} liquidación(es) creada(s) · {resultado.actualizadas} actualizada(s)
               {resultado.omitidas?.length > 0 && ` · ${resultado.omitidas.length} omitida(s) por estar pagada(s) (usa reliquidación): ${resultado.omitidas.join(', ')}`}
             </p>
           </div>
           <div className="flex justify-center gap-3">
             <button onClick={() => setResultado(null)}
-              className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
+              className="px-5 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors">
               Cargar otro ítem
             </button>
             <button onClick={cerrar}
-              className="px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm rounded-xl transition-colors">
+              className="px-5 py-2.5 bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md transition-colors">
               Cerrar
             </button>
           </div>
@@ -224,26 +225,26 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
 
           {/* Ítem */}
           <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Ítem de pago</p>
+            <p className="text-[13px] text-cuaderno-grafito mb-2">Ítem de pago</p>
             <div className="flex flex-wrap gap-1.5">
               {ITEMS_PAGO.map(i => {
                 const c = COLOR_GRUPO[grupoDe(i.tipo)] || COLOR_GRUPO.Base;
                 const on = i.id === itemId;
                 return (
                   <button key={i.id} onClick={() => { setItemId(i.id); limpiar(); }}
-                    className="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all"
+                    className="px-3 py-1.5 rounded-md text-[14px] transition-all"
                     style={on
-                      ? { background: c.text, color: '#fff' }
+                      ? { background: c.text, color: '#1F2B45' }
                       : { background: c.bg, color: c.text }}>
                     {i.label}
                   </button>
                 );
               })}
             </div>
-            <p className="text-[11px] text-slate-400 mt-1.5">
-              <span className="font-bold" style={{ color: g.text }}>{grupo}</span>
+            <p className="text-[14px] text-cuaderno-grafito mt-1.5">
+              <span className="" style={{ color: g.text }}>{grupo}</span>
               {item.fijo
-                ? <>{' · se guarda en '}<span className="font-mono">{item.campo}</span></>
+                ? <>{' · se guarda en '}<span className="">{item.campo}</span></>
                 : <>{' · ítem de la empresa'}{item.prorratea ? ' · se prorratea por días trabajados' : ''}</>}
             </p>
           </div>
@@ -271,47 +272,47 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
             <input className={inp + ' flex-1'} placeholder="Buscar por nombre, RUT o cargo…"
               value={busqueda} onChange={e => setBusqueda(e.target.value)} />
             <button onClick={aplicarATodos} disabled={!elegibles.length}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-600 whitespace-nowrap transition-colors">
+              className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador disabled:opacity-40 text-cuaderno-tinta whitespace-nowrap transition-colors">
               Aplicar a los {elegibles.length} visibles
             </button>
             <button onClick={limpiar}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-500 whitespace-nowrap transition-colors">
+              className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-grafito whitespace-nowrap transition-colors">
               Limpiar
             </button>
           </div>
 
           {/* Tabla */}
-          <div className="overflow-auto rounded-xl border border-slate-100" style={{ maxHeight: 340 }}>
-            <table className="w-full text-xs">
+          <div className="overflow-auto rounded-md border border-cuaderno-renglon" style={{ maxHeight: 340 }}>
+            <table className="w-full text-[14px]">
               <thead className="sticky top-0">
-                <tr style={{ background: '#1e1b4b' }}>
+                <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                   {['Trabajador', 'Cargo', 'Centro de costo',
                     `${item.label} (${item.unidad})`,
                     ...(item.auxiliar ? [item.auxiliar.label] : []),
                     ''].map((h, i) => (
-                    <th key={i} className="px-3 py-2 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left whitespace-nowrap">{h}</th>
+                    <th key={i} className="px-3 py-2 text-[13px] text-cuaderno-grafito text-left whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-50 bg-white">
+              <tbody className="divide-y divide-cuaderno-renglon bg-cuaderno-hoja">
                 {filas.map(f => {
                   const sinContrato = !f._contrato;
                   return (
-                    <tr key={f.id} className={sinContrato ? 'bg-slate-50/70' : ''}>
+                    <tr key={f.id} className={sinContrato ? 'bg-cuaderno-papel/70' : ''}>
                       <td className="px-3 py-1.5">
-                        <p className="font-bold text-slate-700">{f.apellidoPaterno} {f.nombre}</p>
-                        <p className="text-[10px] text-slate-400 font-mono">{f.rut}</p>
+                        <p className=" text-cuaderno-tinta">{f.apellidoPaterno} {f.nombre}</p>
+                        <p className="text-[13px] text-cuaderno-grafito ">{f.rut}</p>
                       </td>
-                      <td className="px-3 py-1.5 text-slate-500 max-w-[150px] truncate">{f.cargo || '—'}</td>
-                      <td className="px-3 py-1.5 text-slate-500 max-w-[130px] truncate">
-                        {f.centroCostoNombre || f.centroCosto || <span className="text-amber-600">Sin centro</span>}
+                      <td className="px-3 py-1.5 text-cuaderno-grafito max-w-[150px] truncate">{f.cargo || '—'}</td>
+                      <td className="px-3 py-1.5 text-cuaderno-grafito max-w-[130px] truncate">
+                        {f.centroCostoNombre || f.centroCosto || <span className="text-cuaderno-margen">Sin centro</span>}
                       </td>
                       <td className="px-3 py-1.5">
                         {sinContrato ? (
-                          <span className="text-[11px] text-slate-400 italic">Sin contrato vigente</span>
+                          <span className="text-[14px] text-cuaderno-grafito italic">Sin contrato vigente</span>
                         ) : (
                           <input
-                            className="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-mono focus:outline-none focus:border-violet-400"
+                            className="w-24 px-2 py-1 border border-cuaderno-renglon rounded-md text-right focus:outline-none focus:border-cuaderno-tinta"
                             value={valores[f.id] || ''} inputMode="numeric"
                             onChange={e => setValor(f.id, e.target.value)}
                             placeholder="0" />
@@ -321,7 +322,7 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                         <td className="px-3 py-1.5">
                           {!sinContrato && (
                             <input
-                              className="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-mono focus:outline-none focus:border-violet-400"
+                              className="w-24 px-2 py-1 border border-cuaderno-renglon rounded-md text-right focus:outline-none focus:border-cuaderno-tinta"
                               value={aux[f.id] || ''} inputMode="numeric"
                               onChange={e => setAuxiliar(f.id, e.target.value)}
                               placeholder="0" />
@@ -331,7 +332,7 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                       <td className="px-3 py-1.5 text-right">
                         {!sinContrato && (
                           <button onClick={() => abrirPreview(f)} title="Previsualizar liquidación"
-                            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-violet-100 hover:text-violet-700 text-slate-500 inline-flex items-center justify-center transition-all">
+                            className="w-7 h-7 rounded-md bg-cuaderno-papel hover:bg-cuaderno-lavanda hover:text-cuaderno-tinta text-cuaderno-grafito inline-flex items-center justify-center transition-all">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                               <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -343,27 +344,27 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                   );
                 })}
                 {filas.length === 0 && (
-                  <tr><td colSpan={6} className="px-3 py-8 text-center text-slate-300">Ningún trabajador con esos filtros</td></tr>
+                  <tr><td colSpan={6} className="px-3 py-8 text-center text-cuaderno-columna">Ningún trabajador con esos filtros</td></tr>
                 )}
               </tbody>
             </table>
           </div>
 
           {filas.length > elegibles.length && (
-            <p className="text-[11px] text-amber-600">
+            <p className="text-[14px] text-cuaderno-margen">
               {filas.length - elegibles.length} sin contrato vigente: no se les puede cargar el ítem
               porque no hay sueldo base del cual partir.
             </p>
           )}
 
           <div className="flex justify-between items-center gap-3 pt-1">
-            <p className="text-xs text-slate-500">
+            <p className="text-[14px] text-cuaderno-grafito">
               {conValor.length > 0
                 ? `${conValor.length} persona${conValor.length !== 1 ? 's' : ''} con valor cargado`
                 : 'Escribe los valores en la columna'}
             </p>
             <button onClick={guardar} disabled={!conValor.length || guardando}
-              className="px-5 py-2.5 bg-violet-600 hover:bg-violet-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm rounded-xl transition-colors">
+              className="px-5 py-2.5 bg-cuaderno-tinta hover:bg-cuaderno-tinta disabled:bg-cuaderno-separador disabled:text-cuaderno-grafito text-cuaderno-hoja text-[16px] rounded-md transition-colors">
               {guardando ? 'Guardando…' : `Guardar ${item.label}`}
             </button>
           </div>
@@ -373,15 +374,15 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
       {/* Previsualización — mismo cálculo que genera el PDF, sin escribir nada */}
       {preview && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4"
-          style={{ background: 'rgba(15,12,41,0.6)' }} onClick={() => setPreview(null)}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto"
+          style={{ background: 'rgba(31,43,69,0.6)' }} onClick={() => setPreview(null)}>
+          <div className="bg-cuaderno-hoja rounded-md w-full max-w-lg max-h-[85vh] overflow-y-auto"
             onClick={e => e.stopPropagation()}>
-            <div className="px-5 py-4" style={{ background: 'linear-gradient(135deg,#0f0c29,#302b63)' }}>
-              <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Previsualización de la liquidación</p>
-              <p className="text-base font-black text-white mt-0.5">
+            <div className="px-5 py-4" style={{ background: '#F5F8EF' }}>
+              <p className="text-[13px] text-cuaderno-grafito">Previsualización de la liquidación</p>
+              <p className="text-[18px] text-cuaderno-tinta mt-0.5">
                 {preview.fila.nombre} {preview.fila.apellidoPaterno}
               </p>
-              <p className="text-[11px] text-violet-200/70">{MESES[parseInt(mes) - 1]} {anio} · no guardado</p>
+              <p className="text-[14px] text-cuaderno-tinta/70">{MESES[parseInt(mes) - 1]} {anio} · no guardado</p>
             </div>
 
             <div className="p-5 space-y-3">
@@ -392,18 +393,18 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                   ['Imponible', Math.round(preview.calc.imponible).toLocaleString('es-CL')],
                   ['Tributable', Math.round(preview.trib).toLocaleString('es-CL')],
                 ].map(([l, v]) => (
-                  <div key={l} className="rounded-lg px-2 py-1.5 text-center" style={{ background: '#f3f0ff' }}>
-                    <p className="text-[9px] font-black uppercase" style={{ color: '#6d28d9' }}>{l}</p>
-                    <p className="text-xs font-bold text-slate-700 mt-0.5">{v}</p>
+                  <div key={l} className="rounded-md px-2 py-1.5 text-center" style={{ borderBottom: '1.5px solid #1F2B45' }}>
+                    <p className="text-[13px] " style={{ color: '#1F2B45' }}>{l}</p>
+                    <p className="text-[14px] text-cuaderno-tinta mt-0.5">{v}</p>
                   </div>
                 ))}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest px-2 py-1.5 rounded-t"
-                    style={{ background: '#f3f0ff', color: '#6d28d9' }}>Haberes</p>
-                  <table className="w-full text-[11px]">
+                  <p className="text-[13px] px-2 py-1.5 rounded-t"
+                    style={{ color: '#1F2B45' }}>Haberes</p>
+                  <table className="w-full text-[14px]">
                     <tbody>
                       {[
                         ['Sueldo Base', preview.calc.base],
@@ -419,20 +420,20 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                           .filter(i => i.tipo !== 'descuento')
                           .map(i => [i.nombre, i.montoCalc]),
                       ].filter(([, v]) => v > 0).map(([l, v]) => (
-                        <tr key={l}><td className="px-2 py-1 border-b border-slate-50 text-slate-600">{l}</td>
-                          <td className="px-2 py-1 border-b border-slate-50 text-right font-mono font-semibold">{fmt(v)}</td></tr>
+                        <tr key={l}><td className="px-2 py-1 border-b border-cuaderno-renglon text-cuaderno-tinta">{l}</td>
+                          <td className="px-2 py-1 border-b border-cuaderno-renglon text-right "><Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></td></tr>
                       ))}
-                      <tr style={{ background: '#f3f0ff' }}>
-                        <td className="px-2 py-1 font-black text-slate-700">TOTAL</td>
-                        <td className="px-2 py-1 text-right font-mono font-black">{fmt(preview.calc.imponible + preview.calc.noImponible)}</td>
+                      <tr style={{ borderBottom: '1.5px solid #1F2B45' }}>
+                        <td className="px-2 py-1 text-cuaderno-tinta">TOTAL</td>
+                        <td className="px-2 py-1 text-right "><Cifra valor={preview.calc.imponible + preview.calc.noImponible} escala="pesos" color="heredar" vacio="0" /></td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest px-2 py-1.5 rounded-t"
-                    style={{ background: '#f3f0ff', color: '#6d28d9' }}>Descuentos</p>
-                  <table className="w-full text-[11px]">
+                  <p className="text-[13px] px-2 py-1.5 rounded-t"
+                    style={{ color: '#1F2B45' }}>Descuentos</p>
+                  <table className="w-full text-[14px]">
                     <tbody>
                       {[
                         ['AFP', preview.calc.afpM],
@@ -446,32 +447,31 @@ export default function CargaMasivaModal({ isOpen, onClose, trabajadores, contra
                           .filter(i => i.tipo === 'descuento')
                           .map(i => [i.nombre, i.montoCalc]),
                       ].filter(([, v]) => v > 0).map(([l, v]) => (
-                        <tr key={l}><td className="px-2 py-1 border-b border-slate-50 text-slate-600">{l}</td>
-                          <td className="px-2 py-1 border-b border-slate-50 text-right font-mono font-semibold">{fmt(v)}</td></tr>
+                        <tr key={l}><td className="px-2 py-1 border-b border-cuaderno-renglon text-cuaderno-tinta">{l}</td>
+                          <td className="px-2 py-1 border-b border-cuaderno-renglon text-right "><Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></td></tr>
                       ))}
-                      <tr style={{ background: '#f3f0ff' }}>
-                        <td className="px-2 py-1 font-black text-slate-700">TOTAL</td>
-                        <td className="px-2 py-1 text-right font-mono font-black">{fmt(preview.calc.totalDescuentos + preview.iut + preview.calc.descAdicional + preview.calc.anticipo + (preview.calc.itemsDesc || 0))}</td>
+                      <tr style={{ borderBottom: '1.5px solid #1F2B45' }}>
+                        <td className="px-2 py-1 text-cuaderno-tinta">TOTAL</td>
+                        <td className="px-2 py-1 text-right "><Cifra valor={preview.calc.totalDescuentos + preview.iut + preview.calc.descAdicional + preview.calc.anticipo + (preview.calc.itemsDesc || 0)} escala="pesos" color="heredar" vacio="0" /></td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
               </div>
 
-              <div className="rounded-xl px-4 py-3 flex items-center justify-between" style={{ background: '#5b21b6' }}>
-                <span className="text-[11px] font-black uppercase tracking-widest text-violet-200">Alcance líquido</span>
-                <span className="text-lg font-black text-white">{fmt(preview.liquido)}</span>
-              </div>
+              <LineaGuia etiqueta="Alcance líquido" className="text-[20px]">
+                <Cifra valor={preview.liquido} escala="pesos" raya="total" vacio="0" />
+              </LineaGuia>
 
               {!preview.calc.afpResuelta && (
-                <p className="text-[11px] text-amber-600">
+                <p className="text-[14px] text-cuaderno-margen">
                   Este trabajador no tiene AFP en su ficha: la cotización se calculó con una tasa por defecto.
                 </p>
               )}
 
               <div className="flex justify-end">
                 <button onClick={() => setPreview(null)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors">
+                  className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors">
                   Cerrar
                 </button>
               </div>

@@ -22,7 +22,7 @@ const TIPOS = Object.values(TIPOS_ITEM_PAGO);
 function Chip({ tipo }) {
   const c = colorDe(tipo);
   return (
-    <span className="px-2 py-0.5 rounded-lg text-[10px] font-black whitespace-nowrap"
+    <span className="px-2 py-0.5 rounded-md text-[13px] whitespace-nowrap"
       style={{ background: c.bg, color: c.text }}>
       {grupoDe(tipo)}
     </span>
@@ -81,8 +81,8 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
       <div className="space-y-5">
 
         {/* ── Alta / edición ── */}
-        <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-4 space-y-3">
-          <p className="text-[10px] font-black text-violet-500 uppercase tracking-widest">
+        <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+          <p className="text-[13px] text-cuaderno-tinta ">
             {editId ? 'Editando ítem' : 'Nuevo ítem'}
           </p>
 
@@ -93,12 +93,12 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
               onKeyDown={e => { if (e.key === 'Enter') guardar(); }} />
             <div className="flex gap-2">
               <button onClick={guardar} disabled={!nombre.trim() || duplicado || guardando}
-                className="px-4 py-2.5 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white disabled:opacity-40 transition-colors whitespace-nowrap">
+                className="px-4 py-2.5 rounded-md text-[16px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40 transition-colors whitespace-nowrap">
                 {editId ? 'Guardar' : 'Agregar'}
               </button>
               {editId && (
                 <button onClick={limpiar}
-                  className="px-3 py-2.5 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 transition-colors">
+                  className="px-3 py-2.5 rounded-md text-[16px] bg-cuaderno-hoja border border-cuaderno-renglon text-cuaderno-grafito hover:bg-cuaderno-papel transition-colors">
                   Cancelar
                 </button>
               )}
@@ -110,8 +110,8 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
               const on = t.id === tipo;
               return (
                 <button key={t.id} onClick={() => setTipo(t.id)}
-                  className="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all"
-                  style={on ? { background: t.text, color: '#fff' } : { background: t.bg, color: t.text }}>
+                  className="px-3 py-1.5 rounded-md text-[14px] transition-all"
+                  style={on ? { background: t.text, color: '#1F2B45' } : { background: t.bg, color: t.text }}>
                   {t.label}
                 </button>
               );
@@ -120,20 +120,20 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
 
           <label className="flex items-start gap-2 cursor-pointer">
             <input type="checkbox" checked={prorratea} onChange={e => setProrratea(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-violet-600" />
-            <span className="text-[11px] text-slate-500 leading-snug">
-              <strong className="text-slate-700">Prorratear por días trabajados.</strong>{' '}
+              className="mt-0.5 w-4 h-4 rounded accent-cuaderno-tinta" />
+            <span className="text-[14px] text-cuaderno-grafito leading-snug">
+              <strong className="text-cuaderno-tinta">Prorratear por días trabajados.</strong>{' '}
               Actívalo en montos fijos mensuales (bono de zona, responsabilidad). Déjalo apagado
               en bonos variables, que ya vienen calculados sobre lo efectivamente ganado.
             </span>
           </label>
 
           {duplicado && nombre.trim() && (
-            <p className="text-[11px] font-bold text-amber-600">Ya existe un ítem con ese nombre.</p>
+            <p className="text-[14px] text-cuaderno-margen">Ya existe un ítem con ese nombre.</p>
           )}
-          {error && <p className="text-[11px] font-bold text-red-600">{error}</p>}
+          {error && <p className="text-[14px] text-cuaderno-roja">{error}</p>}
 
-          <p className="text-[11px] text-slate-400 leading-snug border-t border-violet-100 pt-2.5">
+          <p className="text-[14px] text-cuaderno-grafito leading-snug border-t border-cuaderno-columna pt-2.5">
             La clasificación define si el monto entra a la base imponible (AFP, salud, cesantía,
             gratificación e impuesto) o si se paga libre de cotizaciones. Cambiarla después no
             altera las liquidaciones ya emitidas — solo las que se carguen desde ese momento.
@@ -142,36 +142,36 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
 
         {/* ── Ítems de la empresa ── */}
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+          <p className="text-[13px] text-cuaderno-grafito mb-2">
             Ítems de la empresa {itemsCustom.length > 0 && `(${itemsCustom.length})`}
           </p>
 
           {loading ? (
-            <p className="text-xs text-slate-400 py-4 text-center">Cargando…</p>
+            <p className="text-[14px] text-cuaderno-grafito py-4 text-center">Cargando…</p>
           ) : itemsCustom.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 py-8 text-center">
-              <p className="text-sm font-bold text-slate-400">Todavía no hay ítems propios</p>
-              <p className="text-xs text-slate-400 mt-1">
+            <div className="rounded-md border border-dashed border-cuaderno-renglon py-8 text-center">
+              <p className="text-[16px] text-cuaderno-grafito">Todavía no hay ítems propios</p>
+              <p className="text-[14px] text-cuaderno-grafito mt-1">
                 Crea el primero arriba y aparecerá en la carga masiva y en cada liquidación.
               </p>
             </div>
           ) : (
-            <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+            <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
               {itemsCustom.map(item => (
-                <div key={item.id} className="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-50/70">
+                <div key={item.id} className="flex items-center gap-3 px-3 py-2.5 hover:bg-cuaderno-papel/70">
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-slate-700 text-sm truncate">{item.nombre}</p>
+                    <p className=" text-cuaderno-tinta text-[16px] truncate">{item.nombre}</p>
                     {item.prorratea && (
-                      <p className="text-[10px] text-slate-400">Se prorratea por días trabajados</p>
+                      <p className="text-[13px] text-cuaderno-grafito">Se prorratea por días trabajados</p>
                     )}
                   </div>
                   <Chip tipo={item.tipo} />
                   <button onClick={() => editar(item)}
-                    className="text-[11px] font-bold text-violet-600 hover:text-violet-800 px-2 py-1">
+                    className="text-[14px] text-cuaderno-tinta hover:text-cuaderno-tinta px-2 py-1">
                     Editar
                   </button>
                   <button onClick={() => setConfirmar(item)}
-                    className="text-[11px] font-bold text-slate-400 hover:text-red-600 px-2 py-1">
+                    className="text-[14px] text-cuaderno-grafito hover:text-cuaderno-roja px-2 py-1">
                     Archivar
                   </button>
                 </div>
@@ -182,21 +182,21 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
 
         {/* ── Ítems del sistema ── */}
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+          <p className="text-[13px] text-cuaderno-grafito mb-2">
             Ítems del sistema — no editables
           </p>
           <div className="flex flex-wrap gap-1.5">
             {ITEMS_FIJOS.map(i => {
               const c = colorDe(i.tipo);
               return (
-                <span key={i.id} className="px-2.5 py-1 rounded-lg text-[11px] font-bold"
+                <span key={i.id} className="px-2.5 py-1 rounded-md text-[14px] "
                   style={{ background: c.bg, color: c.text }}>
                   {i.label}
                 </span>
               );
             })}
           </div>
-          <p className="text-[11px] text-slate-400 mt-2 leading-snug">
+          <p className="text-[14px] text-cuaderno-grafito mt-2 leading-snug">
             Tienen campo propio en la liquidación y tratamiento particular en el PDF, en Previred
             y en los asientos contables, por eso no se pueden renombrar ni reclasificar.
           </p>
@@ -204,21 +204,21 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
 
         {/* ── Confirmación de archivado ── */}
         {confirmar && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
-            <p className="text-sm font-black text-amber-800">
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4">
+            <p className="text-[16px] text-cuaderno-margen">
               ¿Archivar «{confirmar.nombre}»?
             </p>
-            <p className="text-xs text-amber-700 mt-1 leading-snug">
+            <p className="text-[14px] text-cuaderno-margen mt-1 leading-snug">
               Deja de aparecer al cargar liquidaciones nuevas. Las liquidaciones que ya lo
               tienen no se tocan: conservan el nombre y el monto con que se emitieron.
             </p>
             <div className="flex gap-2 mt-3">
               <button onClick={() => archivar(confirmar)} disabled={guardando}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-40">
+                className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja disabled:opacity-40">
                 Archivar
               </button>
               <button onClick={() => setConfirmar(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-amber-200 text-amber-700">
+                className="px-4 py-2 rounded-md text-[14px] bg-cuaderno-hoja border border-cuaderno-columna text-cuaderno-margen">
                 Cancelar
               </button>
             </div>
@@ -227,7 +227,7 @@ export default function ItemsPagoModal({ isOpen, onClose }) {
 
         <div className="flex justify-end pt-1">
           <button onClick={cerrar}
-            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
+            className="px-5 py-2.5 rounded-md text-[16px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta transition-colors">
             Cerrar
           </button>
         </div>

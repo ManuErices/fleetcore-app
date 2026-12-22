@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { paramsDe } from './parametros';
+import { ModalCuaderno, Boton, Campo, Nota, IconoCerrar, IconoBajar, BarraProporcion } from '../finanzas/cuaderno';
 
 // ─────────────────────────────────────────────────────────────
 // CONSTANTES GLOBALES RRHH
@@ -101,13 +102,13 @@ export const CAUSALES_TERMINO = [
 export const CAUSALES_SIN_INDEMNIZACION = ['160-1','160-3','160-4','160-7'];
 
 export const COLORES_AREA = {
-  'GERENCIA':                                     { bg:'#1e1b4b', light:'#eef2ff', text:'#312e81' },
-  'DPTO. DE OPERACIONES':                         { bg:'#7c3aed', light:'#f3f0ff', text:'#6d28d9' },
-  'DPTO. MAQUINARIA':                             { bg:'#f59e0b', light:'#fef3c7', text:'#92400e' },
-  'DPTO. OFICINA TÉCNICA':                        { bg:'#0ea5e9', light:'#e0f2fe', text:'#0369a1' },
-  'DPTO. ADMINISTRACIÓN Y RRHH':                  { bg:'#ec4899', light:'#fce7f3', text:'#9d174d' },
-  'DPTO. FINANZAS Y CONTABILIDAD':                { bg:'#10b981', light:'#d1fae5', text:'#065f46' },
-  'DPTO. PREVENCIÓN DE RIESGOS Y MEDIO AMBIENTE': { bg:'#ef4444', light:'#fee2e2', text:'#991b1b' },
+  'GERENCIA':                                     { bg:'#1F2B45', light:'#C9D6E6', text:'#1F2B45' },
+  'DPTO. DE OPERACIONES':                         { bg:'#1F2B45', light:'#DCD6F0', text:'#1F2B45' },
+  'DPTO. MAQUINARIA':                             { bg:'#C9665A', light:'#F7DCC4', text:'#C9665A' },
+  'DPTO. OFICINA TÉCNICA':                        { bg:'#1F2B45', light:'#C9D6E6', text:'#1F2B45' },
+  'DPTO. ADMINISTRACIÓN Y RRHH':                  { bg:'#A3302A', light:'#DCD6F0', text:'#A3302A' },
+  'DPTO. FINANZAS Y CONTABILIDAD':                { bg:'#2F6B4F', light:'#CFE8D5', text:'#2F6B4F' },
+  'DPTO. PREVENCIÓN DE RIESGOS Y MEDIO AMBIENTE': { bg:'#A3302A', light:'#F5CFCB', text:'#A3302A' },
 };
 
 // Tabla del Impuesto Único de Segunda Categoría (Art. 43 LIR), vigente desde
@@ -140,12 +141,12 @@ export const TIPOS_ANEXO = [
 ];
 
 export const ESTADOS_DIA = {
-  trabajado:  { label:'Trabajado',   color:'#10b981', bg:'#d1fae5' },
-  ausente:    { label:'Ausente',     color:'#ef4444', bg:'#fee2e2' },
-  feriado:    { label:'Feriado',     color:'#3b82f6', bg:'#dbeafe' },
-  vacaciones: { label:'Vacaciones',  color:'#8b5cf6', bg:'#ede9fe' },
-  licencia:   { label:'Licencia',    color:'#f59e0b', bg:'#fef3c7' },
-  permiso:    { label:'Permiso',     color:'#64748b', bg:'#f1f5f9' },
+  trabajado:  { label:'Trabajado',   color:'#2F6B4F', bg:'#CFE8D5' },
+  ausente:    { label:'Ausente',     color:'#A3302A', bg:'#F5CFCB' },
+  feriado:    { label:'Feriado',     color:'#1F2B45', bg:'#C9D6E6' },
+  vacaciones: { label:'Vacaciones',  color:'#1F2B45', bg:'#DCD6F0' },
+  licencia:   { label:'Licencia',    color:'#C9665A', bg:'#F7DCC4' },
+  permiso:    { label:'Permiso',     color:'#5F635B', bg:'#C9D6E6' },
 };
 
 // ── Ítems de pago personalizados ─────────────────────────────────────────────
@@ -154,9 +155,9 @@ export const ESTADOS_DIA = {
 // Los tres tipos son los únicos que el cálculo sabe tratar — no agregar un
 // cuarto sin tocar `calcularLiquidacion`.
 export const TIPOS_ITEM_PAGO = {
-  imponible:   { id: 'imponible',   label: 'Haber imponible',    grupo: 'Imponible',    bg: '#f3f0ff', text: '#6d28d9' },
-  noImponible: { id: 'noImponible', label: 'Haber no imponible', grupo: 'No imponible', bg: '#ecfdf5', text: '#047857' },
-  descuento:   { id: 'descuento',   label: 'Descuento',          grupo: 'Descuento',    bg: '#fef2f2', text: '#b91c1c' },
+  imponible:   { id: 'imponible',   label: 'Haber imponible',    grupo: 'Imponible',    bg: '#DCD6F0', text: '#1F2B45' },
+  noImponible: { id: 'noImponible', label: 'Haber no imponible', grupo: 'No imponible', bg: '#CFE8D5', text: '#2F6B4F' },
+  descuento:   { id: 'descuento',   label: 'Descuento',          grupo: 'Descuento',    bg: '#F5CFCB', text: '#A3302A' },
 };
 
 /**
@@ -301,7 +302,9 @@ export function codigoTipoCuenta(valor) {
   return TIPOS_CUENTA_BANCO[String(valor).trim()] || '';
 }
 
-export const inp = 'w-full px-3.5 py-2.5 bg-white/80 border border-slate-200/80 rounded-xl focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 text-slate-800 text-sm transition-all placeholder:text-slate-300 shadow-sm';
+// Campo de texto suelto: el mismo renglón subrayado de <Campo> del cuaderno,
+// para los formularios que todavía arman su <input className={inp}>.
+export const inp = 'w-full min-h-[40px] px-1 bg-transparent border-0 border-b-[1.5px] border-cuaderno-tinta/70 focus:outline-none focus:border-cuaderno-tinta text-cuaderno-tinta text-[17px] placeholder:text-cuaderno-grafito/60 disabled:opacity-60';
 
 // ─────────────────────────────────────────────────────────────
 // UTILIDADES
@@ -397,29 +400,27 @@ export function SelectorTrabajadorModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={titulo} subtitle={subtitulo} maxWidth="max-w-xl">
       <div className="space-y-3">
-        <input autoFocus className={inp} placeholder="Nombre, RUT o cargo…"
+        <Campo autoFocus aria-label="Buscar trabajador" placeholder="Nombre, RUT o cargo"
           value={q} onChange={e => setQ(e.target.value)} />
 
-        <p className="text-[11px] font-bold text-slate-400">
+        <p className="m-0 text-[14px] text-cuaderno-grafito">
           {lista.length} de {trabajadores.length}
         </p>
 
         {/* Alto acotado: la lista completa haría del modal un scroll infinito y
             el buscador quedaría fuera de vista justo cuando se necesita. */}
-        <div className="max-h-[52vh] overflow-y-auto rounded-xl border border-slate-100 divide-y divide-slate-50">
+        <div className="max-h-[52vh] overflow-y-auto border-t border-cuaderno-renglon divide-y divide-cuaderno-renglon">
           {lista.length === 0 ? (
-            <p className="text-sm text-slate-400 text-center py-10">{vacio}</p>
+            <p className="m-0 text-[17px] text-cuaderno-grafito text-center py-10">{vacio}</p>
           ) : lista.map(t => (
-            <button key={t.id} onClick={() => { onSelect?.(t); onClose?.(); }}
-              className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-violet-50 transition-colors text-left">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-black text-[10px] flex-shrink-0">
-                {(t.nombre?.[0] || '')}{(t.apellidoPaterno?.[0] || '')}
-              </div>
+            <button key={t.id} type="button" onClick={() => { onSelect?.(t); onClose?.(); }}
+              className="w-full flex items-center gap-3 px-2 py-2.5 hover:bg-cuaderno-papel text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cuaderno-tinta/40">
+              <Iniciales nombre={t.nombre} apellido={t.apellidoPaterno} />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-slate-800 truncate">
+                <p className="m-0 text-[17px] leading-tight text-cuaderno-tinta truncate">
                   {t.nombre} {t.apellidoPaterno}
                 </p>
-                <p className="text-[11px] text-slate-400 truncate font-mono">{t.rut || '—'}</p>
+                <p className="m-0 text-[14px] text-cuaderno-grafito truncate">{t.rut || '—'}</p>
               </div>
               {meta && <div className="flex-shrink-0">{meta(t)}</div>}
             </button>
@@ -430,8 +431,23 @@ export function SelectorTrabajadorModal({
   );
 }
 
-/** Modal base con overlay, header degradado y botón cerrar */
-export function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-2xl' }) {
+/** Iniciales en un círculo a lápiz (en vez del avatar de color). */
+export function Iniciales({ nombre = '', apellido = '', tamano = 'w-9 h-9 text-[15px]' }) {
+  return (
+    <span aria-hidden="true"
+      className={`${tamano} rounded-full border-[1.5px] border-cuaderno-tinta/70 flex items-center justify-center flex-shrink-0 text-cuaderno-tinta`}>
+      {(nombre?.[0] || '').toUpperCase()}{(apellido?.[0] || '').toUpperCase()}
+    </span>
+  );
+}
+
+/**
+ * Modal de RRHH: la misma tarjeta índice de Finanzas y Contabilidad (papel
+ * claro, doble línea roja bajo el título). Se conserva la firma de siempre
+ * (isOpen, title, subtitle, maxWidth) para no tocar cada pantalla que lo usa.
+ * No se cierra al hacer clic afuera: casi todos son formularios largos.
+ */
+export function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-2xl', pie }) {
   useEffect(() => {
     if (isOpen) document.body.style.overflow = 'hidden';
     else        document.body.style.overflow = '';
@@ -439,28 +455,9 @@ export function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = '
   }, [isOpen]);
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative flex items-start justify-center min-h-full p-4 pt-10 pb-10">
-      <div className={`relative bg-white rounded-2xl shadow-2xl w-full ${maxWidth} mb-10`}
-        style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.04)' }}>
-        <div className="px-6 py-5 flex items-center justify-between"
-          style={{ background: 'linear-gradient(135deg,#1e1b4b 0%,#312e81 100%)', borderRadius: '16px 16px 0 0' }}>
-          <div>
-            <h2 className="text-base font-black text-white">{title}</h2>
-            {subtitle && <p className="text-xs text-white/60 mt-0.5">{subtitle}</p>}
-          </div>
-          <button onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <div className="p-6">{children}</div>
-      </div>
-      </div>
-    </div>
+    <ModalCuaderno titulo={title} subtitulo={subtitle} onClose={onClose} ancho={maxWidth} capa="z-50" pie={pie}>
+      {children}
+    </ModalCuaderno>
   );
 }
 
@@ -468,34 +465,22 @@ export function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = '
 export function ConfirmDialog({ isOpen, onClose, onConfirm, nombre }) {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6"
-        style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.25)' }}>
-        <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-          </svg>
-        </div>
-        <h3 className="text-base font-black text-slate-800 text-center">¿Eliminar registro?</h3>
-        {nombre && <p className="text-sm text-slate-500 text-center mt-1">{nombre}</p>}
-        <p className="text-xs text-slate-400 text-center mt-2">Esta acción no se puede deshacer.</p>
-        <div className="flex gap-3 mt-5">
-          <button onClick={onClose}
-            className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
-            Cancelar
-          </button>
-          <button onClick={() => { onConfirm?.(); onClose?.(); }}
-            className="flex-1 py-2.5 bg-red-500 hover:bg-red-600 text-white font-bold text-sm rounded-xl transition-colors">
+    <ModalCuaderno titulo="¿Eliminar registro?" subtitulo={nombre} onClose={onClose} capa="z-[60]" ancho="max-w-sm"
+      pie={
+        <div className="flex gap-2">
+          <Boton className="flex-1" onClick={onClose}>Cancelar</Boton>
+          <Boton variante="primario" className="flex-1 !bg-cuaderno-roja !border-cuaderno-roja"
+            onClick={() => { onConfirm?.(); onClose?.(); }}>
             Eliminar
-          </button>
+          </Boton>
         </div>
-      </div>
-    </div>
+      }>
+      <Nota etiqueta="Ojo:">Esta acción no se puede deshacer.</Nota>
+    </ModalCuaderno>
   );
 }
 
-/** Modal de previsualización de PDF robusto utilizando iframe */
+/** Vista previa de un PDF en un iframe, con botón para guardarlo. */
 export function PdfPreviewModal({ isOpen, onClose, url, filename }) {
   const iframeRef = useRef(null);
 
@@ -508,65 +493,48 @@ export function PdfPreviewModal({ isOpen, onClose, url, filename }) {
   if (!isOpen || !url) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col" style={{ height: '90vh' }}>
-        <div className="flex items-center justify-between px-5 py-3 border-b border-slate-200 flex-shrink-0">
-          <span className="font-semibold text-slate-800 text-sm truncate">{filename}</span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-cuaderno-tinta/30 backdrop-blur-[2px] p-4">
+      <div role="dialog" aria-modal="true" aria-label={filename}
+        className="cuaderno bg-cuaderno-tarjeta border border-cuaderno-columna/70 rounded-md w-full max-w-4xl flex flex-col" style={{ height: '90vh' }}>
+        <div className="flex items-center justify-between gap-3 px-5 py-2 border-b-[3px] border-double border-cuaderno-margen flex-shrink-0">
+          <span className="text-[18px] text-cuaderno-tinta truncate">{filename}</span>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <button
-              onClick={() => iframeRef.current?.contentWindow?.print()}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition-colors"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Guardar PDF
-            </button>
-            <button
-              onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors text-slate-400 hover:text-slate-800"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            <Boton variante="primario" onClick={() => iframeRef.current?.contentWindow?.print()}>
+              <IconoBajar tamano={14} /> Guardar PDF
+            </Boton>
+            <Boton variante="icono" aria-label="Cerrar" onClick={onClose}><IconoCerrar /></Boton>
           </div>
         </div>
-        <iframe
-          ref={iframeRef}
-          src={url}
-          className="flex-1 w-full rounded-b-2xl border-0"
-          title={filename}
-        />
+        <iframe ref={iframeRef} src={url} className="flex-1 w-full rounded-b-md border-0 bg-white" title={filename} />
       </div>
     </div>
   );
 }
 
-/** Sparkline SVG minimalista */
-export function Sparkline({ data = [], color = '#7c3aed', height = 40, width = 120 }) {
+// Colores de gráfico: solo tintas del cuaderno. Un color que llegue de afuera
+// (los datos antiguos traen hex de la paleta violeta) se respeta si ya es del
+// cuaderno; si no, se dibuja en tinta.
+const TINTA = 'rgb(var(--cuaderno-tinta))';
+
+/** Sparkline: trazo a pluma con el último punto hueco. */
+export function Sparkline({ data = [], color = TINTA, height = 40, width = 120 }) {
   if (!data || data.length < 2) return <div style={{ height, width }} />;
   const max = Math.max(...data, 1);
   const min = Math.min(...data, 0);
   const range = max - min || 1;
-  const pts = data.map((v, i) => {
-    const x = (i / (data.length - 1)) * width;
-    const y = height - ((v - min) / range) * height;
-    return `${x},${y}`;
-  }).join(' ');
+  const pts = data.map((v, i) => [(i / (data.length - 1)) * width, height - ((v - min) / range) * height]);
+  const [ux, uy] = pts.at(-1);
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
-      <polyline points={pts} fill="none" stroke={color} strokeWidth={1.5}
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible" aria-hidden="true">
+      <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={1.6}
         strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={pts.split(' ').at(-1).split(',')[0]}
-              cy={pts.split(' ').at(-1).split(',')[1]}
-              r={3} fill={color} />
+      <circle cx={ux} cy={uy} r={3} fill="rgb(var(--cuaderno-hoja))" stroke={color} strokeWidth={1.5} />
     </svg>
   );
 }
 
-/** Mini línea de área para reportes */
-export function LineaMini({ data = [], color = '#7c3aed', height = 40 }) {
+/** Línea mini para reportes: trazo a pluma con un sombreado plano muy suave. */
+export function LineaMini({ data = [], color = TINTA, height = 40 }) {
   const width = 200;
   if (!data || data.length < 2) return <div style={{ height, width }} />;
   const max = Math.max(...data, 1);
@@ -577,22 +545,16 @@ export function LineaMini({ data = [], color = '#7c3aed', height = 40 }) {
   const pts = data.map((v, i) => `${toX(i)},${toY(v)}`).join(' ');
   const areaPath = `M0,${height} ` + data.map((v, i) => `L${toX(i)},${toY(v)}`).join(' ') + ` L${width},${height} Z`;
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
-      <defs>
-        <linearGradient id={`lg-${color.replace('#','')}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity={0.18} />
-          <stop offset="100%" stopColor={color} stopOpacity={0} />
-        </linearGradient>
-      </defs>
-      <path d={areaPath} fill={`url(#lg-${color.replace('#','')})`} />
-      <polyline points={pts} fill="none" stroke={color} strokeWidth={1.5}
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible" aria-hidden="true">
+      <path d={areaPath} fill="rgb(var(--cuaderno-lavanda))" fillOpacity={0.45} />
+      <polyline points={pts} fill="none" stroke={color} strokeWidth={1.6}
         strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 /**
- * Donut chart SVG simple.
+ * Anillo de proporciones con lápices pastel y contorno a pluma.
  * segments: [{ label, value, color }]
  */
 export function DonutChart({ segments = [], size = 120, thickness = 22 }) {
@@ -607,7 +569,7 @@ export function DonutChart({ segments = [], size = 120, thickness = 22 }) {
     const gap  = circ - dash;
     const el = (
       <circle key={i} cx={cx} cy={cx} r={r}
-        fill="none" stroke={seg.color || '#7c3aed'} strokeWidth={thickness}
+        fill="none" stroke={seg.color || 'rgb(var(--cuaderno-lavanda))'} strokeWidth={thickness}
         strokeDasharray={`${dash} ${gap}`}
         strokeDashoffset={-offset}
         style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%' }} />
@@ -616,49 +578,51 @@ export function DonutChart({ segments = [], size = 120, thickness = 22 }) {
     return el;
   });
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <circle cx={cx} cy={cx} r={r} fill="none" stroke="#f1f5f9" strokeWidth={thickness} />
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+      <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgb(var(--cuaderno-renglon))" strokeWidth={thickness} />
       {arcs}
+      <circle cx={cx} cy={cx} r={r + thickness / 2} fill="none" stroke="rgb(var(--cuaderno-tinta))" strokeWidth={1} strokeOpacity={0.5} />
+      <circle cx={cx} cy={cx} r={r - thickness / 2} fill="none" stroke="rgb(var(--cuaderno-tinta))" strokeWidth={1} strokeOpacity={0.5} />
     </svg>
   );
 }
 
 /**
- * Barra horizontal con label, valor y porcentaje.
- * Props: label, sub, value, max, color, formatValue
+ * Barra horizontal con etiqueta y valor, como un trazo de resaltador.
+ * Props: label, sub, value, max, color (se ignora: va en lavanda), formatValue
  */
-export function BarraH({ label, sub, value = 0, max = 1, color = '#7c3aed', formatValue }) {
+export function BarraH({ label, sub, value, valor, max = 1, formatValue, fmt }) {
+  // Reportes la llamaba con valor/fmt y el componente esperaba value/formatValue:
+  // las barras salían en cero. Acepta ambos nombres.
+  value = value ?? valor ?? 0;
+  formatValue = formatValue ?? fmt;
   const pct = Math.min(100, Math.round((value / (max || 1)) * 100));
   const display = formatValue ? formatValue(value) : value;
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center justify-between mb-1">
-          <div className="min-w-0">
-            <span className="text-xs font-bold text-slate-700 truncate block">{label}</span>
-            {sub && <span className="text-[10px] text-slate-400">{sub}</span>}
-          </div>
-          <span className="text-xs font-black ml-2 flex-shrink-0" style={{ color }}>{display}</span>
+    <div className="min-w-0">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="min-w-0">
+          <span className="text-[16px] text-cuaderno-tinta truncate block">{label}</span>
+          {sub && <span className="text-[13px] text-cuaderno-grafito">{sub}</span>}
         </div>
-        <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-          <div className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${pct}%`, background: color }} />
-        </div>
+        <span className="text-[16px] text-cuaderno-tinta flex-shrink-0">{display}</span>
       </div>
+      <BarraProporcion pct={pct} />
     </div>
   );
 }
 
 /**
- * Tarjeta KPI compacta.
- * Props: label, valor, color, bg, sub
+ * Cifra destacada: etiqueta en grafito y el número grande a pluma, sobre un
+ * renglón. Props: label, valor, color (clase de texto), sub. `bg` se ignora:
+ * en el cuaderno no hay tarjetas de color.
  */
-export function KPICard({ label, valor, color = 'text-slate-700', bg = 'bg-white', sub }) {
+export function KPICard({ label, valor, color = 'text-cuaderno-tinta', sub }) {
   return (
-    <div className={`${bg} rounded-xl px-4 py-3 border border-slate-100 shadow-sm`}>
-      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</p>
-      <p className={`text-xl font-black ${color} mt-1 leading-tight`}>{valor ?? '—'}</p>
-      {sub && <p className="text-[10px] text-slate-400 mt-0.5">{sub}</p>}
+    <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+      <p className="m-0 text-[15px] text-cuaderno-grafito">{label}</p>
+      <p className={`m-0 text-[26px] leading-tight ${color}`}>{valor ?? '—'}</p>
+      {sub && <p className="m-0 text-[13px] text-cuaderno-grafito">{sub}</p>}
     </div>
   );
 }

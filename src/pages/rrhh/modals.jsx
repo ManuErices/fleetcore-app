@@ -14,6 +14,7 @@ import { buscarTrabajadorPorRut, fetchTrabajadores } from '../../lib/trabajadore
 import { aplicarAnexo, prorrogasDe } from './anexos';
 import { useVacaciones, resumenVacaciones } from './vacaciones';
 
+import { Cifra } from '../finanzas/cuaderno';
 const {
   inp, AREAS, AFPS, ISAPRES, TIPOS_CONTRATO, JORNADAS,
   CAUSALES_TERMINO, TIPOS_PERIODO, MESES, IMM_2026, IMM_2024,
@@ -56,17 +57,17 @@ function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-2
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 overflow-y-auto">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className={`relative bg-white rounded-2xl shadow-2xl w-full ${maxWidth} mb-10`}
-        style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.04)' }}>
-        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between"
-          style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)', borderRadius: '16px 16px 0 0' }}>
+      <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={onClose} />
+      <div className={`relative bg-cuaderno-hoja rounded-md w-full ${maxWidth} mb-10`}
+        style={{ boxShadow: 'none' }}>
+        <div className="px-6 py-5 border-b border-cuaderno-renglon flex items-center justify-between"
+          style={{ background: '#F5F8EF', borderRadius: '16px 16px 0 0' }}>
           <div>
-            <h2 className="text-base font-black text-white">{title}</h2>
-            {subtitle && <p className="text-xs text-white/60 mt-0.5">{subtitle}</p>}
+            <h2 className="text-[18px] text-cuaderno-tinta">{title}</h2>
+            {subtitle && <p className="text-[14px] text-cuaderno-grafito mt-0.5">{subtitle}</p>}
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all">
+            className="w-8 h-8 rounded-md bg-cuaderno-hoja hover:bg-cuaderno-hoja flex items-center justify-center text-cuaderno-grafito hover:text-cuaderno-tinta transition-all">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -81,8 +82,8 @@ function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-2
 function Field({ label, children, required }) {
   return (
     <div>
-      <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+      <label className="block text-[14px] text-cuaderno-grafito mb-1.5">
+        {label}{required && <span className="text-cuaderno-roja ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -92,9 +93,9 @@ function Field({ label, children, required }) {
 function Divider({ label }) {
   return (
     <div className="flex items-center gap-3 my-1">
-      <div className="flex-1 h-px bg-slate-100" />
-      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
-      <div className="flex-1 h-px bg-slate-100" />
+      <div className="flex-1 h-px bg-cuaderno-papel" />
+      <span className="text-[13px] text-cuaderno-grafito ">{label}</span>
+      <div className="flex-1 h-px bg-cuaderno-papel" />
     </div>
   );
 }
@@ -102,8 +103,8 @@ function Divider({ label }) {
 function SaveBtn({ saving, label = 'Guardar', onClick }) {
   return (
     <button onClick={onClick} disabled={saving}
-      className="px-6 py-2.5 text-white font-bold text-sm rounded-xl disabled:opacity-50 transition-all active:scale-95"
-      style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', boxShadow: '0 4px 14px rgba(124,58,237,0.3)' }}>
+      className="px-6 py-2.5 text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50 transition-all active:scale-95"
+      style={{ background: '#F5F8EF', boxShadow: 'none' }}>
       {saving ? 'Guardando…' : label}
     </button>
   );
@@ -112,7 +113,7 @@ function SaveBtn({ saving, label = 'Guardar', onClick }) {
 function CancelBtn({ onClose }) {
   return (
     <button onClick={onClose}
-      className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-colors">
+      className="px-5 py-2.5 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md transition-colors">
       Cancelar
     </button>
   );
@@ -444,7 +445,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
 
       {/* Pestañas — misma división que usa Talana: los datos personales y la
           previsión acompañan a la persona; el contrato es una relación aparte. */}
-      <div className="flex border-b border-slate-100 mb-5 -mt-1 overflow-x-auto">
+      <div className="flex border-b border-cuaderno-renglon mb-5 -mt-1 overflow-x-auto">
         {[
           ['persona',   'Persona'],
           ['laboral',   'Laboral'],
@@ -452,8 +453,8 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
           ['familia',   'Grupo familiar'],
         ].map(([k, label]) => (
           <button key={k} type="button" onClick={() => setTab(k)}
-            className={`px-4 py-2.5 text-sm font-bold whitespace-nowrap transition-colors border-b-2 -mb-px ${
-              tab === k ? 'text-violet-700 border-violet-600' : 'text-slate-400 border-transparent hover:text-slate-600'}`}>
+            className={`px-4 py-2.5 text-[16px] whitespace-nowrap transition-colors border-b-2 -mb-px ${
+              tab === k ? 'text-cuaderno-tinta border-cuaderno-tinta' : 'text-cuaderno-grafito border-transparent hover:text-cuaderno-tinta'}`}>
             {label}
           </button>
         ))}
@@ -525,7 +526,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
         </div>
 
         <Divider label="Domicilio" />
-        <p className="text-[11px] text-slate-400 -mt-2">
+        <p className="text-[14px] text-cuaderno-grafito -mt-2">
           La carta de aviso de término del Art. 162 se envía a este domicilio. Manténlo actualizado.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
@@ -560,17 +561,17 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Teléfono">
-            <div className="flex" style={{border:'2px solid #e2e8f0',borderRadius:8,overflow:'hidden',background:'#fff',transition:'border-color 0.15s'}}
-              onFocusCapture={e=>e.currentTarget.style.borderColor='#a78bfa'}
-              onBlurCapture={e=>e.currentTarget.style.borderColor='#e2e8f0'}>
+            <div className="flex" style={{border:'2px solid #C9D6E6',borderRadius:8,overflow:'hidden',background:'#F5F8EF',transition:'border-color 0.15s'}}
+              onFocusCapture={e=>e.currentTarget.style.borderColor='#1F2B45'}
+              onBlurCapture={e=>e.currentTarget.style.borderColor='#C9D6E6'}>
               <select
-                style={{width:72,flexShrink:0,border:'none',outline:'none',background:'#f8f8fc',fontSize:13,fontWeight:600,color:'#475569',padding:'0 4px 0 8px',borderRight:'1px solid #e2e8f0',cursor:'pointer'}}
+                style={{width:72,flexShrink:0,border:'none',outline:'none',background:'#DCD6F0',fontSize:16,fontWeight:400,color:'#1F2B45',padding:'0 4px 0 8px',borderRight:'1px solid #C9D6E6',cursor:'pointer'}}
                 value={form.codigoPais || '+56'}
                 onChange={e => set('codigoPais', e.target.value)}>
                 {CODIGOS_PAIS.map(c => <option key={c}>{c}</option>)}
               </select>
               <input
-                style={{flex:1,border:'none',outline:'none',padding:'8px 10px',fontSize:14,background:'#fff',minWidth:0}}
+                style={{flex:1,border:'none',outline:'none',padding:'8px 10px',fontSize:14,background:'#F5F8EF',minWidth:0}}
                 value={form.telefono}
                 onChange={e => set('telefono', soloTelefono(e.target.value))}
                 placeholder="9 1234 5678"
@@ -650,7 +651,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
               )}
             </select>
             {centrosCosto.length === 0 && (
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[14px] text-cuaderno-grafito mt-1">
                 No hay centros de costo creados. Se crean en Organización.
               </p>
             )}
@@ -685,7 +686,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
                   autoFocus />
                 <button type="button"
                   onClick={() => handleAddCustomCargo(form.cargo)}
-                  className="px-3 py-2 bg-purple-600 text-white font-bold rounded-xl text-xs hover:bg-purple-700 transition-colors shadow-sm flex items-center justify-center">
+                  className="px-3 py-2 bg-cuaderno-tinta text-cuaderno-hoja rounded-md text-[14px] hover:bg-cuaderno-tinta transition-colors flex items-center justify-center">
                   Agregar
                 </button>
               </div>
@@ -731,7 +732,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
             {/* Fichas antiguas traen el jefe escrito a mano y sin vínculo.
                 Se muestra para que se note que hay que reasignarlo. */}
             {!form.jefeDirectoId && form.jefeDirecto && (
-              <p className="text-[11px] text-amber-600 font-semibold mt-1.5">
+              <p className="text-[14px] text-cuaderno-margen mt-1.5">
                 Registrado como texto: “{form.jefeDirecto}”. Selecciónalo de la
                 lista para que aparezca en el organigrama.
               </p>
@@ -743,7 +744,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
               placeholder="12.345.678-9" maxLength={12}
               readOnly={!!form.jefeDirectoId} />
             {form.jefeDirectoId && (
-              <p className="text-[11px] text-slate-400 mt-1.5">Se completa desde la ficha del jefe.</p>
+              <p className="text-[14px] text-cuaderno-grafito mt-1.5">Se completa desde la ficha del jefe.</p>
             )}
           </Field>
         </div>
@@ -762,7 +763,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
               ))}
             </select>
             {bandas.length === 0 && (
-              <p className="text-[11px] text-slate-400 mt-1.5">
+              <p className="text-[14px] text-cuaderno-grafito mt-1.5">
                 Aún no hay bandas definidas. Créalas en Organización → Bandas salariales.
               </p>
             )}
@@ -773,11 +774,11 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
             const fmtM = n => `$${(n || 0).toLocaleString('es-CL')}`;
             return (
               <Field label="Rango de la banda">
-                <div className="px-3.5 py-2.5 rounded-xl bg-violet-50 border border-violet-100">
-                  <p className="text-sm font-black text-violet-800">
+                <div className="px-3.5 py-2.5 rounded-md bg-cuaderno-papel border border-cuaderno-columna">
+                  <p className="text-[16px] text-cuaderno-tinta">
                     {fmtM(b.sueldoMin)} — {fmtM(b.sueldoMax)}
                   </p>
-                  <p className="text-[11px] text-violet-500 font-semibold mt-0.5">
+                  <p className="text-[14px] text-cuaderno-tinta mt-0.5">
                     Punto medio {fmtM(Math.round(((b.sueldoMin || 0) + (b.sueldoMax || 0)) / 2))}
                   </p>
                 </div>
@@ -849,7 +850,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
             <input type="text" className={inp} value={formatCLP(form.anticipoRecurrente)}
               onChange={e => set('anticipoRecurrente', parseCLP(e.target.value))}
               placeholder="Ej: 400.000" />
-            <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+            <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">
               Es el monto acordado, no un anticipo. Para que se pague y se descuente hay que
               generarlo cada mes desde Anticipos, con un clic para toda la empresa.
             </p>
@@ -862,7 +863,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
         </div>
 
         <Divider label="Feriado legal (vacaciones)" />
-        <p className="text-[11px] text-slate-400 -mt-2 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito -mt-2 leading-snug">
           El saldo se calcula solo: saldo inicial + 15 días hábiles por año (más el progresivo) − vacaciones aprobadas.
           Si la persona venía de Talana, carga el saldo que tenía a una fecha de corte; sin él se asume que no
           tomó vacaciones antes de registrarlas en FleetCore.
@@ -973,7 +974,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
           </Field>
         </div>
         {parseInt(form.apvMonto) > 0 && (
-          <p className="text-[11px] text-slate-500 leading-snug -mt-2">
+          <p className="text-[14px] text-cuaderno-grafito leading-snug -mt-2">
             {form.apvRegimen === 'A'
               ? 'En régimen A el aporte se descuenta del líquido pero no rebaja el impuesto único: la franquicia llega como bonificación fiscal del 15% depositada en la cuenta.'
               : 'En régimen B el aporte rebaja la renta tributable, con tope de 50 UF mensuales, así que baja el impuesto único del mes.'}
@@ -982,8 +983,8 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
         <label className="flex items-start gap-2.5 cursor-pointer">
           <input type="checkbox" className="mt-0.5 rounded" checked={form.esPensionado === true}
             onChange={e => set('esPensionado', e.target.checked)} />
-          <span className="text-xs text-slate-600">
-            <b className="text-slate-700">Trabajador pensionado.</b>{' '}
+          <span className="text-[14px] text-cuaderno-tinta">
+            <b className="text-cuaderno-tinta">Trabajador pensionado.</b>{' '}
             Queda exento de cotización AFP, SIS y seguro de cesantía. Sigue cotizando salud.
           </span>
         </label>
@@ -991,8 +992,8 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
           <label className="flex items-start gap-2.5 cursor-pointer ml-6">
             <input type="checkbox" className="mt-0.5 rounded" checked={form.pensionadoCotiza === true}
               onChange={e => set('pensionadoCotiza', e.target.checked)} />
-            <span className="text-xs text-slate-600">
-              <b className="text-slate-700">Sigue cotizando AFP.</b>{' '}
+            <span className="text-[14px] text-cuaderno-tinta">
+              <b className="text-cuaderno-tinta">Sigue cotizando AFP.</b>{' '}
               Paga su cotización AFP, pero no SIS, seguro de cesantía ni aportes de la reforma (Previred tipo 1).
             </span>
           </label>
@@ -1000,8 +1001,8 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
         <label className="flex items-start gap-2.5 cursor-pointer">
           <input type="checkbox" className="mt-0.5 rounded" checked={form.afectoAFC === false}
             onChange={e => set('afectoAFC', e.target.checked ? false : true)} />
-          <span className="text-xs text-slate-600">
-            <b className="text-slate-700">No afecto a seguro de cesantía.</b>{' '}
+          <span className="text-[14px] text-cuaderno-tinta">
+            <b className="text-cuaderno-tinta">No afecto a seguro de cesantía.</b>{' '}
             Ni el trabajador ni la empresa cotizan AFC (p. ej. contratos anteriores a octubre de 2002
             que no optaron). Úsalo solo si corresponde legalmente: por defecto todo dependiente cotiza.
           </span>
@@ -1012,7 +1013,7 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
       <div className="space-y-5" style={{ display: tab === 'familia' ? 'block' : 'none' }}>
 
         <Divider label="Asignación familiar" />
-        <p className="text-[11px] text-slate-400 -mt-2 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito -mt-2 leading-snug">
           El archivo Previred declara el tramo y el número de cargas en las posiciones 14, 18 y 19.
           Hasta ahora se enviaban siempre en cero porque no había dónde registrarlos.
         </p>
@@ -1041,8 +1042,8 @@ function TrabajadorModal({ isOpen, onClose, editData, onSaved }) {
               onChange={e => set('cargasInvalidez', e.target.value.replace(/\D/g, ''))} placeholder="0" inputMode="numeric" />
           </Field>
         </div>
-        <div className="rounded-xl bg-slate-50 border border-slate-100 px-4 py-3">
-          <p className="text-[11px] text-slate-500 leading-snug">
+        <div className="rounded-md bg-cuaderno-papel border border-cuaderno-renglon px-4 py-3">
+          <p className="text-[14px] text-cuaderno-grafito leading-snug">
             El tramo lo determina la renta del trabajador y lo acredita el IPS. Revísalo cada año:
             si el tramo está mal, la asignación familiar se paga por un monto que no corresponde
             y queda mal declarada en Previred.
@@ -1095,9 +1096,9 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
   const ini = `${trabajador.nombre?.[0] || ''}${trabajador.apellidoPaterno?.[0] || ''}`.toUpperCase();
   const nombreCompleto = `${trabajador.nombre} ${trabajador.apellidoPaterno} ${trabajador.apellidoMaterno || ''}`.trim();
   const estadoColor = {
-    activo: 'bg-emerald-100 text-emerald-700',
-    inactivo: 'bg-slate-100 text-slate-500',
-    finiquitado: 'bg-red-100 text-red-600',
+    activo: 'bg-cuaderno-menta text-cuaderno-verde',
+    inactivo: 'bg-cuaderno-papel text-cuaderno-grafito',
+    finiquitado: 'bg-cuaderno-rosa text-cuaderno-roja',
   };
   const fmt = n => `$${(n || 0).toLocaleString('es-CL')}`;
 
@@ -1109,29 +1110,29 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-end">
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative h-full w-full max-w-md bg-white shadow-2xl overflow-y-auto flex flex-col"
-        style={{ boxShadow: '-8px 0 40px rgba(0,0,0,0.15)' }}>
+      <div className="fixed inset-0 bg-cuaderno-tinta/30 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative h-full w-full max-w-md bg-cuaderno-hoja overflow-y-auto flex flex-col"
+        style={{ boxShadow: 'none' }}>
 
         {/* Header */}
         <div className="px-6 py-6 flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%)' }}>
+          style={{ background: '#F5F8EF' }}>
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-lg flex-shrink-0"
-                style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)' }}>
+              <div className="w-14 h-14 rounded-md flex items-center justify-center text-cuaderno-tinta text-[20px] flex-shrink-0"
+                style={{ background: 'transparent', border: '1px solid #A9C29C' }}>
                 {ini}
               </div>
               <div>
-                <h2 className="text-base font-black text-white leading-tight">{nombreCompleto}</h2>
-                <p className="text-xs text-white/60 mt-0.5">{trabajador.rut}</p>
-                <span className={`inline-flex mt-1 text-[10px] font-black px-2 py-0.5 rounded-full ${estadoColor[trabajador.estado || 'activo']}`}>
+                <h2 className="text-[18px] text-cuaderno-tinta leading-tight">{nombreCompleto}</h2>
+                <p className="text-[14px] text-cuaderno-grafito mt-0.5">{trabajador.rut}</p>
+                <span className={`inline-flex mt-1 text-[13px] px-2 py-0.5 rounded-full ${estadoColor[trabajador.estado || 'activo']}`}>
                   {trabajador.estado || 'activo'}
                 </span>
               </div>
             </div>
             <button onClick={onClose}
-              className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/60 hover:text-white transition-all flex-shrink-0">
+              className="w-8 h-8 rounded-md bg-cuaderno-hoja hover:bg-cuaderno-hoja flex items-center justify-center text-cuaderno-grafito hover:text-cuaderno-tinta transition-all flex-shrink-0">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -1143,10 +1144,10 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
               { label: 'Contratos',     value: contratos.length },
               { label: 'Liquidaciones', value: liquidaciones.length },
             ].map(({ label, value }) => (
-              <div key={label} className="rounded-xl px-3 py-2 text-center"
-                style={{ background: 'rgba(255,255,255,0.08)' }}>
-                <p className="text-xs font-black text-white">{value}</p>
-                <p className="text-[10px] text-white/50 mt-0.5">{label}</p>
+              <div key={label} className="rounded-md px-3 py-2 text-center"
+                style={{ background: 'transparent' }}>
+                <p className="text-[14px] text-cuaderno-tinta">{value}</p>
+                <p className="text-[13px] text-cuaderno-grafito mt-0.5">{label}</p>
               </div>
             ))}
           </div>
@@ -1155,14 +1156,14 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
         {loading ? (
           <div className="flex items-center justify-center flex-1 py-20">
             <div className="w-8 h-8 rounded-full animate-spin"
-              style={{ border: '2px solid rgba(124,58,237,0.15)', borderTopColor: '#7c3aed' }} />
+              style={{ border: '2px solid rgba(31,43,69,0.15)', borderTopColor: '#1F2B45' }} />
           </div>
         ) : (
           <div className="flex-1 p-6 space-y-5">
 
             <section>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Datos personales</p>
-              <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+              <p className="text-[13px] text-cuaderno-grafito mb-2">Datos personales</p>
+              <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
                 {[
                   ['Empresa',   trabajador.empresa],
                   ['Área',      trabajador.area],
@@ -1175,8 +1176,8 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
                   ['Previsión', trabajador.prevision === 'Isapre' ? `Isapre ${trabajador.isapre || ''}` : trabajador.prevision],
                 ].filter(([, v]) => v).map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between px-3.5 py-2.5">
-                    <span className="text-xs text-slate-400 font-medium">{label}</span>
-                    <span className="text-xs font-bold text-slate-700 text-right max-w-[60%] truncate">{value}</span>
+                    <span className="text-[14px] text-cuaderno-grafito ">{label}</span>
+                    <span className="text-[14px] text-cuaderno-tinta text-right max-w-[60%] truncate">{value}</span>
                   </div>
                 ))}
               </div>
@@ -1184,8 +1185,8 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
 
             {contratoVigente && (
               <section>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Contrato vigente</p>
-                <div className="rounded-xl border border-violet-100 bg-violet-50/40 divide-y divide-violet-100/60">
+                <p className="text-[13px] text-cuaderno-grafito mb-2">Contrato vigente</p>
+                <div className="rounded-md border border-cuaderno-columna bg-cuaderno-papel divide-y divide-cuaderno-columna">
                   {[
                     ['Tipo',       contratoVigente.tipoContrato],
                     ['Sueldo base',fmt(contratoVigente.sueldoBase)],
@@ -1197,11 +1198,11 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
                       ? alertaVencimiento(contratoVigente.fechaFin) : null;
                     return (
                       <div key={label} className="flex items-center justify-between px-3.5 py-2.5">
-                        <span className="text-xs text-slate-400 font-medium">{label}</span>
+                        <span className="text-[14px] text-cuaderno-grafito ">{label}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-700">{value}</span>
+                          <span className="text-[14px] text-cuaderno-tinta">{value}</span>
                           {alerta && (
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${alerta.color}`}>
+                            <span className={`text-[13px] px-1.5 py-0.5 rounded border ${alerta.color}`}>
                               {alerta.texto}
                             </span>
                           )}
@@ -1215,27 +1216,27 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
 
             {liquidaciones.length > 0 && (
               <section>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
-                  Nómina <span className="normal-case font-semibold">({liquidaciones.length} liquidaciones)</span>
+                <p className="text-[13px] text-cuaderno-grafito mb-2">
+                  Nómina <span className="normal-case ">({liquidaciones.length} liquidaciones)</span>
                 </p>
-                <div className="rounded-xl border border-slate-100 bg-emerald-50/30 divide-y divide-slate-50">
+                <div className="rounded-md border border-cuaderno-renglon bg-cuaderno-menta/60 divide-y divide-cuaderno-renglon">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
-                    <span className="text-xs text-slate-400 font-medium">Total líquido acumulado</span>
-                    <span className="text-sm font-black text-emerald-600">{fmt(totalLiquidaciones)}</span>
+                    <span className="text-[14px] text-cuaderno-grafito ">Total líquido acumulado</span>
+                    <span className="text-[16px] text-cuaderno-verde"><Cifra valor={totalLiquidaciones} escala="pesos" color="heredar" vacio="0" /></span>
                   </div>
                   {liquidaciones.slice(0, 3).map(l => {
                     const c = contratos.find(c => c.id === l.contratoId) || contratoVigente;
                     const calc = c ? Calc.liquidacionDe(trabajador, c, l) : null;
                     return (
                       <div key={l.id} className="flex items-center justify-between px-3.5 py-2">
-                        <span className="text-xs text-slate-500">{labelPeriodo(l)}</span>
-                        <span className="text-xs font-bold text-slate-700">{calc ? fmt(calc.liquido) : '—'}</span>
+                        <span className="text-[14px] text-cuaderno-grafito">{labelPeriodo(l)}</span>
+                        <span className="text-[14px] text-cuaderno-tinta">{calc ? fmt(calc.liquido) : '—'}</span>
                       </div>
                     );
                   })}
                   {liquidaciones.length > 3 && (
                     <div className="px-3.5 py-2">
-                      <p className="text-[11px] text-slate-400">…y {liquidaciones.length - 3} más</p>
+                      <p className="text-[14px] text-cuaderno-grafito">…y {liquidaciones.length - 3} más</p>
                     </div>
                   )}
                 </div>
@@ -1244,16 +1245,16 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
 
             {anexos.length > 0 && (
               <section>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
-                  Anexos <span className="normal-case font-semibold">({anexos.length})</span>
+                <p className="text-[13px] text-cuaderno-grafito mb-2">
+                  Anexos <span className="normal-case ">({anexos.length})</span>
                 </p>
-                <div className="rounded-xl border border-slate-100 divide-y divide-slate-50">
+                <div className="rounded-md border border-cuaderno-renglon divide-y divide-cuaderno-renglon">
                   {anexos.slice(0, 4).map(a => {
                     const tipoLabel = TIPOS_ANEXO.find(t => t.value === a.tipo)?.label || a.tipo;
                     return (
                       <div key={a.id} className="flex items-center justify-between px-3.5 py-2.5">
-                        <span className="text-xs text-slate-600 font-medium">{tipoLabel}</span>
-                        <span className="text-[11px] text-slate-400">{a.fechaAnexo || '—'}</span>
+                        <span className="text-[14px] text-cuaderno-tinta ">{tipoLabel}</span>
+                        <span className="text-[14px] text-cuaderno-grafito">{a.fechaAnexo || '—'}</span>
                       </div>
                     );
                   })}
@@ -1263,8 +1264,8 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
 
             {trabajador.observaciones && (
               <section>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Observaciones</p>
-                <p className="text-xs text-slate-600 bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
+                <p className="text-[13px] text-cuaderno-grafito mb-2">Observaciones</p>
+                <p className="text-[14px] text-cuaderno-tinta bg-cuaderno-papel rounded-md px-4 py-3 border border-cuaderno-renglon">
                   {trabajador.observaciones}
                 </p>
               </section>
@@ -1272,11 +1273,11 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
           </div>
         )}
 
-        <div className="px-6 py-4 border-t border-slate-100 flex flex-col gap-2 flex-shrink-0 bg-slate-50/60">
+        <div className="px-6 py-4 border-t border-cuaderno-renglon flex flex-col gap-2 flex-shrink-0 bg-cuaderno-papel/60">
           {onVerPerfil && (
             <button onClick={() => { onClose(); onVerPerfil(trabajador); }}
-              className="w-full py-2.5 text-sm font-bold rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', boxShadow: '0 4px 12px rgba(124,58,237,0.25)', color: '#fff' }}>
+              className="w-full py-2.5 text-[16px] rounded-md transition-all active:scale-95 flex items-center justify-center gap-2"
+              style={{ background: '#F5F8EF', boxShadow: 'none', color: '#1F2B45' }}>
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -1285,13 +1286,13 @@ function FichaTrabajador({ trabajador, onEdit, onClose, onVerPerfil = null }) {
           )}
           <div className="flex gap-2">
             <button onClick={onEdit}
-              className="flex-1 py-2.5 text-slate-700 font-bold text-sm rounded-xl transition-all active:scale-95 bg-slate-200 hover:bg-slate-300">
-              ✏️ Editar datos
+              className="flex-1 py-2.5 text-cuaderno-tinta text-[16px] rounded-md transition-all active:scale-95 bg-cuaderno-separador hover:bg-cuaderno-separador">
+              Editar datos
             </button>
             {contratoVigente && (
               <button onClick={() => generarPDFContrato(contratoVigente, trabajador)}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors">
-                📄 PDF
+                className="px-4 py-2.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md transition-colors">
+                PDF
               </button>
             )}
           </div>
@@ -1435,13 +1436,13 @@ function ContratoModal({ isOpen, onClose, editData, trabajadores, onSaved }) {
         )}
         {/* Ley 21.561: jornada máxima 42 hrs desde el 26-04-2026. Parcial: hasta 2/3 de la ordinaria (28 hrs). */}
         {/(44|45) hrs/.test(form.jornada || '') && (form.fechaInicio || '9999') >= '2026-04-26' && (
-          <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-xs text-red-700 font-bold">
+          <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-roja">
             Desde el 26 de abril de 2026 la jornada ordinaria máxima es de 42 horas (Ley 21.561). Un contrato
             nuevo de {String(form.jornada).match(/\d+/)?.[0]} horas tendría una cláusula ilegal.
           </div>
         )}
         {form.jornada === 'Parcial (30 hrs)' && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
+          <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-margen">
             Con jornada ordinaria de 42 horas, la jornada parcial es de hasta 28 horas (dos tercios, Art. 40 bis).
             30 horas ya no califica como parcial.
           </div>
@@ -1464,14 +1465,14 @@ function ContratoModal({ isOpen, onClose, editData, trabajadores, onSaved }) {
         {/* Campos adicionales para jornada "Otro" y para turnos: en ambos casos
             el divisor de la hora extra sale del promedio semanal declarado. */}
         {(form.jornada === 'Otro' || /x|turno/i.test(form.jornada || '')) && (
-          <div className="rounded-xl border border-violet-200 bg-violet-50/40 p-4 space-y-3">
-            <p className="text-[11px] font-black text-violet-600 uppercase tracking-widest">Detalle de jornada especial (Art. 22 / Art. 38 CT)</p>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-tinta ">Detalle de jornada especial (Art. 22 / Art. 38 CT)</p>
             <div className="grid grid-cols-3 gap-3">
               <Field label="Horas semanales promedio">
                 <input type="number" className={inp} value={form.jornadaHorasSemanales}
                   onChange={e => set('jornadaHorasSemanales', e.target.value)}
                   placeholder="Ej: 42" min="1" max="45" />
-                <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                <p className="text-[14px] text-cuaderno-grafito mt-1 leading-snug">
                   En turnos, el promedio del ciclo completo — no las horas de una semana punta.
                   Un 14x14 de turnos de 12 hrs son 168 hrs en 28 días: 42 semanales.
                   De acá sale el valor de la hora extra.
@@ -1487,7 +1488,7 @@ function ContratoModal({ isOpen, onClose, editData, trabajadores, onSaved }) {
               </Field>
             </div>
             <div>
-              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Días de trabajo</label>
+              <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Días de trabajo</label>
               <div className="flex gap-2 flex-wrap">
                 {['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].map(dia => (
                   <label key={dia} className="flex items-center gap-1.5 cursor-pointer">
@@ -1498,7 +1499,7 @@ function ContratoModal({ isOpen, onClose, editData, trabajadores, onSaved }) {
                         set('jornadaDias', e.target.checked ? [...dias, dia] : dias.filter(d => d !== dia));
                       }}
                       className="rounded" />
-                    <span className="text-xs font-bold text-slate-600">{dia.slice(0,3)}</span>
+                    <span className="text-[14px] text-cuaderno-tinta">{dia.slice(0,3)}</span>
                   </label>
                 ))}
               </div>
@@ -1532,15 +1533,15 @@ function ContratoModal({ isOpen, onClose, editData, trabajadores, onSaved }) {
             </select>
           </Field>
           {form.gratificacion === 'ninguna' && (
-            <p className="sm:col-span-2 text-[11px] text-amber-700 leading-snug self-end pb-2">
+            <p className="sm:col-span-2 text-[14px] text-cuaderno-margen leading-snug self-end pb-2">
               La gratificación es obligatoria si la empresa tiene utilidades (Art. 47). Dejarla fuera solo es
               válido si el contrato lo justifica expresamente; si no, el trabajador puede reclamarla.
             </p>
           )}
         </div>
         {form.sueldoBase && parseInt(form.sueldoBase) < IMM_2026 && (
-          <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-xs text-red-700 font-bold">
-            ⚠ Sueldo base bajo el IMM 2026 (${IMM_2026.toLocaleString('es-CL')})
+          <div className="bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3 text-[14px] text-cuaderno-roja">
+            Sueldo base bajo el IMM 2026 (${IMM_2026.toLocaleString('es-CL')})
           </div>
         )}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1862,7 +1863,7 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
               disabled={hayAnticipoRegistrado}
               onChange={e => set('anticipo', parseCLP(e.target.value))} />
             {hayAnticipoRegistrado ? (
-              <p className="text-[11px] text-sky-600 mt-1 leading-snug">
+              <p className="text-[14px] text-cuaderno-tinta mt-1 leading-snug">
                 Viene de los anticipos del período. Para cambiarlo, edítalo en Anticipos:
                 lo que se escriba acá no tiene efecto.
               </p>
@@ -1885,16 +1886,16 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
                 const c = colorDe(it.tipo);
                 return (
                   <div key={it.itemId} className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-black whitespace-nowrap"
+                    <span className="px-2 py-0.5 rounded-md text-[13px] whitespace-nowrap"
                       style={{ background: c.bg, color: c.text }}>
                       {grupoDe(it.tipo)}
                     </span>
-                    <span className="flex-1 text-sm font-bold text-slate-700 truncate">{it.nombre}</span>
+                    <span className="flex-1 text-[16px] text-cuaderno-tinta truncate">{it.nombre}</span>
                     <input type="text" className={inp + ' max-w-[160px]'}
                       value={formatCLP(it.monto)}
                       onChange={e => setMontoItem(it.itemId, parseCLP(e.target.value))} />
                     <button onClick={() => quitarItem(it.itemId)} title="Quitar ítem"
-                      className="w-8 h-8 rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors">
+                      className="w-8 h-8 rounded-md text-cuaderno-columna hover:text-cuaderno-roja hover:bg-cuaderno-rosa/60 flex items-center justify-center transition-colors">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
@@ -1948,7 +1949,7 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
                     onChange={e => set('rima', parseCLP(e.target.value) || null)}
                     placeholder={calc.rimaMensual ? `Automática: $${calc.rimaMensual.toLocaleString('es-CL')}` : 'Falta: escríbela'} />
                 </Field>
-                <p className={`sm:col-span-2 text-[11px] leading-snug self-end pb-2 ${calc.rimaMensual ? 'text-slate-500' : 'text-red-600 font-bold'}`}>
+                <p className={`sm:col-span-2 text-[14px] leading-snug self-end pb-2 ${calc.rimaMensual ? 'text-cuaderno-grafito' : 'text-cuaderno-roja '}`}>
                   {calc.rimaMensual
                     ? `Por los ${calc.diasLicencia} días de licencia el empleador paga SIS, Expectativa de Vida, cesantía y Ley SANNA sobre $${(calc.rimaProp || 0).toLocaleString('es-CL')}.`
                     : 'No hay liquidación del mes anterior en el sistema. Sin la RIMA, Previred rechaza la línea y el costo del empleador sale incompleto.'}
@@ -1956,19 +1957,19 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
               </div>
             )}
             {calc?.diasLicencia > 0 && (
-              <div className="rounded-xl bg-sky-50 border border-sky-100 px-4 py-3 space-y-2">
-                <p className="text-[11px] text-sky-800 leading-snug">
+              <div className="rounded-md bg-cuaderno-hoja border border-cuaderno-columna px-4 py-3 space-y-2">
+                <p className="text-[14px] text-cuaderno-tinta leading-snug">
                   Se pagan <strong>{calc.diasTrab} días</strong> de los 30 del mes. Los {calc.diasLicNoPagados} días
                   de reposo no los paga la empresa: el subsidio lo entera la isapre, Fonasa o la CCAF
                   directo al trabajador, junto con las cotizaciones de pensiones y salud de todo el reposo.
                 </p>
                 {calc.diasCarencia > 0 && (
                   <>
-                    <p className="text-[11px] text-amber-700 leading-snug">
+                    <p className="text-[14px] text-cuaderno-margen leading-snug">
                       Licencia de {calc.detalleLic[0]?.dias} días: los primeros {calc.diasCarencia} no dan
                       derecho a subsidio, y la empresa tampoco está obligada a pagarlos. Hoy el trabajador los pierde.
                     </p>
-                    <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 cursor-pointer">
+                    <label className="flex items-center gap-2 text-[14px] text-cuaderno-tinta cursor-pointer">
                       <input type="checkbox" checked={!!form.pagarCarencia}
                         onChange={e => set('pagarCarencia', e.target.checked)} />
                       Pagar los días de carencia por cuenta de la empresa
@@ -1979,26 +1980,26 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
             )}
 
             <Divider label="Previsualización liquidación" />
-            <div className="rounded-xl border border-slate-200 overflow-hidden">
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-slate-100">
+            <div className="rounded-md border border-cuaderno-renglon overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-cuaderno-renglon">
                 {[
-                  { label: 'Base imponible',  value: fmt(calc.imponible),     color: 'text-slate-700' },
-                  { label: 'Desc. legales',   value: `-${fmt(calc.totalDescuentos)}`, color: 'text-red-500' },
-                  { label: 'IUT (2ª Cat.)',   value: `-${fmt(calc.iut)}`,      color: 'text-purple-600' },
-                  { label: 'Líquido a pagar', value: fmt(calc.liquidoFinal),  color: 'text-emerald-600' },
+                  { label: 'Base imponible', value: fmt(calc.imponible), color: 'text-cuaderno-tinta' },
+                  { label: 'Desc. legales', value: `-${fmt(calc.totalDescuentos)}`, color: 'text-cuaderno-roja' },
+                  { label: 'IUT (2ª Cat.)', value: `-${fmt(calc.iut)}`, color: 'text-cuaderno-tinta' },
+                  { label: 'Líquido a pagar', value: fmt(calc.liquidoFinal), color: 'text-cuaderno-verde' },
                 ].map(({ label, value, color }) => (
                   <div key={label} className="px-4 py-3 text-center">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</p>
-                    <p className={`text-base font-black ${color} mt-1`}>{value}</p>
+                    <p className="text-[13px] text-cuaderno-grafito ">{label}</p>
+                    <p className={`text-[18px] ${color} mt-1`}>{value}</p>
                   </div>
                 ))}
               </div>
-              <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex gap-4 flex-wrap">
+              <div className="px-4 py-2 bg-cuaderno-papel border-t border-cuaderno-renglon text-[14px] text-cuaderno-grafito flex gap-4 flex-wrap">
                 {/* El prorrateo por días de contrato es invisible si no se
                     dice: un sueldo base de $800.000 que aparece como $266.667
                     parece un error hasta que se ve de dónde sale. */}
                 {calc.diasTrab < 30 && (
-                  <span className="font-bold text-amber-600">
+                  <span className=" text-cuaderno-margen">
                     {calc.diasTrab} de 30 días
                     {calc.diasPorContrato != null && calc.diasPorContrato === calc.diasTrab
                       ? ' (contrato vigente parte del mes)'
@@ -2006,19 +2007,19 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
                     {' '}· sueldo base prorrateado
                   </span>
                 )}
-                <span>AFP: <strong className="text-red-500">-{fmt(calc.afpM)}</strong></span>
-                <span>Salud: <strong className="text-red-500">-{fmt(calc.salM)}</strong></span>
-                <span>Cesantía: <strong className="text-red-500">-{fmt(calc.cesM)}</strong></span>
-                <span>SIS (emp.): <strong className="text-slate-400">-{fmt(calc.sisM)}</strong></span>
+                <span>AFP: <strong className="text-cuaderno-roja">-<Cifra valor={calc.afpM} escala="pesos" color="heredar" vacio="0" /></strong></span>
+                <span>Salud: <strong className="text-cuaderno-roja">-<Cifra valor={calc.salM} escala="pesos" color="heredar" vacio="0" /></strong></span>
+                <span>Cesantía: <strong className="text-cuaderno-roja">-<Cifra valor={calc.cesM} escala="pesos" color="heredar" vacio="0" /></strong></span>
+                <span>SIS (emp.): <strong className="text-cuaderno-grafito">-<Cifra valor={calc.sisM} escala="pesos" color="heredar" vacio="0" /></strong></span>
                 {calc.asigFamiliar > 0 && (
                   <span>
                     Asig. familiar (tramo {calc.tramoAF}, {calc.cargasEquiv} carga{calc.cargasEquiv === 1 ? '' : 's'}):{' '}
-                    <strong className="text-emerald-600">+{fmt(calc.asigFamiliar)}</strong>
+                    <strong className="text-cuaderno-verde">+<Cifra valor={calc.asigFamiliar} escala="pesos" color="heredar" vacio="0" /></strong>
                   </span>
                 )}
               </div>
               {trabajadorSel && !calc.tramoAF && (calc.cargasSimp + calc.cargasMat + calc.cargasInv) > 0 && (
-                <div className="px-4 py-2 bg-amber-50 border-t border-amber-100 text-[11px] text-amber-700">
+                <div className="px-4 py-2 bg-cuaderno-hoja border-t border-cuaderno-columna text-[14px] text-cuaderno-margen">
                   Este trabajador tiene cargas registradas pero no tiene tramo de asignación familiar
                   asignado, así que no se le está pagando nada. El tramo se define en la ficha, pestaña Familia.
                 </div>
@@ -2033,8 +2034,8 @@ function LiquidacionModal({ isOpen, onClose, editData, trabajadores, contratos, 
                 url: generarPDFLiquidacion({ ...form }, trabajadorSel, contratoSel, { preview: true, empresa, ...extrasModal }),
                 filename: `Liquidación — ${labelPeriodo(form)}`,
               })}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors">
-              📄 Vista previa PDF
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md transition-colors">
+              Vista previa PDF
             </button>
           )}
           <div className="flex gap-3 ml-auto">
@@ -2066,17 +2067,17 @@ function Auto({ valor, sugerido, fuente, onRestaurar, formato = (v) => v }) {
   if (sugerido === null || sugerido === undefined || sugerido === '') return null;
   const modificado = String(valor ?? '') !== String(sugerido);
   return (
-    <p className="text-[11px] mt-1 leading-snug">
+    <p className="text-[14px] mt-1 leading-snug">
       {modificado ? (
         <>
-          <span className="text-amber-600">Modificado a mano. </span>
-          <button type="button" onClick={onRestaurar} className="text-violet-600 hover:underline font-semibold">
+          <span className="text-cuaderno-margen">Modificado a mano. </span>
+          <button type="button" onClick={onRestaurar} className="text-cuaderno-tinta hover:underline ">
             Volver a {formato(sugerido)}
           </button>
-          <span className="text-slate-400"> ({fuente})</span>
+          <span className="text-cuaderno-grafito"> ({fuente})</span>
         </>
       ) : (
-        <span className="text-slate-400">Automático desde {fuente}</span>
+        <span className="text-cuaderno-grafito">Automático desde {fuente}</span>
       )}
     </p>
   );
@@ -2308,7 +2309,7 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
           <Field label="Fecha de término" required>
             <input type="date" className={inp} value={form.fechaTermino} onChange={e => set('fechaTermino', e.target.value)} />
             {form.causal === '159-4' && contratoSel?.fechaFin && form.fechaTermino === contratoSel.fechaFin && (
-              <p className="text-[10px] text-violet-600 mt-1">⚡ Auto-completada desde la fecha de vencimiento del contrato</p>
+              <p className="text-[13px] text-cuaderno-tinta mt-1">Auto-completada desde la fecha de vencimiento del contrato</p>
             )}
           </Field>
           <Field label="Última remuneración ($)" required>
@@ -2324,8 +2325,8 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
               desglose a la vista, un número que no calza con el de la
               contraparte se puede discutir línea por línea. */}
           {calc?.desgloseBase && (
-            <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest">
+            <div className="sm:col-span-2 rounded-md border border-cuaderno-renglon bg-cuaderno-papel px-4 py-3">
+              <p className="text-[14px] text-cuaderno-grafito ">
                 Base del Art. 172 · según liquidación {calc.desgloseBase.periodo}
               </p>
               <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1">
@@ -2339,13 +2340,13 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
                   ['Viáticos',         calc.desgloseBase.viaticos],
                   ['Otros no imp.',    calc.desgloseBase.otrosNoImponibles],
                 ].filter(([, v]) => v > 0).map(([k, v]) => (
-                  <div key={k} className="flex justify-between text-[11px]">
-                    <span className="text-slate-500">{k}</span>
-                    <span className="font-bold text-slate-700">{fmt(v)}</span>
+                  <div key={k} className="flex justify-between text-[14px]">
+                    <span className="text-cuaderno-grafito">{k}</span>
+                    <span className=" text-cuaderno-tinta"><Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></span>
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] text-slate-400 mt-2 leading-snug">
+              <p className="text-[13px] text-cuaderno-grafito mt-2 leading-snug">
                 Quedan fuera las horas extra y la asignación familiar, que el Art. 172 excluye
                 expresamente. El feriado va aparte, sobre el sueldo base (Art. 71).
               </p>
@@ -2353,20 +2354,20 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
           )}
         </div>
         {calc && (
-          <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-600">
+          <div className="bg-cuaderno-papel border border-cuaderno-renglon rounded-md px-4 py-3 text-[14px] text-cuaderno-tinta">
             Antigüedad: <strong>{calc.anios} años {calc.meses} meses</strong>
             {calc.tieneIndemnizacion && (
-              <span className="ml-3 text-purple-700 font-bold">
+              <span className="ml-3 text-cuaderno-tinta ">
                 ✓ Con indemnización ({calc.aniosIndemnizacion} mes{calc.aniosIndemnizacion !== 1 ? 'es' : ''})
               </span>
             )}
             {calc.tieneIndemObra && (
-              <span className="ml-3 text-purple-700 font-bold">
+              <span className="ml-3 text-cuaderno-tinta ">
                 ✓ Indemnización obra o faena ({calc.indemObraMeses} meses × {String(calc.indemObraDiasPorMes).replace('.', ',')} días)
               </span>
             )}
             {form.causal === '159-5' && !calc.tieneIndemObra && calc.indemObraMotivo && (
-              <span className="ml-3 text-slate-500">Sin indemnización de obra o faena: {calc.indemObraMotivo}</span>
+              <span className="ml-3 text-cuaderno-grafito">Sin indemnización de obra o faena: {calc.indemObraMotivo}</span>
             )}
           </div>
         )}
@@ -2379,7 +2380,7 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
               fuente="el saldo de vacaciones (devengado − tomado)" onRestaurar={() => restaurar('diasFeriadoPendiente')}
               formato={v => `${v} días`} />
             {calc && (
-              <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+              <p className="text-[14px] text-cuaderno-grafito mt-0.5 leading-snug">
                 Son los días de años anteriores que no alcanzó a tomar. El proporcional
                 del período en curso ({calc.feriadoPropDias} días) se calcula aparte,
                 desde el último aniversario del contrato.
@@ -2387,8 +2388,8 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
             )}
           </Field>
           {vac && (
-            <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
-              <p className="font-black text-slate-500 uppercase tracking-widest text-[10px] mb-1.5">
+            <div className="sm:col-span-2 rounded-md border border-cuaderno-renglon bg-cuaderno-papel px-4 py-3 text-[14px] text-cuaderno-tinta">
+              <p className=" text-cuaderno-grafito text-[13px] mb-1.5">
                 Feriado al {form.fechaTermino} · {vac.diasAnual} días hábiles por año
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-1">
@@ -2400,10 +2401,10 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
                 <span>Años anteriores: <b>{vac.pendienteAnteriores}</b></span>
               </div>
               {vac.pendienteAnteriores < 0 && (
-                <p className="mt-1.5 text-sky-700">Tomó {Math.abs(vac.pendienteAnteriores)} días por adelantado: se descuentan del proporcional.</p>
+                <p className="mt-1.5 text-cuaderno-tinta">Tomó {Math.abs(vac.pendienteAnteriores)} días por adelantado: se descuentan del proporcional.</p>
               )}
               {vac.sinSaldoInicial && (
-                <p className="mt-1.5 text-amber-700 font-bold">
+                <p className="mt-1.5 text-cuaderno-margen ">
                   Sin saldo inicial en la ficha: se asume que no tomó vacaciones antes de registrarlas en FleetCore.
                   Si venía de Talana, carga en la ficha el saldo que tenía a la fecha de corte.
                 </p>
@@ -2425,7 +2426,7 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
         </div>
 
         {form.pagoAvisoPrevio === 'si' && form.causal && form.causal !== '161' && (
-          <p className="text-[11px] text-amber-600 -mt-2">
+          <p className="text-[14px] text-cuaderno-margen -mt-2">
             La indemnización sustitutiva del aviso previo solo procede en la causal 161
             (necesidades de la empresa). Con la causal seleccionada no corresponde pagarla.
           </p>
@@ -2437,7 +2438,7 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
               <input type="text" className={inp} value={formatCLP(form.imputacionAFC)}
                 onChange={e => set('imputacionAFC', parseCLP(e.target.value))} placeholder="0" />
             </Field>
-            <p className="text-[11px] text-slate-500 leading-snug self-end pb-2">
+            <p className="text-[14px] text-cuaderno-grafito leading-snug self-end pb-2">
               Aporte del empleador a la cuenta individual de cesantía más su rentabilidad, según el
               certificado de la AFC. Se descuenta de la indemnización por años de servicio. Si el despido
               se declara injustificado, la Corte Suprema ha resuelto que no procede.
@@ -2454,7 +2455,7 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
             </select>
           </Field>
         </div>
-        <p className="text-[11px] text-slate-400 -mt-2 leading-snug">
+        <p className="text-[14px] text-cuaderno-grafito -mt-2 leading-snug">
           Si la gratificación se paga garantizada en cada liquidación, volver a pagarla
           proporcional acá la duplica. Déjala en "no incluir" salvo que se pague una vez al año.
         </p>
@@ -2474,9 +2475,9 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
             <Divider label="Resumen finiquito" />
 
             {!form.causal && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-                <p className="text-sm font-bold text-amber-800">Falta la causal de término</p>
-                <p className="text-xs text-amber-700 mt-0.5 leading-snug">
+              <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
+                <p className="text-[16px] text-cuaderno-margen">Falta la causal de término</p>
+                <p className="text-[14px] text-cuaderno-margen mt-0.5 leading-snug">
                   La causal determina si corresponde indemnización por años de servicio.
                   Sin ella el cálculo muestra $0 en esa línea, y el Art. 162 exige indicarla
                   en la carta de aviso. No se puede guardar el finiquito sin causal.
@@ -2486,9 +2487,9 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
 
             {/* Desglose completo: antes solo se mostraban 4 KPIs y el aviso previo
                 sumaba al total sin aparecer, así que las cifras no cuadraban. */}
-            <div className="rounded-xl border border-slate-200 overflow-hidden">
-              <table className="w-full text-sm">
-                <tbody className="divide-y divide-slate-50">
+            <div className="rounded-md border border-cuaderno-renglon overflow-hidden">
+              <table className="w-full text-[16px]">
+                <tbody className="divide-y divide-cuaderno-renglon">
                   {[
                     ['Feriado proporcional',
                       // De dónde sale el número, para poder discutirlo con el
@@ -2522,15 +2523,15 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
                   ].filter(([, , v]) => v > 0).map(([label, nota, v]) => (
                     <tr key={label}>
                       <td className="px-4 py-2">
-                        <p className="text-slate-700 font-semibold">{label}</p>
-                        {nota && <p className="text-[11px] text-slate-400">{nota}</p>}
+                        <p className="text-cuaderno-tinta ">{label}</p>
+                        {nota && <p className="text-[14px] text-cuaderno-grafito">{nota}</p>}
                       </td>
-                      <td className="px-4 py-2 text-right font-mono font-bold text-slate-700 whitespace-nowrap">{fmt(v)}</td>
+                      <td className="px-4 py-2 text-right text-cuaderno-tinta whitespace-nowrap"><Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></td>
                     </tr>
                   ))}
-                  <tr className="bg-slate-50">
-                    <td className="px-4 py-2 font-black text-slate-700">TOTAL HABERES</td>
-                    <td className="px-4 py-2 text-right font-mono font-black text-slate-800">{fmt(calc.totalHaberes)}</td>
+                  <tr className="bg-cuaderno-papel">
+                    <td className="px-4 py-2 text-cuaderno-tinta">TOTAL HABERES</td>
+                    <td className="px-4 py-2 text-right text-cuaderno-tinta"><Cifra valor={calc.totalHaberes} escala="pesos" color="heredar" vacio="0" /></td>
                   </tr>
 
                   {calc.totalDescuentos > 0 && (
@@ -2541,22 +2542,22 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
                         ['Cotizaciones del mes de término', calc.totalDescPrev],
                       ].filter(([, v]) => v > 0).map(([label, v]) => (
                         <tr key={label}>
-                          <td className="px-4 py-2 text-slate-600">{label}</td>
-                          <td className="px-4 py-2 text-right font-mono font-semibold text-red-600 whitespace-nowrap">−{fmt(v)}</td>
+                          <td className="px-4 py-2 text-cuaderno-tinta">{label}</td>
+                          <td className="px-4 py-2 text-right text-cuaderno-roja whitespace-nowrap">−<Cifra valor={v} escala="pesos" color="heredar" vacio="0" /></td>
                         </tr>
                       ))}
-                      <tr className="bg-slate-50">
-                        <td className="px-4 py-2 font-black text-slate-700">TOTAL DESCUENTOS</td>
-                        <td className="px-4 py-2 text-right font-mono font-black text-red-600">−{fmt(calc.totalDescuentos)}</td>
+                      <tr className="bg-cuaderno-papel">
+                        <td className="px-4 py-2 text-cuaderno-tinta">TOTAL DESCUENTOS</td>
+                        <td className="px-4 py-2 text-right text-cuaderno-roja">−<Cifra valor={calc.totalDescuentos} escala="pesos" color="heredar" vacio="0" /></td>
                       </tr>
                     </>
                   )}
                 </tbody>
                 <tfoot>
-                  <tr style={{ background: '#0f0c29' }}>
-                    <td className="px-4 py-3 font-black text-white uppercase tracking-widest text-xs">Total finiquito</td>
-                    <td className="px-4 py-3 text-right font-mono font-black text-lg" style={{ color: '#6ee7b7' }}>
-                      {fmt(calc.totalFiniquito)}
+                  <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
+                    <td className="px-4 py-3 text-cuaderno-tinta text-[14px]">Total finiquito</td>
+                    <td className="px-4 py-3 text-right text-[20px]" style={{ color: '#2F6B4F' }}>
+                      <Cifra valor={calc.totalFiniquito} escala="pesos" color="heredar" vacio="0" />
                     </td>
                   </tr>
                 </tfoot>
@@ -2596,8 +2597,8 @@ function FiniquitoModal({ isOpen, onClose, editData, trabajadores, contratos, re
                 url: generarPDFFiniquito(form, trabajadorSel, contratoSel, { preview: true }),
                 filename: `Finiquito — ${[trabajadorSel?.nombre, trabajadorSel?.apellidoPaterno].filter(Boolean).join(' ')}`,
               })}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors">
-              📄 Vista previa PDF
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md transition-colors">
+              Vista previa PDF
             </button>
           )}
           <div className="flex gap-3 ml-auto">
@@ -2665,25 +2666,25 @@ function SubirDocumentoAnexo({ empresaId, trabajadorId, urlActual, nombreActual,
 
   return (
     <div className="space-y-2">
-      <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest">
+      <label className="block text-[14px] text-cuaderno-grafito ">
         Documento adjunto (PDF, Word, imagen — máx. {MAX_MB} MB)
       </label>
 
       {/* Archivo ya subido */}
       {urlActual ? (
-        <div className="flex items-center gap-3 bg-violet-50 border border-violet-200 rounded-xl px-4 py-3">
-          <svg className="w-8 h-8 text-violet-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <div className="flex items-center gap-3 bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-4 py-3">
+          <svg className="w-8 h-8 text-cuaderno-tinta flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
           </svg>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-violet-800 truncate">{nombreActual || 'Documento adjunto'}</p>
+            <p className="text-[16px] text-cuaderno-tinta truncate">{nombreActual || 'Documento adjunto'}</p>
             <a href={urlActual} target="_blank" rel="noreferrer"
-              className="text-xs text-violet-500 hover:text-violet-700 font-semibold">
+              className="text-[14px] text-cuaderno-tinta hover:text-cuaderno-tinta ">
               Ver documento →
             </a>
           </div>
           <button onClick={handleEliminar}
-            className="w-7 h-7 rounded-lg bg-red-100 hover:bg-red-200 flex items-center justify-center text-red-500 transition-colors flex-shrink-0"
+            className="w-7 h-7 rounded-md bg-cuaderno-rosa hover:bg-cuaderno-rosa flex items-center justify-center text-cuaderno-roja transition-colors flex-shrink-0"
             title="Quitar documento">
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -2692,13 +2693,13 @@ function SubirDocumentoAnexo({ empresaId, trabajadorId, urlActual, nombreActual,
         </div>
       ) : (
         /* Zona de subida */
-        <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 hover:border-violet-400 rounded-xl px-4 py-6 cursor-pointer transition-colors bg-white hover:bg-violet-50/30">
-          <svg className="w-8 h-8 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-cuaderno-columna hover:border-cuaderno-tinta rounded-md px-4 py-6 cursor-pointer transition-colors bg-cuaderno-hoja hover:bg-cuaderno-lavanda/60">
+          <svg className="w-8 h-8 text-cuaderno-columna" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
           </svg>
           <div className="text-center">
-            <p className="text-sm font-bold text-slate-500">Haz clic para subir</p>
-            <p className="text-xs text-slate-400 mt-0.5">PDF, Word, JPG o PNG</p>
+            <p className="text-[16px] text-cuaderno-grafito">Haz clic para subir</p>
+            <p className="text-[14px] text-cuaderno-grafito mt-0.5">PDF, Word, JPG o PNG</p>
           </div>
           <input ref={inputRef} type="file" className="hidden"
             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
@@ -2709,17 +2710,17 @@ function SubirDocumentoAnexo({ empresaId, trabajadorId, urlActual, nombreActual,
       {/* Barra de progreso */}
       {progreso !== null && (
         <div className="space-y-1">
-          <div className="flex justify-between text-xs text-slate-500">
+          <div className="flex justify-between text-[14px] text-cuaderno-grafito">
             <span>Subiendo…</span><span>{progreso}%</span>
           </div>
-          <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-violet-500 rounded-full transition-all"
+          <div className="h-1.5 bg-cuaderno-papel rounded-full overflow-hidden">
+            <div className="h-full bg-cuaderno-tinta rounded-full transition-all"
               style={{ width: `${progreso}%` }} />
           </div>
         </div>
       )}
 
-      {error && <p className="text-xs text-red-600 font-bold">{error}</p>}
+      {error && <p className="text-[14px] text-cuaderno-roja ">{error}</p>}
     </div>
   );
 }
@@ -2873,8 +2874,8 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
           <Field label="Fecha del anexo" required>
             <input type="date" className={inp} value={form.fechaAnexo} onChange={e => set('fechaAnexo', e.target.value)} />
             {contratoSel?.fechaFin && (
-              <p className="text-[10px] text-violet-600 mt-1">
-                ⚡ Auto-calculada: día siguiente al vencimiento ({contratoSel.fechaFin})
+              <p className="text-[13px] text-cuaderno-tinta mt-1">
+                Auto-calculada: día siguiente al vencimiento ({contratoSel.fechaFin})
               </p>
             )}
           </Field>
@@ -2884,12 +2885,12 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Aumento sueldo base */}
         {form.tipo === 'aumento_sueldo_base' && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
-            <p className="text-[11px] font-black text-emerald-700 uppercase tracking-widest">Nuevo sueldo base imponible</p>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-verde ">Nuevo sueldo base imponible</p>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Sueldo base anterior ($)">
                 <input type="number" className={inp} value={contratoSel?.sueldoBase || ''} disabled
-                  style={{opacity:0.6, background:'#f1f5f9'}} />
+                  style={{opacity:0.6, background:'#C9D6E6'}} />
               </Field>
               <Field label="Nuevo sueldo base ($)" required>
                 <input type="number" className={inp} value={form.sueldoBase}
@@ -2897,7 +2898,7 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
               </Field>
             </div>
             {contratoSel?.sueldoBase && form.sueldoBase && (
-              <div className="text-xs font-bold text-emerald-700 bg-emerald-100 rounded-lg px-3 py-2">
+              <div className="text-[14px] text-cuaderno-verde bg-cuaderno-hoja rounded-md px-3 py-2">
                 Variación: +${(parseInt(form.sueldoBase)-parseInt(contratoSel.sueldoBase)).toLocaleString('es-CL')}
                 {' '}(+{Math.round(((parseInt(form.sueldoBase)-parseInt(contratoSel.sueldoBase))/parseInt(contratoSel.sueldoBase))*100)}%)
               </div>
@@ -2907,8 +2908,8 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Aumento sueldo base + no imponibles */}
         {form.tipo === 'aumento_haberes' && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
-            <p className="text-[11px] font-black text-emerald-700 uppercase tracking-widest">Sueldo base + haberes no imponibles</p>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-verde ">Sueldo base + haberes no imponibles</p>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Nuevo sueldo base ($)" required>
                 <input type="number" className={inp} value={form.sueldoBase}
@@ -2940,7 +2941,7 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
             </Field>
             {contratoSel?.sueldoBase && form.nuevoSueldo && (
               <div className="flex items-end pb-2.5">
-                <div className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2.5 w-full">
+                <div className="text-[14px] text-cuaderno-verde bg-cuaderno-hoja border border-cuaderno-columna rounded-md px-3 py-2.5 w-full">
                   Variación: +${(parseInt(form.nuevoSueldo)-parseInt(contratoSel.sueldoBase)).toLocaleString('es-CL')}
                   {' '}(+{Math.round(((parseInt(form.nuevoSueldo)-parseInt(contratoSel.sueldoBase))/parseInt(contratoSel.sueldoBase))*100)}%)
                 </div>
@@ -2963,8 +2964,8 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Cambio jornada — CON DETALLE */}
         {form.tipo === 'cambio_jornada' && (
-          <div className="rounded-xl border border-violet-200 bg-violet-50/40 p-4 space-y-3">
-            <p className="text-[11px] font-black text-violet-600 uppercase tracking-widest">Nueva jornada (Art. 22 CT)</p>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-tinta ">Nueva jornada (Art. 22 CT)</p>
             <Field label="Tipo de jornada">
               <select className={inp} value={form.jornada} onChange={e => set('jornada', e.target.value)}>
                 <option value="">Seleccionar…</option>
@@ -2988,7 +2989,7 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
                   </Field>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Días de trabajo</label>
+                  <label className="block text-[14px] text-cuaderno-grafito mb-1.5">Días de trabajo</label>
                   <div className="flex gap-2 flex-wrap">
                     {DIAS_SEMANA.map(dia => (
                       <label key={dia} className="flex items-center gap-1.5 cursor-pointer">
@@ -2999,7 +3000,7 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
                             set('jornadaDias', e.target.checked ? [...dias, dia] : dias.filter(d => d !== dia));
                           }}
                           className="rounded" />
-                        <span className="text-xs font-bold text-slate-600">{dia.slice(0,3)}</span>
+                        <span className="text-[14px] text-cuaderno-tinta">{dia.slice(0,3)}</span>
                       </label>
                     ))}
                   </div>
@@ -3026,7 +3027,7 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Prórroga */}
         {segundaProrroga && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 leading-snug">
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3 text-[14px] text-cuaderno-roja leading-snug">
             <strong>Esta sería la segunda prórroga de este contrato.</strong> Por el Art. 159 N°4 del Código del
             Trabajo, la segunda renovación lo convierte en indefinido. Corresponde un anexo de
             «Conversión a contrato indefinido», no una nueva prórroga.
@@ -3040,13 +3041,13 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Conversión a indefinido */}
         {form.tipo === 'conversion_indefinido' && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
-            <p className="text-[11px] font-black text-emerald-700 uppercase tracking-widest">Conversión a contrato indefinido</p>
-            <p className="text-xs text-emerald-700">
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-2">
+            <p className="text-[14px] text-cuaderno-verde ">Conversión a contrato indefinido</p>
+            <p className="text-[14px] text-cuaderno-verde">
               Conforme al Art. 159 N°4 del Código del Trabajo, el contrato de plazo fijo se convierte en contrato de duración indefinida a contar de la fecha de este anexo.
             </p>
             {contratoSel?.fechaFin && (
-              <div className="text-xs font-bold text-emerald-800 bg-emerald-100 rounded-lg px-3 py-2">
+              <div className="text-[14px] text-cuaderno-verde bg-cuaderno-hoja rounded-md px-3 py-2">
                 Contrato actual vence: {contratoSel.fechaFin} · El anexo formaliza la conversión.
               </div>
             )}
@@ -3073,8 +3074,8 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
 
         {/* Otro — con texto y subida a Storage */}
         {form.tipo === 'otro' && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
-            <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Detalle de la modificación</p>
+          <div className="rounded-md border border-cuaderno-renglon bg-cuaderno-papel/60 p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-grafito ">Detalle de la modificación</p>
             <Field label="Descripción del anexo (aparecerá en el documento)">
               <textarea className={inp} rows={3} value={form.otroDetalle}
                 onChange={e => set('otroDetalle', e.target.value)}
@@ -3109,8 +3110,8 @@ function AnexoModal({ isOpen, onClose, editData, contratos, trabajadores, nroAne
         <div className="flex justify-between items-center pt-2">
           {trabajadorSel && contratoSel && form.tipo && (
             <button onClick={() => generarPDFAnexo(form, contratoSel, trabajadorSel, nroAnexo || 1)}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors">
-              📄 Vista previa PDF
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md transition-colors">
+              Vista previa PDF
             </button>
           )}
           <div className="flex gap-3 ml-auto">
@@ -3166,11 +3167,11 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
   const fmt = n => `$${(n || 0).toLocaleString('es-CL')}`;
 
   const tipoBadge = {
-    aumento_sueldo: 'bg-emerald-100 text-emerald-700', cambio_cargo: 'bg-blue-100 text-blue-700',
-    cambio_jornada: 'bg-purple-100 text-purple-700',   prorroga: 'bg-amber-100 text-amber-700',
-    cambio_empresa: 'bg-indigo-100 text-indigo-700',   otro: 'bg-slate-100 text-slate-600',
-    aumento_sueldo_base: 'bg-emerald-100 text-emerald-700',
-    aumento_haberes: 'bg-teal-100 text-teal-700',
+    aumento_sueldo: 'bg-cuaderno-menta text-cuaderno-verde', cambio_cargo: 'bg-cuaderno-papel text-cuaderno-tinta',
+    cambio_jornada: 'bg-cuaderno-papel text-cuaderno-tinta', prorroga: 'bg-cuaderno-durazno text-cuaderno-margen',
+    cambio_empresa: 'bg-cuaderno-papel text-cuaderno-tinta', otro: 'bg-cuaderno-papel text-cuaderno-tinta',
+    aumento_sueldo_base: 'bg-cuaderno-menta text-cuaderno-verde',
+    aumento_haberes: 'bg-cuaderno-menta text-cuaderno-verde',
   };
 
   // Subir documento a Storage
@@ -3221,10 +3222,10 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
   };
 
   const iconoTipoDoc = (tipo) => {
-    if (tipo?.includes('pdf'))   return '📄';
-    if (tipo?.includes('image')) return '🖼';
-    if (tipo?.includes('word') || tipo?.includes('document')) return '📝';
-    return '📎';
+    if (tipo?.includes('pdf'))   return '';
+    if (tipo?.includes('image')) return '';
+    if (tipo?.includes('word') || tipo?.includes('document')) return '';
+    return '';
   };
 
   const TABS = [
@@ -3245,24 +3246,24 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
 
         <div className="grid grid-cols-5 gap-2">
           {[
-            { label: 'Contratos',    value: misContratos.length,     color: 'text-indigo-600' },
-            { label: 'Anexos',       value: misAnexos.length,        color: 'text-purple-600' },
-            { label: 'Liquidaciones',value: misLiquidaciones.length, color: 'text-emerald-600' },
-            { label: 'Finiquitos',   value: misFiniquitos.length,    color: 'text-rose-600' },
-            { label: 'Documentos',   value: documentos.length,       color: 'text-blue-600' },
+            { label: 'Contratos', value: misContratos.length, color: 'text-cuaderno-tinta' },
+            { label: 'Anexos', value: misAnexos.length, color: 'text-cuaderno-tinta' },
+            { label: 'Liquidaciones',value: misLiquidaciones.length, color: 'text-cuaderno-verde' },
+            { label: 'Finiquitos', value: misFiniquitos.length, color: 'text-cuaderno-roja' },
+            { label: 'Documentos', value: documentos.length, color: 'text-cuaderno-tinta' },
           ].map(({ label, value, color }) => (
-            <div key={label} className="rounded-xl border border-slate-100 px-2 py-3 text-center bg-white shadow-sm">
-              <p className={`text-xl font-black ${color}`}>{value}</p>
-              <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">{label}</p>
+            <div key={label} className="rounded-md border border-cuaderno-renglon px-2 py-3 text-center bg-cuaderno-hoja ">
+              <p className={`text-[22px] ${color}`}>{value}</p>
+              <p className="text-[13px] text-cuaderno-grafito mt-0.5">{label}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex border-b border-slate-100 overflow-x-auto">
+        <div className="flex border-b border-cuaderno-renglon overflow-x-auto">
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`px-4 py-2.5 text-xs font-bold transition-colors border-b-2 -mb-px whitespace-nowrap ${
-                tab === t.id ? 'border-violet-600 text-violet-700' : 'border-transparent text-slate-400 hover:text-slate-600'
+              className={`px-4 py-2.5 text-[14px] transition-colors border-b-2 -mb-px whitespace-nowrap ${
+                tab === t.id ? 'border-cuaderno-tinta text-cuaderno-tinta' : 'border-transparent text-cuaderno-grafito hover:text-cuaderno-tinta'
               }`}>
               {t.label}
             </button>
@@ -3275,26 +3276,26 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
           {tab === 'contratos' && (
             <div className="space-y-2">
               {misContratos.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-8">Sin contratos registrados</p>
+                <p className="text-[16px] text-cuaderno-grafito text-center py-8">Sin contratos registrados</p>
               ) : misContratos.map(c => (
-                <div key={c.id} className="rounded-xl border border-slate-100 px-4 py-3 hover:bg-slate-50/60 transition-colors">
+                <div key={c.id} className="rounded-md border border-cuaderno-renglon px-4 py-3 hover:bg-cuaderno-papel/60 transition-colors">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${c.estado === 'vigente' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                      <span className={`text-[13px] px-2 py-0.5 rounded-full ${c.estado === 'vigente' ? 'bg-cuaderno-menta text-cuaderno-verde' : 'bg-cuaderno-papel text-cuaderno-grafito'}`}>
                         {c.estado}
                       </span>
-                      <span className="text-sm font-bold text-slate-700">{c.tipoContrato}</span>
-                      {c.cargo && <span className="text-sm text-slate-400">· {c.cargo}</span>}
+                      <span className="text-[16px] text-cuaderno-tinta">{c.tipoContrato}</span>
+                      {c.cargo && <span className="text-[16px] text-cuaderno-grafito">· {c.cargo}</span>}
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-700">{fmt(c.sueldoBase)}</span>
+                      <span className="text-[14px] text-cuaderno-tinta"><Cifra valor={c.sueldoBase} escala="pesos" color="heredar" vacio="0" /></span>
                       <button onClick={() => setPdfPreview({ url: generarPDFContrato(c, trabajador, { preview: true }), filename: 'Contrato de Trabajo' })}
-                        className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Ver PDF contrato">
+                        className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF contrato">
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                       </button>
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">{c.fechaInicio} — {c.fechaFin || 'Indefinido'} · {c.empresa}</p>
+                  <p className="text-[14px] text-cuaderno-grafito mt-1">{c.fechaInicio} — {c.fechaFin || 'Indefinido'} · {c.empresa}</p>
                 </div>
               ))}
             </div>
@@ -3304,36 +3305,36 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
           {tab === 'anexos' && (
             <div className="space-y-2">
               {misAnexos.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-8">Sin anexos registrados</p>
+                <p className="text-[16px] text-cuaderno-grafito text-center py-8">Sin anexos registrados</p>
               ) : misAnexos.map((a, i) => {
                 const tipoLabel = TIPOS_ANEXO.find(t => t.value === a.tipo)?.label || a.tipo;
                 const contratoA = misContratos.find(c => c.id === a.contratoId);
                 return (
-                  <div key={a.id} className="rounded-xl border border-slate-100 px-4 py-3 hover:bg-slate-50/60 transition-colors">
+                  <div key={a.id} className="rounded-md border border-cuaderno-renglon px-4 py-3 hover:bg-cuaderno-papel/60 transition-colors">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-black text-slate-400">N°{misAnexos.length - i}</span>
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${tipoBadge[a.tipo] || 'bg-slate-100 text-slate-600'}`}>{tipoLabel}</span>
+                        <span className="text-[13px] text-cuaderno-grafito">N°{misAnexos.length - i}</span>
+                        <span className={`text-[13px] px-2 py-0.5 rounded-full ${tipoBadge[a.tipo] || 'bg-cuaderno-papel text-cuaderno-tinta'}`}>{tipoLabel}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-slate-400">{a.fechaAnexo}</span>
+                        <span className="text-[14px] text-cuaderno-grafito">{a.fechaAnexo}</span>
                         {/* Si tipo=otro con doc propio → abrir ese archivo; si no → PDF FleetCore */}
                         {a.tipo === 'otro' && a.urlDocumento ? (
                           <a href={a.urlDocumento} target="_blank" rel="noreferrer"
-                            className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors" title="Ver documento adjunto">
+                            className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver documento adjunto">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
                           </a>
                         ) : (
                           <button onClick={() => setPdfPreview({ url: generarPDFAnexo(a, contratoA, trabajador, misAnexos.length - i, { preview: true }), filename: `Anexo — ${tipoLabel}` })}
-                            className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Ver PDF anexo">
+                            className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF anexo">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                           </button>
                         )}
                       </div>
                     </div>
-                    {a.descripcion  && <p className="text-xs text-slate-500 mt-1.5">{a.descripcion}</p>}
-                    {(a.nuevoSueldo || a.sueldoBase) && <p className="text-xs font-bold text-emerald-600 mt-1">Nuevo sueldo: {fmt(a.nuevoSueldo || a.sueldoBase)}</p>}
-                    {a.nuevoCargo   && <p className="text-xs font-bold text-blue-600 mt-1">Nuevo cargo: {a.nuevoCargo}</p>}
+                    {a.descripcion && <p className="text-[14px] text-cuaderno-grafito mt-1.5">{a.descripcion}</p>}
+                    {(a.nuevoSueldo || a.sueldoBase) && <p className="text-[14px] text-cuaderno-verde mt-1">Nuevo sueldo: <Cifra valor={a.nuevoSueldo || a.sueldoBase} escala="pesos" color="heredar" vacio="0" /></p>}
+                    {a.nuevoCargo && <p className="text-[14px] text-cuaderno-tinta mt-1">Nuevo cargo: {a.nuevoCargo}</p>}
                   </div>
                 );
               })}
@@ -3344,28 +3345,28 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
           {tab === 'liquidaciones' && (
             <div className="space-y-2">
               {misLiquidaciones.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-8">Sin liquidaciones registradas</p>
+                <p className="text-[16px] text-cuaderno-grafito text-center py-8">Sin liquidaciones registradas</p>
               ) : misLiquidaciones.map(l => {
                 const c    = misContratos.find(c => c.id === l.contratoId) || contratoVigente;
                 const calc = c ? Calc.liquidacionDe(trabajador, c, l) : null;
                 return (
-                  <div key={l.id} className="rounded-xl border border-slate-100 px-4 py-3 hover:bg-slate-50/60 transition-colors">
+                  <div key={l.id} className="rounded-md border border-cuaderno-renglon px-4 py-3 hover:bg-cuaderno-papel/60 transition-colors">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-slate-700">{labelPeriodo(l)}</span>
+                      <span className="text-[16px] text-cuaderno-tinta">{labelPeriodo(l)}</span>
                       <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${l.estado === 'pagado' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                        <span className={`text-[13px] px-2 py-0.5 rounded-full ${l.estado === 'pagado' ? 'bg-cuaderno-menta text-cuaderno-verde' : 'bg-cuaderno-durazno text-cuaderno-margen'}`}>
                           {l.estado || 'pendiente'}
                         </span>
-                        <span className="text-sm font-black text-emerald-600">{calc ? fmt(calc.liquido) : '—'}</span>
+                        <span className="text-[16px] text-cuaderno-verde">{calc ? fmt(calc.liquido) : '—'}</span>
                         {c && <button onClick={() => setPdfPreview({ url: generarPDFLiquidacion(l, trabajador, c, { preview: true, empresa }), filename: `Liquidación — ${labelPeriodo(l)}` })}
-                          className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Ver PDF liquidación">
+                          className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF liquidación">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </button>}
                       </div>
                     </div>
                     {calc && (
-                      <p className="text-[11px] text-slate-400 mt-1">
-                        Imponible: {fmt(calc.imponible)} · AFP: -{fmt(calc.afpM)} · Salud: -{fmt(calc.salM)}
+                      <p className="text-[14px] text-cuaderno-grafito mt-1">
+                        Imponible: <Cifra valor={calc.imponible} escala="pesos" color="heredar" vacio="0" /> · AFP: -<Cifra valor={calc.afpM} escala="pesos" color="heredar" vacio="0" /> · Salud: -<Cifra valor={calc.salM} escala="pesos" color="heredar" vacio="0" />
                       </p>
                     )}
                   </div>
@@ -3378,27 +3379,27 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
           {tab === 'finiquitos' && (
             <div className="space-y-2">
               {misFiniquitos.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-8">Sin finiquitos registrados</p>
+                <p className="text-[16px] text-cuaderno-grafito text-center py-8">Sin finiquitos registrados</p>
               ) : misFiniquitos.map(f => {
                 const contratoF = misContratos.find(c => c.id === f.contratoId);
                 const calcF = f.fechaTermino && f.ultimaRemuneracion
                   ? calcularFiniquito(f, contratoF, trabajador) : null;
                 const causalLabel = CAUSALES_TERMINO.find(c => c.codigo === f.causal)?.label || f.causal;
                 return (
-                  <div key={f.id} className="rounded-xl border border-rose-100 bg-rose-50/30 px-4 py-3">
+                  <div key={f.id} className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-600">{causalLabel}</span>
+                      <span className="text-[14px] text-cuaderno-tinta">{causalLabel}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-black text-emerald-600">{calcF ? fmt(calcF.totalFiniquito) : '—'}</span>
+                        <span className="text-[16px] text-cuaderno-verde">{calcF ? fmt(calcF.totalFiniquito) : '—'}</span>
                         <button onClick={() => setPdfPreview({ url: generarPDFFiniquito(f, trabajador, contratoF, { preview: true }), filename: `Finiquito — ${trabajador.nombre} ${trabajador.apellidoPaterno}` })}
-                          className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors" title="Ver PDF finiquito">
+                          className="p-1.5 bg-cuaderno-menta/60 hover:bg-cuaderno-menta text-cuaderno-verde rounded-md transition-colors" title="Ver PDF finiquito">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </button>
                       </div>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[14px] text-cuaderno-grafito mt-1">
                       F. término: {f.fechaTermino} ·
-                      <span className={`ml-1 font-bold ${f.estadoFirma === 'ratificado' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                      <span className={`ml-1 ${f.estadoFirma === 'ratificado' ? 'text-cuaderno-verde' : 'text-cuaderno-margen'}`}>
                         {f.estadoFirma || 'pendiente'}
                       </span>
                     </p>
@@ -3412,22 +3413,22 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
           {tab === 'documentos' && (
             <div className="space-y-3">
               {/* Uploader */}
-              <label className={`flex items-center gap-3 border-2 border-dashed rounded-xl px-4 py-3 cursor-pointer transition-colors ${subiendoDoc ? 'border-violet-300 bg-violet-50/30' : 'border-slate-200 hover:border-violet-400 hover:bg-violet-50/20'}`}>
-                <svg className="w-5 h-5 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <label className={`flex items-center gap-3 border-2 border-dashed rounded-md px-4 py-3 cursor-pointer transition-colors ${subiendoDoc ? 'border-cuaderno-columna bg-cuaderno-papel' : 'border-cuaderno-renglon hover:border-cuaderno-tinta hover:bg-cuaderno-lavanda/60'}`}>
+                <svg className="w-5 h-5 text-cuaderno-grafito flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                 </svg>
                 <div className="flex-1 min-w-0">
                   {progresoDoc !== null ? (
                     <div className="space-y-1">
-                      <div className="flex justify-between text-xs text-slate-500">
+                      <div className="flex justify-between text-[14px] text-cuaderno-grafito">
                         <span>Subiendo…</span><span>{progresoDoc}%</span>
                       </div>
-                      <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-violet-500 rounded-full transition-all" style={{ width: `${progresoDoc}%` }} />
+                      <div className="h-1.5 bg-cuaderno-papel rounded-full overflow-hidden">
+                        <div className="h-full bg-cuaderno-tinta rounded-full transition-all" style={{ width: `${progresoDoc}%` }} />
                       </div>
                     </div>
                   ) : (
-                    <span className="text-sm font-bold text-slate-500">
+                    <span className="text-[16px] text-cuaderno-grafito">
                       {subiendoDoc ? 'Procesando…' : 'Agregar documento (PDF, Word, imagen — máx. 15 MB)'}
                     </span>
                   )}
@@ -3436,34 +3437,34 @@ function HistorialModal({ isOpen, onClose, trabajador, contratos, anexos, liquid
                   accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                   onChange={handleSubirDocumento} disabled={subiendoDoc} />
               </label>
-              {errorDoc && <p className="text-xs text-red-600 font-bold">{errorDoc}</p>}
+              {errorDoc && <p className="text-[14px] text-cuaderno-roja ">{errorDoc}</p>}
 
               {/* Lista documentos */}
               {loadingDocs ? (
                 <div className="flex justify-center py-8">
-                  <div className="w-6 h-6 rounded-full animate-spin" style={{border:'2px solid rgba(124,58,237,0.15)',borderTopColor:'#7c3aed'}} />
+                  <div className="w-6 h-6 rounded-full animate-spin" style={{border:'2px solid rgba(31,43,69,0.15)',borderTopColor:'#1F2B45'}} />
                 </div>
               ) : documentos.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-6">Sin documentos adjuntos</p>
+                <p className="text-[16px] text-cuaderno-grafito text-center py-6">Sin documentos adjuntos</p>
               ) : (
                 <div className="space-y-2">
                   {documentos.map(d => (
-                    <div key={d.id} className="flex items-center gap-3 rounded-xl border border-slate-100 px-4 py-3 hover:bg-slate-50/60 transition-colors">
-                      <span className="text-xl flex-shrink-0">{iconoTipoDoc(d.tipo)}</span>
+                    <div key={d.id} className="flex items-center gap-3 rounded-md border border-cuaderno-renglon px-4 py-3 hover:bg-cuaderno-papel/60 transition-colors">
+                      <span className="text-[22px] flex-shrink-0">{iconoTipoDoc(d.tipo)}</span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-bold text-slate-700 truncate">{d.nombre}</p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[16px] text-cuaderno-tinta truncate">{d.nombre}</p>
+                        <p className="text-[14px] text-cuaderno-grafito">
                           {d.tamaño ? `${(d.tamaño / 1024).toFixed(0)} KB · ` : ''}
                           {d.createdAt?.seconds ? new Date(d.createdAt.seconds * 1000).toLocaleDateString('es-CL') : ''}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
                         <a href={d.url} target="_blank" rel="noreferrer"
-                          className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors" title="Ver / descargar">
+                          className="p-1.5 bg-cuaderno-papel hover:bg-cuaderno-azul text-cuaderno-tinta rounded-md transition-colors" title="Ver / descargar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </a>
                         <button onClick={() => handleEliminarDoc(d)}
-                          className="p-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg transition-colors" title="Eliminar">
+                          className="p-1.5 bg-cuaderno-rosa/60 hover:bg-cuaderno-rosa text-cuaderno-roja rounded-md transition-colors" title="Eliminar">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
                       </div>
@@ -3561,12 +3562,12 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
 
   const DIAS_CORTO = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'];
   const estColor = {
-    trabajado:  { bg: '#d1fae5', border: '#10b981', text: '#065f46' },
-    ausente:    { bg: '#fee2e2', border: '#ef4444', text: '#991b1b' },
-    feriado:    { bg: '#dbeafe', border: '#3b82f6', text: '#1e40af' },
-    vacaciones: { bg: '#ede9fe', border: '#8b5cf6', text: '#5b21b6' },
-    licencia:   { bg: '#fef3c7', border: '#f59e0b', text: '#92400e' },
-    permiso:    { bg: '#f1f5f9', border: '#64748b', text: '#334155' },
+    trabajado:  { bg: '#CFE8D5', border: '#2F6B4F', text: '#2F6B4F' },
+    ausente:    { bg: '#F5CFCB', border: '#A3302A', text: '#A3302A' },
+    feriado:    { bg: '#C9D6E6', border: '#1F2B45', text: '#1F2B45' },
+    vacaciones: { bg: '#DCD6F0', border: '#1F2B45', text: '#1F2B45' },
+    licencia:   { bg: '#F7DCC4', border: '#C9665A', text: '#C9665A' },
+    permiso:    { bg: '#C9D6E6', border: '#5F635B', text: '#1F2B45' },
   };
 
   return (
@@ -3608,13 +3609,13 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
         {dias.length > 0 && (
           <div className="grid grid-cols-3 gap-3">
             {[
-              { label: 'Días trabajados', value: trabajados,                color: 'text-emerald-600' },
-              { label: 'Ausencias',       value: ausentes,                  color: ausentes > 0 ? 'text-red-500' : 'text-slate-400' },
-              { label: 'Horas extra',     value: `${totalHExtra.toFixed(1)}h`, color: totalHExtra > 0 ? 'text-amber-600' : 'text-slate-400' },
+              { label: 'Días trabajados', value: trabajados, color: 'text-cuaderno-verde' },
+              { label: 'Ausencias', value: ausentes, color: ausentes > 0 ? 'text-cuaderno-roja' : 'text-cuaderno-grafito' },
+              { label: 'Horas extra', value: `${totalHExtra.toFixed(1)}h`, color: totalHExtra > 0 ? 'text-cuaderno-margen' : 'text-cuaderno-grafito' },
             ].map(({ label, value, color }) => (
-              <div key={label} className="rounded-xl border border-slate-100 px-3 py-2.5 text-center bg-white">
-                <p className={`text-xl font-black ${color}`}>{value}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{label}</p>
+              <div key={label} className="rounded-md border border-cuaderno-renglon px-3 py-2.5 text-center bg-cuaderno-hoja">
+                <p className={`text-[22px] ${color}`}>{value}</p>
+                <p className="text-[13px] text-cuaderno-grafito ">{label}</p>
               </div>
             ))}
           </div>
@@ -3622,12 +3623,12 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
 
         {dias.length > 0 && (
           <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+            <p className="text-[13px] text-cuaderno-grafito mb-2">
               Calendario · clic en un día para registrar
             </p>
             <div className="grid grid-cols-7 gap-1 mb-1">
               {DIAS_CORTO.map(d => (
-                <div key={d} className="text-center text-[10px] font-black text-slate-400">{d}</div>
+                <div key={d} className="text-center text-[13px] text-cuaderno-grafito">{d}</div>
               ))}
             </div>
             <div className="grid grid-cols-7 gap-1">
@@ -3639,15 +3640,15 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
                 const { extra } = analizarDia(reg, contratoSel?.jornada);
                 return (
                   <button key={d.fecha} onClick={() => handleDiaClick(d.fecha)}
-                    className="rounded-lg p-1.5 text-center transition-all hover:scale-105 border"
+                    className="rounded-md p-1.5 text-center transition-all hover:scale-105 border"
                     style={{
-                      background:   colors.bg     || (d.esFinSemana ? '#f8fafc' : '#fff'),
-                      borderColor:  colors.border  || '#e2e8f0',
+                      background:   colors.bg     || (d.esFinSemana ? '#C9D6E6' : '#F5F8EF'),
+                      borderColor:  colors.border  || '#C9D6E6',
                       opacity: d.esFinSemana && !est ? 0.5 : 1,
                     }}>
-                    <p className="text-[11px] font-black" style={{ color: colors.text || '#64748b' }}>{d.dia}</p>
-                    {extra > 0 && <p className="text-[9px] font-bold text-amber-600">+{extra}h</p>}
-                    {est && <p className="text-[8px] font-bold truncate" style={{ color: colors.text }}>{est.slice(0, 3)}</p>}
+                    <p className="text-[14px] " style={{ color: colors.text || '#5F635B' }}>{d.dia}</p>
+                    {extra > 0 && <p className="text-[13px] text-cuaderno-margen">+{extra}h</p>}
+                    {est && <p className="text-[12px] truncate" style={{ color: colors.text }}>{est.slice(0, 3)}</p>}
                   </button>
                 );
               })}
@@ -3656,7 +3657,7 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
               {Object.entries(ESTADOS_DIA).map(([k, v]) => (
                 <div key={k} className="flex items-center gap-1.5">
                   <div className="w-3 h-3 rounded-sm border" style={{ background: v.bg, borderColor: v.color }} />
-                  <span className="text-[10px] text-slate-500 font-medium">{v.label}</span>
+                  <span className="text-[13px] text-cuaderno-grafito ">{v.label}</span>
                 </div>
               ))}
             </div>
@@ -3664,8 +3665,8 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
         )}
 
         {diaActivo && (
-          <div className="rounded-xl border-2 border-violet-200 bg-violet-50/50 p-4 space-y-3">
-            <p className="text-xs font-black text-violet-700 uppercase tracking-widest">Registrar — {diaActivo}</p>
+          <div className="rounded-md border-2 border-cuaderno-columna bg-cuaderno-hoja p-4 space-y-3">
+            <p className="text-[14px] text-cuaderno-tinta ">Registrar — {diaActivo}</p>
             <div className="grid grid-cols-3 gap-3">
               <Field label="Estado">
                 <select className={inp} value={formDia.estado} onChange={e => setFormDia(f => ({ ...f, estado: e.target.value }))}>
@@ -3684,18 +3685,18 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
             </div>
             <div className="flex gap-2">
               <button onClick={guardarDia}
-                className="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs rounded-xl transition-colors">
+                className="px-4 py-2 bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[14px] rounded-md transition-colors">
                 ✓ Confirmar
               </button>
               <button onClick={() => setDiaActivo(null)}
-                className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-colors">
+                className="px-4 py-2 bg-cuaderno-separador hover:bg-cuaderno-separador text-cuaderno-tinta text-[14px] rounded-md transition-colors">
                 Cancelar
               </button>
               {form.registros[diaActivo] && (
                 <button onClick={() => {
                   setForm(f => { const r = { ...f.registros }; delete r[diaActivo]; return { ...f, registros: r }; });
                   setDiaActivo(null);
-                }} className="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs rounded-xl transition-colors">
+                }} className="px-4 py-2 bg-cuaderno-hoja hover:bg-cuaderno-rosa text-cuaderno-roja text-[14px] rounded-md transition-colors">
                   Borrar día
                 </button>
               )}
@@ -3706,8 +3707,8 @@ function AsistenciaModal({ isOpen, onClose, editData, trabajadores, contratos, o
         <div className="flex justify-between items-center pt-2">
           {editData && trabajadorSel && (
             <button onClick={() => exportarAsistenciaCSV(trabajadorSel, contratoSel, form.registros || {}, form.mes, form.anio)}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors">
-              📊 Exportar CSV
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md transition-colors">
+              Exportar CSV
             </button>
           )}
           <div className="flex gap-3 ml-auto">
@@ -3851,7 +3852,7 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
               value={form.fechaDesde}
               onChange={e => set('fechaDesde', e.target.value)}
             />
-            <p className="text-[10px] text-slate-400 mt-1">fecha inclusive</p>
+            <p className="text-[13px] text-cuaderno-grafito mt-1">fecha inclusive</p>
           </Field>
 
           <Field label="Número de Días">
@@ -3872,9 +3873,9 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
               id="medioDia"
               checked={form.medioDia}
               onChange={e => set('medioDia', e.target.checked)}
-              className="rounded text-violet-600 focus:ring-violet-500 h-4 w-4 border-slate-300"
+              className="rounded text-cuaderno-tinta focus:ring-cuaderno-tinta/30 h-4 w-4 border-cuaderno-columna"
             />
-            <label htmlFor="medioDia" className="text-xs font-bold text-slate-700">¿Sólo medio día?</label>
+            <label htmlFor="medioDia" className="text-[14px] text-cuaderno-tinta">¿Sólo medio día?</label>
           </div>
 
           <div className="flex items-center gap-2">
@@ -3883,11 +3884,11 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
               id="esContinuacion"
               checked={form.esContinuacion}
               onChange={e => set('esContinuacion', e.target.checked)}
-              className="rounded text-violet-600 focus:ring-violet-500 h-4 w-4 border-slate-300"
+              className="rounded text-cuaderno-tinta focus:ring-cuaderno-tinta/30 h-4 w-4 border-cuaderno-columna"
             />
             <div>
-              <label htmlFor="esContinuacion" className="text-xs font-bold text-slate-700">¿Es Continuación?</label>
-              <p className="text-[9px] text-slate-400">Sólo para licencias médicas. Si es continuación de una licencia anterior</p>
+              <label htmlFor="esContinuacion" className="text-[14px] text-cuaderno-tinta">¿Es Continuación?</label>
+              <p className="text-[13px] text-cuaderno-grafito">Sólo para licencias médicas. Si es continuación de una licencia anterior</p>
             </div>
           </div>
         </div>
@@ -3915,7 +3916,7 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
                 value={form.nroLicencia}
                 onChange={e => set('nroLicencia', e.target.value)}
               />
-              <p className="text-[10px] text-slate-400 mt-1">Sólo para licencias médicas</p>
+              <p className="text-[13px] text-cuaderno-grafito mt-1">Sólo para licencias médicas</p>
             </Field>
           )}
         </div>
@@ -3930,7 +3931,7 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
                 value={form.nombreMedico}
                 onChange={e => set('nombreMedico', e.target.value)}
               />
-              <p className="text-[10px] text-slate-400 mt-1">Sólo para licencias médicas</p>
+              <p className="text-[13px] text-cuaderno-grafito mt-1">Sólo para licencias médicas</p>
             </Field>
           </div>
         )}
@@ -3975,7 +3976,7 @@ function AusenciaModal({ isOpen, onClose, editData, trabajadores, preselectedTra
             onChange={e => set('observaciones', e.target.value)}
           />
           {showMedicalFields && (
-            <p className="text-[10px] text-slate-400 mt-1">Observaciones para licencias médicas</p>
+            <p className="text-[13px] text-cuaderno-grafito mt-1">Observaciones para licencias médicas</p>
           )}
         </Field>
 

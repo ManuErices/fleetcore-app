@@ -96,16 +96,16 @@ export function profundidad(hijos, id = '__raiz__', vistos = new Set()) {
 
 export const CSS_ORGANIGRAMA = `
   .fc-nodo { display:flex; flex-direction:column; align-items:center; position:relative; }
-  .fc-stub { width:1px; height:20px; background:#cbd5e1; flex:0 0 20px; }
+  .fc-stub { width:1px; height:20px; background:#C9D6E6; flex:0 0 20px; }
   .fc-hijos { display:flex; justify-content:center; align-items:flex-start; }
   .fc-hijos > .fc-nodo { padding:20px 9px 0; }
   .fc-hijos > .fc-nodo::before,
   .fc-hijos > .fc-nodo::after {
     content:''; position:absolute; top:0; height:20px; width:50%;
-    border-top:1px solid #cbd5e1;
+    border-top:1px solid #C9D6E6;
   }
   .fc-hijos > .fc-nodo::before { right:50%; }
-  .fc-hijos > .fc-nodo::after  { left:50%; border-left:1px solid #cbd5e1; }
+  .fc-hijos > .fc-nodo::after  { left:50%; border-left:1px solid #C9D6E6; }
   .fc-hijos > .fc-nodo:first-child::before { border-top:0; }
   .fc-hijos > .fc-nodo:last-child::after   { border-top:0; }
   .fc-hijos > .fc-nodo:only-child::before  { display:none; }
@@ -123,40 +123,40 @@ function NodoV({ t, hijos, datosDe, colores, verSueldos, colapsados, toggle, vis
   const equipo  = hijos[t.id] || [];
   const abierto = !colapsados[t.id];
   const { base, liquido, esReal, periodo } = datosDe(t);
-  const color = colores[t.area] || { bg: '#7c3aed', light: '#f5f3ff', text: '#4c1d95' };
+  const color = colores[t.area] || { bg: '#1F2B45', light: '#DCD6F0', text: '#1F2B45' };
 
   return (
     <div className="fc-nodo">
-      <div className="w-[212px] rounded-xl border bg-white px-3 py-2.5 shadow-sm"
+      <div className="w-[212px] rounded-md border bg-cuaderno-hoja px-3 py-2.5 "
         style={{ borderColor: color.bg + '33' }}>
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-[11px] font-black flex-shrink-0"
+          <div className="w-8 h-8 rounded-md flex items-center justify-center text-cuaderno-tinta text-[14px] flex-shrink-0"
             style={{ background: color.bg }}>
             {inicialesDe(t)}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-bold text-slate-800 truncate" title={nombreDe(t)}>
+            <p className="text-[15px] text-cuaderno-tinta truncate" title={nombreDe(t)}>
               {nombreDe(t)}
             </p>
-            <p className="text-[10px] font-semibold truncate" style={{ color: color.text }} title={t.cargo}>
+            <p className="text-[13px] truncate" style={{ color: color.text }} title={t.cargo}>
               {t.cargo || 'Sin cargo'}
             </p>
           </div>
           {equipo.length > 0 && (
             <button onClick={() => toggle(t.id)}
-              className="w-5 h-5 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 flex-shrink-0"
+              className="w-5 h-5 rounded-md flex items-center justify-center text-cuaderno-grafito hover:bg-cuaderno-papel flex-shrink-0"
               title={abierto ? 'Contraer equipo' : `Expandir ${equipo.length}`}>
-              <span className="text-[11px] font-black">{abierto ? '−' : equipo.length}</span>
+              <span className="text-[14px] ">{abierto ? '−' : equipo.length}</span>
             </button>
           )}
         </div>
 
         {verSueldos && (
-          <div className="mt-2 pt-2 border-t border-slate-100 flex items-baseline justify-between">
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+          <div className="mt-2 pt-2 border-t border-cuaderno-renglon flex items-baseline justify-between">
+            <span className="text-[13px] text-cuaderno-grafito ">
               Base {fmtM(base)}
             </span>
-            <span className={`text-[11px] font-black ${esReal ? 'text-emerald-600' : 'text-slate-400'}`}
+            <span className={`text-[14px] ${esReal ? 'text-cuaderno-verde' : 'text-cuaderno-grafito'}`}
               title={esReal ? `Líquido real · ${periodo}` : 'Estimado desde el contrato'}>
               {fmtM(liquido)}
             </span>
@@ -201,21 +201,21 @@ export default function OrganigramaVertical({ activos, datosDe, colores, verSuel
       <style>{CSS_ORGANIGRAMA}</style>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+        <p className="text-[14px] text-cuaderno-grafito ">
           {niveles} {niveles === 1 ? 'nivel' : 'niveles'} · {raices.length} en la cúspide
         </p>
         <div className="flex items-center gap-1.5">
           <button onClick={() => setZoom(z => Math.max(0.35, z - 0.1))}
-            className="w-7 h-7 rounded-lg text-sm font-black bg-slate-100 hover:bg-slate-200 text-slate-600">−</button>
-          <span className="text-[11px] font-bold text-slate-500 w-10 text-center">{Math.round(zoom * 100)}%</span>
+            className="w-7 h-7 rounded-md text-[16px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta">−</button>
+          <span className="text-[14px] text-cuaderno-grafito w-10 text-center">{Math.round(zoom * 100)}%</span>
           <button onClick={() => setZoom(z => Math.min(1.4, z + 0.1))}
-            className="w-7 h-7 rounded-lg text-sm font-black bg-slate-100 hover:bg-slate-200 text-slate-600">+</button>
+            className="w-7 h-7 rounded-md text-[16px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta">+</button>
           <button onClick={contraerTodo}
-            className="ml-1 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">
+            className="ml-1 px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta">
             Contraer todo
           </button>
           <button onClick={() => setColapsados({})}
-            className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">
+            className="px-3 py-1.5 rounded-md text-[14px] bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta">
             Expandir todo
           </button>
         </div>
@@ -224,7 +224,7 @@ export default function OrganigramaVertical({ activos, datosDe, colores, verSuel
       {/* Se desborda a lo ancho a propósito: encogerlo hasta que quepa dejaría
           los nombres ilegibles, que es justo lo que se viene a ver. Para eso
           está el zoom, que es una decisión de quien mira. */}
-      <div className="overflow-auto rounded-xl border border-slate-100 bg-slate-50/40 p-6"
+      <div className="overflow-auto rounded-md border border-cuaderno-renglon bg-cuaderno-papel/40 p-6"
         style={{ maxHeight: '72vh' }}>
         <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top center', width: 'max-content', margin: '0 auto' }}>
           <div className="flex items-start justify-center gap-6">
@@ -260,7 +260,7 @@ export function generarPDFOrganigrama(activos, { empresa, datosDe, colores = {},
   const niveles = profundidad(hijos);
 
   const tarjeta = (t) => {
-    const c = colores[t.area] || { bg: '#7c3aed', text: '#4c1d95' };
+    const c = colores[t.area] || { bg: '#1F2B45', text: '#1F2B45' };
     const d = datosDe ? datosDe(t) : {};
     return `
       <div class="card" style="border-color:${c.bg}33">
@@ -301,14 +301,14 @@ export function generarPDFOrganigrama(activos, { empresa, datosDe, colores = {},
   @page { size: A3 landscape; margin: 12mm; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color:#0f172a; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+         color:#1F2B45; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 
   header { display:flex; align-items:flex-end; justify-content:space-between;
-           padding-bottom:10px; margin-bottom:22px; border-bottom:2px solid #1e1b4b; }
+           padding-bottom:10px; margin-bottom:22px; border-bottom:2px solid #1F2B45; }
   h1 { margin:0; font-size:21px; font-weight:800; letter-spacing:-.02em; }
-  .sub { margin:3px 0 0; font-size:11px; color:#64748b; font-weight:600; }
-  .meta { text-align:right; font-size:10px; color:#94a3b8; line-height:1.5; }
-  .meta b { color:#475569; }
+  .sub { margin:3px 0 0; font-size:11px; color:#5F635B; font-weight:600; }
+  .meta { text-align:right; font-size:10px; color:#1F2B45; line-height:1.5; }
+  .meta b { color:#1F2B45; }
 
   .raices { display:flex; align-items:flex-start; justify-content:center; gap:22px; }
 ${CSS_ORGANIGRAMA}
@@ -323,14 +323,14 @@ ${CSS_ORGANIGRAMA}
   .cargo { margin:1px 0 0; font-size:8px; font-weight:600; white-space:nowrap;
            overflow:hidden; text-overflow:ellipsis; }
   .money { display:flex; justify-content:space-between; align-items:baseline;
-           margin-top:4px; padding-top:4px; border-top:1px solid #f1f5f9; }
-  .base { font-size:7.5px; font-weight:700; color:#94a3b8; letter-spacing:.04em; }
+           margin-top:4px; padding-top:4px; border-top:1px solid #C9D6E6; }
+  .base { font-size:7.5px; font-weight:700; color:#1F2B45; letter-spacing:.04em; }
   .liq { font-size:9.5px; font-weight:800; }
-  .liq.real { color:#059669; }
-  .liq.est  { color:#94a3b8; }
+  .liq.real { color:#2F6B4F; }
+  .liq.est  { color:#1F2B45; }
 
-  footer { margin-top:24px; padding-top:8px; border-top:1px solid #e2e8f0;
-           display:flex; justify-content:space-between; font-size:9px; color:#94a3b8; }
+  footer { margin-top:24px; padding-top:8px; border-top:1px solid #C9D6E6;
+           display:flex; justify-content:space-between; font-size:9px; color:#1F2B45; }
 </style></head>
 <body>
   <header>

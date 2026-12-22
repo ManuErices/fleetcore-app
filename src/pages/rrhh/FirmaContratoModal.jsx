@@ -59,7 +59,7 @@ const localTelCL = (raw) => {
   return d.slice(-9);
 };
 
-const inp = 'w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 bg-white';
+const inp = 'w-full px-3 py-2 border-2 border-cuaderno-renglon rounded-md text-[16px] focus:outline-none focus:border-cuaderno-tinta bg-cuaderno-hoja';
 
 const ESTADOS_FINALES = [...ESTADOS_COMPLETADOS, 'cancelado', 'expirado'];
 
@@ -360,35 +360,35 @@ export default function FirmaContratoModal({
     || (completado && firmantesInfo.length ? firmantesInfo.length : (estado?.firmadoPor?.length || 0));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-cuaderno-tinta/30 p-4" onClick={onClose}>
+      <div className="bg-cuaderno-hoja rounded-md w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="px-6 py-5 flex items-center justify-between" style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)' }}>
           <div>
-            <h2 className="text-base font-black text-white">Firma electrónica</h2>
-            <p className="text-xs text-white/70 mt-0.5">{coleccion === 'anexos' ? 'Anexo de contrato' : 'Contrato de trabajo'} · FES Ley 19.799</p>
+            <h2 className="text-[18px] text-cuaderno-tinta">Firma electrónica</h2>
+            <p className="text-[14px] text-cuaderno-grafito mt-0.5">{coleccion === 'anexos' ? 'Anexo de contrato' : 'Contrato de trabajo'} · FES Ley 19.799</p>
           </div>
-          <button onClick={onClose} className="text-white/70 hover:text-white text-2xl leading-none">×</button>
+          <button onClick={onClose} className="text-cuaderno-grafito hover:text-cuaderno-tinta text-[24px] leading-none">×</button>
         </div>
 
         <div className="p-6 space-y-5">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">{error}</div>
+            <div className="bg-cuaderno-hoja border border-cuaderno-columna text-cuaderno-roja text-[16px] rounded-md px-4 py-3">{error}</div>
           )}
 
           {/* ── Sin proceso: formulario de firmantes ── */}
           {!firma?.procesoId ? (
             <>
-              <p className="text-sm text-slate-500">
+              <p className="text-[16px] text-cuaderno-grafito">
                 Revisa los firmantes y presiona <strong>Iniciar firma</strong>. Cada firmante recibirá un enlace para firmar con validación por SMS. No se firma nada automáticamente.
               </p>
               <div className="space-y-4">
                 {firmantes.map((f, i) => (
-                  <div key={i} className="rounded-2xl border border-slate-200 p-4 space-y-2">
+                  <div key={i} className="rounded-md border border-cuaderno-renglon p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-black text-violet-600 uppercase tracking-widest">{f.rol || `Firmante ${i + 1}`}</span>
+                      <span className="text-[14px] text-cuaderno-tinta ">{f.rol || `Firmante ${i + 1}`}</span>
                       {i > 0 && (
-                        <button onClick={() => setFirmantes(prev => prev.filter((_, idx) => idx !== i))} className="text-[11px] font-bold text-red-500 hover:underline">Quitar</button>
+                        <button onClick={() => setFirmantes(prev => prev.filter((_, idx) => idx !== i))} className="text-[14px] text-cuaderno-roja hover:underline">Quitar</button>
                       )}
                     </div>
                     <input className={inp} placeholder="Nombre completo" value={f.nombre} onChange={(e) => setF(i, 'nombre', e.target.value)} />
@@ -397,7 +397,7 @@ export default function FirmaContratoModal({
                       <input className={inp} placeholder="RUT" value={f.rut} onChange={(e) => setF(i, 'rut', e.target.value)} />
                     </div>
                     <div className="flex items-stretch gap-2">
-                      <span className="flex items-center gap-1 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-sm font-semibold text-slate-600 select-none whitespace-nowrap">
+                      <span className="flex items-center gap-1 px-3 rounded-md border-2 border-cuaderno-renglon bg-cuaderno-papel text-[16px] text-cuaderno-tinta select-none whitespace-nowrap">
                         🇨🇱 +56
                       </span>
                       <input
@@ -413,45 +413,45 @@ export default function FirmaContratoModal({
                 ))}
                 <button
                   onClick={() => setFirmantes(prev => [...prev, { rol: 'Empleador (representante)', nombre: '', email: '', rut: '', telefono: '' }])}
-                  className="text-xs font-bold text-violet-600 hover:underline"
+                  className="text-[14px] text-cuaderno-tinta hover:underline"
                 >
-                  + Agregar firmante <span className="text-slate-400 font-normal">(consume 1 crédito extra)</span>
+                  + Agregar firmante <span className="text-cuaderno-grafito font-normal">(consume 1 crédito extra)</span>
                 </button>
               </div>
               <button
                 onClick={iniciarFirma}
                 disabled={sending}
-                className="w-full py-3 bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white font-bold text-sm rounded-xl transition-colors"
+                className="w-full py-3 bg-cuaderno-tinta hover:bg-cuaderno-tinta disabled:opacity-60 text-cuaderno-hoja text-[16px] rounded-md transition-colors"
               >
                 {sending ? (busy || 'Procesando…') : 'Iniciar firma'}
               </button>
 
               {/* Recuperar un documento ya enviado antes (no consume créditos) */}
-              <div className="pt-2 border-t border-slate-100">
-                <p className="text-[11px] text-slate-400 mb-2">
+              <div className="pt-2 border-t border-cuaderno-renglon">
+                <p className="text-[14px] text-cuaderno-grafito mb-2">
                   ¿Ya lo habías enviado antes y se perdió el enlace? Búscalo en ValidaFirma y vincúlalo sin volver a cobrar.
                 </p>
                 <button onClick={buscarExistentes} disabled={buscando || !!busy}
-                  className="text-xs font-bold text-violet-600 hover:underline disabled:opacity-50">
+                  className="text-[14px] text-cuaderno-tinta hover:underline disabled:opacity-50">
                   {buscando ? 'Buscando…' : 'Buscar documento ya enviado (no cobra)'}
                 </button>
 
                 {candidatos && candidatos.length === 0 && (
-                  <p className="text-xs text-slate-400 mt-2">No se encontraron documentos en tu cuenta ValidaFirma.</p>
+                  <p className="text-[14px] text-cuaderno-grafito mt-2">No se encontraron documentos en tu cuenta ValidaFirma.</p>
                 )}
                 {candidatos && candidatos.length > 0 && (
                   <div className="mt-2 space-y-2 max-h-56 overflow-y-auto">
                     {candidatos.map((d) => (
-                      <div key={d.id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2">
+                      <div key={d.id} className="flex items-center justify-between gap-2 rounded-md border border-cuaderno-renglon px-3 py-2">
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-slate-700 truncate">{d.nombre_original || d.nombre || d.id}</p>
-                          <p className="text-[10px] text-slate-400">
+                          <p className="text-[14px] text-cuaderno-tinta truncate">{d.nombre_original || d.nombre || d.id}</p>
+                          <p className="text-[13px] text-cuaderno-grafito">
                             {(d.estado || '—')} · {(d.firmantes || []).map((f) => f.email).join(', ') || 's/firmantes'}
                             {d.fecha_creacion ? ` · ${new Date(d.fecha_creacion).toLocaleDateString('es-CL')}` : ''}
                           </p>
                         </div>
                         <button onClick={() => vincularDocumento(d)} disabled={!!busy}
-                          className="text-[11px] font-bold text-white bg-violet-600 hover:bg-violet-700 px-2.5 py-1 rounded-lg flex-shrink-0 disabled:opacity-50">
+                          className="text-[14px] text-cuaderno-hoja bg-cuaderno-tinta hover:bg-cuaderno-tinta px-2.5 py-1 rounded-md flex-shrink-0 disabled:opacity-50">
                           Vincular
                         </button>
                       </div>
@@ -465,30 +465,30 @@ export default function FirmaContratoModal({
             <>
               <div className="flex items-center gap-2">
                 <span className={badgeFirma(estadoActual)}>{ESTADOS_FIRMA[estadoActual]?.dot} {label}</span>
-                {firma.simulated && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">SIMULADO (sandbox)</span>}
+                {firma.simulated && <span className="text-[13px] px-2 text-cuaderno-margen resaltado resaltado-durazno">SIMULADO (sandbox)</span>}
               </div>
 
               {firmantesInfo.length > 0 ? (
-                <div className="text-sm text-slate-600">
+                <div className="text-[16px] text-cuaderno-tinta">
                   <p>Firmado por <strong>{firmadosCount}</strong> de <strong>{firmantesInfo.length}</strong> firmante{firmantesInfo.length !== 1 ? 's' : ''}.</p>
                 </div>
               ) : completado ? (
-                <p className="text-sm text-slate-600">Documento firmado.</p>
+                <p className="text-[16px] text-cuaderno-tinta">Documento firmado.</p>
               ) : null}
 
               <div className="space-y-2">
                 {firmantesInfo.map((f, i) => {
                   const st = f.estado || 'pendiente';
                   return (
-                    <div key={i} className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2">
+                    <div key={i} className="flex items-center justify-between rounded-md border border-cuaderno-renglon px-3 py-2">
                       <div>
-                        <p className="text-sm font-semibold text-slate-700">{f.nombre || f.email}</p>
-                        <p className="text-[11px] text-slate-400">{f.email}</p>
+                        <p className="text-[16px] text-cuaderno-tinta">{f.nombre || f.email}</p>
+                        <p className="text-[14px] text-cuaderno-grafito">{f.email}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className={badgeFirma(st)}>{ESTADOS_FIRMA[st]?.label || st}</span>
                         {!completado && f.email && st !== 'firmado' && (
-                          <button onClick={() => reenviar(f.email)} disabled={!!busy} className="text-[11px] font-bold text-violet-600 hover:underline disabled:opacity-50">Reenviar</button>
+                          <button onClick={() => reenviar(f.email)} disabled={!!busy} className="text-[14px] text-cuaderno-tinta hover:underline disabled:opacity-50">Reenviar</button>
                         )}
                       </div>
                     </div>
@@ -496,17 +496,17 @@ export default function FirmaContratoModal({
                 })}
               </div>
 
-              {busy && <p className="text-xs text-slate-400">{busy}</p>}
+              {busy && <p className="text-[14px] text-cuaderno-grafito">{busy}</p>}
 
               <div className="flex flex-wrap gap-2 pt-2">
-                <button onClick={refrescarEstado} disabled={!!busy} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl disabled:opacity-50">Actualizar estado</button>
+                <button onClick={refrescarEstado} disabled={!!busy} className="px-4 py-2 bg-cuaderno-papel hover:bg-cuaderno-separador text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50">Actualizar estado</button>
                 {completado && (
-                  <button onClick={descargarFirmado} disabled={!!busy} className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl disabled:opacity-50">Descargar firmado</button>
+                  <button onClick={descargarFirmado} disabled={!!busy} className="px-4 py-2 bg-cuaderno-verde hover:bg-cuaderno-verde text-cuaderno-hoja text-[16px] rounded-md disabled:opacity-50">Descargar firmado</button>
                 )}
                 {!completado && estadoActual !== 'cancelado' && (
-                  <button onClick={cancelar} disabled={!!busy} className="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-sm rounded-xl disabled:opacity-50">Cancelar firma</button>
+                  <button onClick={cancelar} disabled={!!busy} className="px-4 py-2 bg-cuaderno-hoja hover:bg-cuaderno-rosa text-cuaderno-roja text-[16px] rounded-md disabled:opacity-50">Cancelar firma</button>
                 )}
-                <button onClick={iniciarNueva} disabled={!!busy} className="px-4 py-2 text-slate-400 hover:text-slate-600 font-bold text-sm rounded-xl disabled:opacity-50">Iniciar nueva</button>
+                <button onClick={iniciarNueva} disabled={!!busy} className="px-4 py-2 text-cuaderno-grafito hover:text-cuaderno-tinta text-[16px] rounded-md disabled:opacity-50">Iniciar nueva</button>
               </div>
             </>
           )}

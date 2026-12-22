@@ -510,6 +510,32 @@ html.cuaderno-activo::-webkit-scrollbar-thumb:hover {
   outline-offset: 2px;
 }
 
+/* ── RRHH en el cuaderno ─────────────────────────────────────────────────────
+   RRHH se pasó al cuaderno desde un diseño con fichas y tarjetas de color, y
+   muchas de esas clases se arman con tablas de búsqueda (estado → clase). Estas
+   reglas aplican las normas del cuaderno a lo que quede, sin importar cómo se
+   haya armado la clase. Solo rigen mientras RRHH está montado (html.rrhh-activo
+   lo pone RRHH/index.jsx), para no tocar Finanzas ni Contabilidad.
+     · Ficha de estado (fondo pastel + relleno chico) → trazo de resaltador.
+     · Tarjeta rellena de pastel (relleno grande) → hoja, como las demás. */
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-menta, .bg-cuaderno-rosa, .bg-cuaderno-durazno, .bg-cuaderno-lavanda, .bg-cuaderno-azul,
+  [class*="bg-cuaderno-menta/"], [class*="bg-cuaderno-rosa/"], [class*="bg-cuaderno-durazno/"], [class*="bg-cuaderno-lavanda/"], [class*="bg-cuaderno-azul/"]):is([class*="px-1"], [class*="px-2"]):not([class*=" w-"]):not([class^="w-"]):not([class*=" h-"]):not([class^="h-"]):not([class*="px-1"][class*="py-2"]) {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  background-image: linear-gradient(transparent 28%, var(--resalte-rrhh) 28%, var(--resalte-rrhh) 72%, transparent 72%);
+}
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-menta, [class*="bg-cuaderno-menta/"]) { --resalte-rrhh: rgb(var(--cuaderno-menta)); }
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-rosa, [class*="bg-cuaderno-rosa/"]) { --resalte-rrhh: rgb(var(--cuaderno-rosa)); }
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-durazno, [class*="bg-cuaderno-durazno/"]) { --resalte-rrhh: rgb(var(--cuaderno-durazno)); }
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-lavanda, .bg-cuaderno-azul, [class*="bg-cuaderno-lavanda/"], [class*="bg-cuaderno-azul/"]) { --resalte-rrhh: rgb(var(--cuaderno-lavanda)); }
+html.rrhh-activo .cuaderno :is(.bg-cuaderno-menta, .bg-cuaderno-rosa, .bg-cuaderno-durazno, .bg-cuaderno-lavanda, .bg-cuaderno-azul,
+  [class*="bg-cuaderno-menta/"], [class*="bg-cuaderno-rosa/"], [class*="bg-cuaderno-durazno/"], [class*="bg-cuaderno-lavanda/"], [class*="bg-cuaderno-azul/"]):is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"], [class*=" p-3"], [class*=" p-4"], [class*=" p-5"], [class*=" p-6"], [class^="p-3"], [class^="p-4"], [class^="p-5"], [class^="p-6"]) {
+  background-color: rgb(var(--cuaderno-hoja));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tema-cuaderno *,
   .tema-cuaderno *::before,

@@ -219,8 +219,8 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
       maxWidth="max-w-5xl">
 
       {error && (
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-          <p className="text-sm font-bold text-red-700">{error}</p>
+        <div className="mb-4 rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
+          <p className="text-[16px] text-cuaderno-roja">{error}</p>
         </div>
       )}
 
@@ -229,20 +229,20 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
         <div className="space-y-4">
           <label className="block cursor-pointer">
             <input type="file" accept=".xlsx,.xls" className="hidden" onChange={handleArchivo} />
-            <div className="rounded-2xl border-2 border-dashed border-slate-200 hover:border-violet-400 hover:bg-violet-50/40 transition-all px-6 py-12 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-violet-100 flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="rounded-md border-2 border-dashed border-cuaderno-renglon hover:border-cuaderno-tinta hover:bg-cuaderno-lavanda/60 transition-all px-6 py-12 text-center">
+              <div className="w-12 h-12 rounded-md bg-cuaderno-papel flex items-center justify-center mx-auto mb-3">
+                <svg className="w-6 h-6 text-cuaderno-tinta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
-              <p className="text-sm font-black text-slate-700">Elige el archivo Excel</p>
-              <p className="text-xs text-slate-400 mt-1">Se lee la primera hoja. Nada se guarda hasta que revises el resultado.</p>
+              <p className="text-[16px] text-cuaderno-tinta">Elige el archivo Excel</p>
+              <p className="text-[14px] text-cuaderno-grafito mt-1">Se lee la primera hoja. Nada se guarda hasta que revises el resultado.</p>
             </div>
           </label>
 
-          <div className="rounded-xl bg-slate-50 border border-slate-100 px-4 py-3">
-            <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">Qué hace la importación</p>
-            <ul className="text-xs text-slate-500 space-y-1 list-disc list-inside">
+          <div className="rounded-md bg-cuaderno-papel border border-cuaderno-renglon px-4 py-3">
+            <p className="text-[14px] text-cuaderno-grafito mb-2">Qué hace la importación</p>
+            <ul className="text-[14px] text-cuaderno-grafito space-y-1 list-disc list-inside">
               <li>Crea la ficha del trabajador y su contrato vigente.</li>
               <li>Identifica a cada persona por RUT: si ya existe, actualiza en vez de duplicar.</li>
               <li>Normaliza AFP, región, comuna, jornada y montos al vocabulario del sistema.</li>
@@ -255,31 +255,31 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
       {/* ── Paso 2: revisar ── */}
       {paso === 'revisar' && analisis && (
         <div className="space-y-5">
-          <p className="text-xs text-slate-400 -mb-1">{nombreArchivo}</p>
+          <p className="text-[14px] text-cuaderno-grafito -mb-1">{nombreArchivo}</p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: 'Filas leídas', v: R.total, c: 'text-slate-700' },
-              { label: 'Nuevos', v: R.nuevos, c: 'text-emerald-600' },
-              { label: 'Ya existen', v: R.actualizables, c: 'text-blue-600' },
-              { label: 'Con error', v: R.conError, c: R.conError ? 'text-red-500' : 'text-slate-300' },
+              { label: 'Filas leídas', v: R.total, c: 'text-cuaderno-tinta' },
+              { label: 'Nuevos', v: R.nuevos, c: 'text-cuaderno-verde' },
+              { label: 'Ya existen', v: R.actualizables, c: 'text-cuaderno-tinta' },
+              { label: 'Con error', v: R.conError, c: R.conError ? 'text-cuaderno-roja' : 'text-cuaderno-columna' },
             ].map(({ label, v, c }) => (
-              <div key={label} className="rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-sm">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</p>
-                <p className={`text-2xl font-black mt-0.5 ${c}`}>{v}</p>
+              <div key={label} className="rounded-md border border-cuaderno-renglon bg-cuaderno-hoja px-4 py-3 ">
+                <p className="text-[13px] text-cuaderno-grafito ">{label}</p>
+                <p className={`text-[24px] mt-0.5 ${c}`}>{v}</p>
               </div>
             ))}
           </div>
 
           {/* Razones sociales que no existen como sub-empresa */}
           {R.empresasFaltantes.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 space-y-3">
-              <p className="text-[11px] font-black text-amber-700 uppercase tracking-widest">
+            <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3 space-y-3">
+              <p className="text-[14px] text-cuaderno-margen ">
                 Razones sociales que no están registradas
               </p>
               {R.empresasFaltantes.map(nombre => (
                 <div key={nombre} className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <span className="text-sm font-bold text-slate-700 flex-1 truncate">{nombre}</span>
+                  <span className="text-[16px] text-cuaderno-tinta flex-1 truncate">{nombre}</span>
                   <select
                     className={inp + ' sm:w-64'}
                     value={resolucionEmpresas[nombre] || '__crear__'}
@@ -290,41 +290,41 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
                   </select>
                 </div>
               ))}
-              <p className="text-[11px] text-amber-600">
+              <p className="text-[14px] text-cuaderno-margen">
                 Si dejas el nombre tal cual, esas personas no aparecerán al filtrar por empresa.
               </p>
             </div>
           )}
 
           {R.afpsDesconocidas.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
-              <p className="text-[11px] font-black text-amber-700 uppercase tracking-widest mb-1">
+            <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-4 py-3">
+              <p className="text-[14px] text-cuaderno-margen mb-1">
                 AFP fuera del catálogo
               </p>
-              <p className="text-xs text-amber-700">
+              <p className="text-[14px] text-cuaderno-margen">
                 {R.afpsDesconocidas.join(', ')} — se guarda en la ficha, pero el cálculo de
                 cotizaciones usará la tasa por defecto hasta que la agregues a
-                <span className="font-mono"> AFPS</span>, <span className="font-mono">TASAS_AFP</span> y
-                <span className="font-mono"> COD_AFP</span>.
+                <span className=""> AFPS</span>, <span className="">TASAS_AFP</span> y
+                <span className=""> COD_AFP</span>.
               </p>
             </div>
           )}
 
           {/* Opciones */}
-          <div className="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3 space-y-2.5">
+          <div className="rounded-md border border-cuaderno-renglon bg-cuaderno-papel/60 px-4 py-3 space-y-2.5">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" className="mt-0.5 rounded" checked={crearContratos}
                 onChange={e => setCrearContratos(e.target.checked)} />
-              <span className="text-xs text-slate-600">
-                <b className="text-slate-700">Crear también el contrato vigente.</b>{' '}
+              <span className="text-[14px] text-cuaderno-tinta">
+                <b className="text-cuaderno-tinta">Crear también el contrato vigente.</b>{' '}
                 Se omite en quienes ya tengan uno vigente, para no duplicar.
               </span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" className="mt-0.5 rounded" checked={actualizarExistentes}
                 onChange={e => setActualizarExistentes(e.target.checked)} />
-              <span className="text-xs text-slate-600">
-                <b className="text-slate-700">Actualizar las fichas que ya existen.</b>{' '}
+              <span className="text-[14px] text-cuaderno-tinta">
+                <b className="text-cuaderno-tinta">Actualizar las fichas que ya existen.</b>{' '}
                 Solo se escriben los campos que la planilla trae con valor.
               </span>
             </label>
@@ -341,55 +341,55 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
                 ['errores', `Con error (${R.conError})`],
               ].map(([k, label]) => (
                 <button key={k} onClick={() => setVerSolo(k)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
-                    verSolo === k ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                  className={`px-3 py-1.5 rounded-md text-[14px] transition-all ${
+                    verSolo === k ? 'bg-cuaderno-tinta text-cuaderno-hoja ' : 'bg-cuaderno-papel text-cuaderno-grafito hover:bg-cuaderno-separador'
                   }`}>
                   {label}
                 </button>
               ))}
             </div>
 
-            <div className="overflow-auto rounded-xl border border-slate-100" style={{ maxHeight: 320 }}>
-              <table className="w-full text-xs">
+            <div className="overflow-auto rounded-md border border-cuaderno-renglon" style={{ maxHeight: 320 }}>
+              <table className="w-full text-[14px]">
                 <thead className="sticky top-0">
-                  <tr style={{ background: '#1e1b4b' }}>
+                  <tr className="shadow-[inset_0_-1.5px_0_rgb(var(--cuaderno-tinta))]">
                     {['', 'Trabajador', 'RUT', 'Cargo', 'Sueldo base', 'Observaciones'].map(h => (
-                      <th key={h} className="px-3 py-2 text-[10px] font-black text-slate-300 uppercase tracking-widest text-left whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-3 py-2 text-[13px] text-cuaderno-grafito text-left whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50 bg-white">
+                <tbody className="divide-y divide-cuaderno-renglon bg-cuaderno-hoja">
                   {filasVisibles.map(r => (
-                    <tr key={r.fila} className={r.errores.length ? 'bg-red-50/40' : ''}>
+                    <tr key={r.fila} className={r.errores.length ? 'bg-cuaderno-rosa/60' : ''}>
                       <td className="px-3 py-2">
-                        <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase whitespace-nowrap ${
-                          r.accion === 'omitir' ? 'bg-red-100 text-red-600'
-                          : r.accion === 'actualizar' ? 'bg-blue-100 text-blue-600'
-                          : 'bg-emerald-100 text-emerald-700'}`}>
+                        <span className={`text-[13px] px-1.5 py-0.5 rounded whitespace-nowrap ${
+                          r.accion === 'omitir' ? 'bg-cuaderno-rosa text-cuaderno-roja'
+                          : r.accion === 'actualizar' ? 'bg-cuaderno-papel text-cuaderno-tinta'
+                          : 'bg-cuaderno-menta text-cuaderno-verde'}`}>
                           {r.accion === 'omitir' ? 'Omitir' : r.accion === 'actualizar' ? 'Actualizar' : 'Nuevo'}
                         </span>
                       </td>
-                      <td className="px-3 py-2 font-bold text-slate-700 whitespace-nowrap">
+                      <td className="px-3 py-2 text-cuaderno-tinta whitespace-nowrap">
                         {r.ficha.apellidoPaterno} {r.ficha.nombre}
                       </td>
-                      <td className="px-3 py-2 font-mono text-slate-500 whitespace-nowrap">{r.ficha.rut || '—'}</td>
-                      <td className="px-3 py-2 text-slate-500 max-w-[180px] truncate">{r.ficha.cargo || '—'}</td>
-                      <td className="px-3 py-2 font-mono text-slate-600 whitespace-nowrap">
+                      <td className="px-3 py-2 text-cuaderno-grafito whitespace-nowrap">{r.ficha.rut || '—'}</td>
+                      <td className="px-3 py-2 text-cuaderno-grafito max-w-[180px] truncate">{r.ficha.cargo || '—'}</td>
+                      <td className="px-3 py-2 text-cuaderno-tinta whitespace-nowrap">
                         {r.contrato.sueldoBase ? `$${Number(r.contrato.sueldoBase).toLocaleString('es-CL')}` : '—'}
                       </td>
                       <td className="px-3 py-2">
                         {r.errores.map((e, i) => (
-                          <span key={i} className="block text-red-600 font-semibold">{e}</span>
+                          <span key={i} className="block text-cuaderno-roja ">{e}</span>
                         ))}
                         {r.avisos.map((a, i) => (
-                          <span key={i} className="block text-amber-600">{a}</span>
+                          <span key={i} className="block text-cuaderno-margen">{a}</span>
                         ))}
-                        {!r.errores.length && !r.avisos.length && <span className="text-slate-300">Sin observaciones</span>}
+                        {!r.errores.length && !r.avisos.length && <span className="text-cuaderno-columna">Sin observaciones</span>}
                       </td>
                     </tr>
                   ))}
                   {filasVisibles.length === 0 && (
-                    <tr><td colSpan={6} className="px-3 py-6 text-center text-slate-300">Nada en esta vista</td></tr>
+                    <tr><td colSpan={6} className="px-3 py-6 text-center text-cuaderno-columna">Nada en esta vista</td></tr>
                   )}
                 </tbody>
               </table>
@@ -398,11 +398,11 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
 
           <div className="flex justify-between items-center gap-3 pt-1">
             <button onClick={reset}
-              className="px-4 py-2.5 text-slate-500 hover:text-slate-700 font-bold text-sm transition-colors">
+              className="px-4 py-2.5 text-cuaderno-grafito hover:text-cuaderno-tinta text-[16px] transition-colors">
               Elegir otro archivo
             </button>
             <button onClick={importar} disabled={aImportar === 0}
-              className="px-5 py-2.5 bg-violet-600 hover:bg-violet-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm rounded-xl transition-colors shadow-sm">
+              className="px-5 py-2.5 bg-cuaderno-tinta hover:bg-cuaderno-tinta disabled:bg-cuaderno-separador disabled:text-cuaderno-grafito text-cuaderno-hoja text-[16px] rounded-md transition-colors ">
               Importar {aImportar} {aImportar === 1 ? 'trabajador' : 'trabajadores'}
             </button>
           </div>
@@ -412,31 +412,31 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
       {/* ── Paso 3: importando ── */}
       {paso === 'importando' && (
         <div className="py-12 text-center">
-          <div className="w-10 h-10 border-3 border-violet-200 border-t-violet-600 rounded-full animate-spin mx-auto mb-4"
+          <div className="w-10 h-10 border-3 border-cuaderno-columna border-t-cuaderno-tinta rounded-full animate-spin mx-auto mb-4"
             style={{ borderWidth: 3 }} />
-          <p className="text-sm font-bold text-slate-700">Guardando la nómina</p>
-          <p className="text-xs text-slate-400 mt-1">{progreso.hechos} de {progreso.total}</p>
+          <p className="text-[16px] text-cuaderno-tinta">Guardando la nómina</p>
+          <p className="text-[14px] text-cuaderno-grafito mt-1">{progreso.hechos} de {progreso.total}</p>
         </div>
       )}
 
       {/* ── Paso 4: listo ── */}
       {paso === 'listo' && resultado && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-5 text-center">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <div className="rounded-md border border-cuaderno-columna bg-cuaderno-hoja px-5 py-5 text-center">
+            <div className="w-11 h-11 rounded-md bg-cuaderno-menta flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-cuaderno-verde" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <p className="text-sm font-black text-slate-800">Nómina importada</p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-[16px] text-cuaderno-tinta">Nómina importada</p>
+            <p className="text-[14px] text-cuaderno-grafito mt-1">
               {resultado.creados} fichas nuevas · {resultado.actualizados} actualizadas · {resultado.contratos} contratos
               {resultado.empresasCreadas.length > 0 && ` · ${resultado.empresasCreadas.length} sub-empresa(s)`}
             </p>
           </div>
 
           {analisis?.resumen.conError > 0 && (
-            <p className="text-xs text-amber-600 text-center">
+            <p className="text-[14px] text-cuaderno-margen text-center">
               Quedaron {analisis.resumen.conError} filas fuera por errores. Corrígelas en la planilla
               y vuelve a importar: las que ya entraron se actualizan, no se duplican.
             </p>
@@ -444,7 +444,7 @@ export default function ImportarNominaModal({ isOpen, onClose, onImported }) {
 
           <div className="flex justify-end">
             <button onClick={cerrar}
-              className="px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm rounded-xl transition-colors">
+              className="px-5 py-2.5 bg-cuaderno-tinta hover:bg-cuaderno-tinta text-cuaderno-hoja text-[16px] rounded-md transition-colors">
               Cerrar
             </button>
           </div>
